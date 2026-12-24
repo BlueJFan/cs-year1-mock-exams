@@ -1,0 +1,1056 @@
+{
+  "examId": "cs_mock_10",
+  "title": "Computer Systems – Mock Exam 10",
+  "subtitle": "4CCS1CS1 • Answer all 25 questions. Choose one option per question. 100 marks in total, weighted by question difficulty. Wrong and blank answers earn 0.",
+  "timeLimitMinutes": 120,
+  "totalMarks": 100,
+  "questionCount": 25,
+  "weeksCovered": [
+    "Week 1",
+    "Week 2",
+    "Week 3",
+    "Week 4",
+    "Week 5",
+    "Week 6",
+    "Week 7",
+    "Week 8",
+    "Week 9",
+    "Week 10"
+  ],
+  "pages": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    [
+      21,
+      22,
+      23,
+      24,
+      25
+    ]
+  ],
+  "questions": [
+    {
+      "slotId": "cs_mock_10_q01",
+      "week": "Week 4",
+      "topic": "Format with an explicit leading bit",
+      "estimatedMinutes": 4.0,
+      "inputType": "single_choice",
+      "marks": 5,
+      "promptLatex": "A 13-bit floating-point format has one sign bit, six exponent bits with bias 31 and six significand bits, in that order. Unlike IEEE 754, the leading 1 of the significand is stored, so the six bits are read as one bit, the binary point and then five bits. No exponent values are reserved. What decimal value does `1 100100 110010` represent?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "$-57$"
+        },
+        {
+          "id": "b",
+          "labelLatex": "$-25$"
+        },
+        {
+          "id": "c",
+          "labelLatex": "$-50$",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "e",
+          "labelLatex": "$50$"
+        }
+      ],
+      "optionFeedback": {
+        "a": "This adds an implied 1 in front of the stored bits. The leading 1 is already stored.",
+        "b": "This puts the binary point before all six bits. It belongs after the first one.",
+        "c": "The exponent is 5 and the significand is 1.5625.",
+        "d": "One choice matches. Decoding the three fields as described gives a listed value.",
+        "e": "The size is right, but the sign bit is 1."
+      },
+      "solutionLatex": "The sign bit is 1, so the value is negative. The exponent field `100100` is 36, so the exponent is $36-31=5$. The significand is $1.10010_2=1.5625$, with no extra 1 added. The value is $-1.5625\\times2^5=-50$."
+    },
+    {
+      "slotId": "cs_mock_10_q02",
+      "week": "Week 5",
+      "topic": "Register that keeps the instruction",
+      "estimatedMinutes": 2.5,
+      "inputType": "single_choice",
+      "marks": 3,
+      "promptLatex": "In MARIE, PC = `2DB`, `M[2DB]` = `14B9` and `M[4B9]` = `72F0`, all in hexadecimal. The transfers below fetch and execute this `Load` instruction. After the last line, which register still holds the complete instruction word?\n```\nMAR ← PC\nIR  ← M[MAR]\nPC  ← PC + 1\nMAR ← IR[11-0]\nMBR ← M[MAR]\nAC  ← MBR\n```",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "IR, which holds `14B9`",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelLatex": "MBR, which holds `14B9`"
+        },
+        {
+          "id": "c",
+          "labelLatex": "MAR, which holds `14B9`"
+        },
+        {
+          "id": "d",
+          "labelLatex": "AC, which holds `14B9`"
+        },
+        {
+          "id": "e",
+          "labelLatex": "None of the other answers."
+        }
+      ],
+      "optionFeedback": {
+        "a": "IR is written only once, during the fetch.",
+        "b": "In this trace the instruction goes straight to IR. MBR receives the operand `72F0`.",
+        "c": "MAR has only 12 bits. It ends with the address part, `4B9`.",
+        "d": "AC receives the operand `72F0`.",
+        "e": "One choice matches. The register and its contents are listed together."
+      },
+      "solutionLatex": "The second line copies `14B9` into IR, and no later line writes to IR. At the end MAR holds `4B9`, MBR and AC hold `72F0`, and PC holds `2DC`. Only IR still holds the whole instruction."
+    },
+    {
+      "slotId": "cs_mock_10_q03",
+      "week": "Week 6",
+      "topic": "Clear followed by two tests",
+      "estimatedMinutes": 3.5,
+      "inputType": "single_choice",
+      "marks": 4,
+      "promptLatex": "Part of a MARIE programme is shown with hexadecimal addresses. `Skipcond 800` skips the next instruction if AC is greater than zero. `Skipcond 400` skips the next instruction if AC is zero. After the instruction at `71C` has executed, which address is fetched next?\n```\n71A   Clear\n71B   Skipcond 800\n71C   Skipcond 400\n71D   Jump 7A0\n71E   Load 7C3\n71F   Output\n```",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "`71D`"
+        },
+        {
+          "id": "b",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "c",
+          "labelLatex": "`7A0`"
+        },
+        {
+          "id": "d",
+          "labelLatex": "`71F`"
+        },
+        {
+          "id": "e",
+          "labelLatex": "`71E`",
+          "correct": true
+        }
+      ],
+      "optionFeedback": {
+        "a": "This assumes the second test does not skip. AC is zero, so it does.",
+        "b": "One choice matches. Following both tests with AC at zero gives a listed address.",
+        "c": "The `Jump` at `71D` is the instruction that gets skipped.",
+        "d": "This skips two instructions. `Skipcond` skips only one.",
+        "e": "The first test does not skip, and the second skips the `Jump`."
+      },
+      "solutionLatex": "`Clear` sets AC to 0. Zero is not greater than zero, so `Skipcond 800` does not skip and `71C` runs next. `Skipcond 400` tests for zero, so it skips the instruction at `71D`. The next fetch is from `71E`."
+    },
+    {
+      "slotId": "cs_mock_10_q04",
+      "week": "Week 1",
+      "topic": "Level of a Python statement",
+      "estimatedMinutes": 1.5,
+      "inputType": "single_choice",
+      "marks": 2,
+      "promptLatex": "A student types `fuel = tank - used * 3` into a Python file. At which level of the course’s computer hierarchy is this statement written?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "Level 4, assembly language"
+        },
+        {
+          "id": "b",
+          "labelLatex": "Level 5, high-level language",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelLatex": "Level 6, user"
+        },
+        {
+          "id": "d",
+          "labelLatex": "Level 2, machine"
+        },
+        {
+          "id": "e",
+          "labelLatex": "None of the other answers."
+        }
+      ],
+      "optionFeedback": {
+        "a": "One assembly instruction does a single small step. This line needs several of them.",
+        "b": "Python is one of the languages at this level.",
+        "c": "This is the level of finished applications, not of the code used to write them.",
+        "d": "Machine instructions belong to one processor design. This line does not.",
+        "e": "One choice matches. The level that contains Python is listed."
+      },
+      "solutionLatex": "Python, Java and C++ belong to Level 5, the high-level language level. The statement has to be translated into lower-level instructions before the hardware can carry it out."
+    },
+    {
+      "slotId": "cs_mock_10_q05",
+      "week": "Week 10",
+      "topic": "First missing page in a byte range",
+      "estimatedMinutes": 3.5,
+      "inputType": "single_choice",
+      "marks": 4,
+      "promptLatex": "A programme reads 14,000 consecutive bytes in increasing order, starting at virtual byte address 11900. Pages hold 4,096 bytes and are numbered from zero. V is the valid bit and all values are decimal. Which page causes the first page fault?\n$$\\begin{array}{ccc}\\text{Page}&V&\\text{Frame}\\\\\\hline1&0&-\\\\2&1&7\\\\3&1&12\\\\4&1&0\\\\5&0&12\\\\6&0&-\\\\7&1&3\\end{array}$$",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "Page 1"
+        },
+        {
+          "id": "b",
+          "labelLatex": "Page 4"
+        },
+        {
+          "id": "c",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "d",
+          "labelLatex": "Page 5",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "labelLatex": "Page 6"
+        }
+      ],
+      "optionFeedback": {
+        "a": "This is the first invalid row in the table, but the range starts in page 2.",
+        "b": "This page is valid. Frame 0 is an ordinary frame.",
+        "c": "One choice matches. The first invalid page inside the range is listed.",
+        "d": "Pages 2, 3 and 4 are resident, and page 5 is not.",
+        "e": "This page is also absent, but the programme reaches page 5 first."
+      },
+      "solutionLatex": "The first byte is in page 2, since $11900/4096\\approx2.9$. The last byte is at $11900+14000-1=25899$, which is in page 6, since $25899/4096\\approx6.3$. The programme touches pages 2 to 6 in order. Pages 2, 3 and 4 are valid. Page 5 has V equal to 0, so it causes the first fault, and its old frame number does not count."
+    },
+    {
+      "slotId": "cs_mock_10_q06",
+      "week": "Week 1",
+      "topic": "Comparing two transfer rates",
+      "estimatedMinutes": 2.5,
+      "inputType": "single_choice",
+      "marks": 3,
+      "promptLatex": "Link A carries 18.25 MB per second. Link B carries 150 bits per microsecond. Use decimal prefixes. Which link is faster, and by how much?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "Link A, by 4 Mbit/s"
+        },
+        {
+          "id": "b",
+          "labelLatex": "Link B, by 4 Mbit/s",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelLatex": "Link B, by 131.75 Mbit/s"
+        },
+        {
+          "id": "d",
+          "labelLatex": "Link B, by 0.5 Mbit/s"
+        },
+        {
+          "id": "e",
+          "labelLatex": "None of the other answers."
+        }
+      ],
+      "optionFeedback": {
+        "a": "The gap is right, but link A carries 146 Mbit/s and link B carries 150 Mbit/s.",
+        "b": "Link B carries 150 Mbit/s and link A carries 146 Mbit/s.",
+        "c": "This compares megabytes with megabits. Each byte is eight bits.",
+        "d": "The gap is 0.5 megabytes per second, which is 4 megabits per second.",
+        "e": "One choice matches. Putting both rates in the same unit gives a listed result."
+      },
+      "solutionLatex": "Link A carries $18.25\\times8=146$ Mbit/s. There are $10^6$ microseconds in a second, so link B carries $150\\times10^6$ bits per second, or 150 Mbit/s. Link B is faster by $150-146=4$ Mbit/s."
+    },
+    {
+      "slotId": "cs_mock_10_q07",
+      "week": "Week 9",
+      "topic": "Matching tags across four ways",
+      "estimatedMinutes": 4.0,
+      "inputType": "single_choice",
+      "marks": 5,
+      "promptLatex": "A four-way set-associative cache has 32 sets and 16-byte blocks. Addresses are 16 bits long and refer to bytes, with the tag in the highest bits, then the set index and then the byte offset. The processor reads address `B6D4` (hexadecimal). The diagram shows the set that this address selects. Which way holds the requested block?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "Way 0"
+        },
+        {
+          "id": "b",
+          "labelLatex": "Way 1"
+        },
+        {
+          "id": "c",
+          "labelLatex": "Way 2",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "labelLatex": "Way 3"
+        },
+        {
+          "id": "e",
+          "labelLatex": "None of the other answers."
+        }
+      ],
+      "optionFeedback": {
+        "a": "This takes the tag from bits 10 to 4, which mixes in the set index.",
+        "b": "The tag matches, but the valid bit is 0, so the line cannot be used.",
+        "c": "The tag is `5B` and the valid bit is 1.",
+        "d": "This takes the tag from bits 14 to 8. The tag is the top seven bits, 15 to 9.",
+        "e": "One choice matches. A valid line with the right tag is listed."
+      },
+      "solutionLatex": "The offset needs 4 bits and the set index needs 5, so the tag is the top $16-4-5=7$ bits. In binary, `B6D4` is `1011 0110 1101 0100`. The top seven bits are `1011011`, which is `5B` in hexadecimal. Ways 1 and 2 both show this tag, but only way 2 is valid.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"230\" viewBox=\"0 0 480 230\" role=\"img\" aria-label=\"Four ways of the selected set. Way 0 is valid with tag 6D. Way 1 is not valid with tag 5B. Way 2 is valid with tag 5B. Way 3 is valid with tag 36.\"><g font-family=\"sans-serif\" text-anchor=\"middle\" font-size=\"16\"><rect x=\"40\" y=\"6\" width=\"400\" height=\"36\" fill=\"#15354D\"/><text x=\"240\" y=\"30\" fill=\"white\" font-weight=\"bold\">Set selected by the address</text><rect x=\"40\" y=\"42\" width=\"120\" height=\"36\" fill=\"#B9E4DD\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"100\" y=\"66\" fill=\"#14344C\" font-weight=\"bold\">Way</text><rect x=\"160\" y=\"42\" width=\"120\" height=\"36\" fill=\"#B9E4DD\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"220\" y=\"66\" fill=\"#14344C\" font-weight=\"bold\">Valid bit</text><rect x=\"280\" y=\"42\" width=\"160\" height=\"36\" fill=\"#B9E4DD\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"360\" y=\"66\" fill=\"#14344C\" font-weight=\"bold\">Tag (hex)</text><rect x=\"40\" y=\"78\" width=\"120\" height=\"36\" fill=\"white\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"100\" y=\"102\" fill=\"#14344C\">0</text><rect x=\"160\" y=\"78\" width=\"120\" height=\"36\" fill=\"white\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"220\" y=\"102\" fill=\"#14344C\">1</text><rect x=\"280\" y=\"78\" width=\"160\" height=\"36\" fill=\"white\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"360\" y=\"102\" fill=\"#14344C\">6D</text><rect x=\"40\" y=\"114\" width=\"120\" height=\"36\" fill=\"white\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"100\" y=\"138\" fill=\"#14344C\">1</text><rect x=\"160\" y=\"114\" width=\"120\" height=\"36\" fill=\"white\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"220\" y=\"138\" fill=\"#14344C\">0</text><rect x=\"280\" y=\"114\" width=\"160\" height=\"36\" fill=\"white\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"360\" y=\"138\" fill=\"#14344C\">5B</text><rect x=\"40\" y=\"150\" width=\"120\" height=\"36\" fill=\"white\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"100\" y=\"174\" fill=\"#14344C\">2</text><rect x=\"160\" y=\"150\" width=\"120\" height=\"36\" fill=\"white\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"220\" y=\"174\" fill=\"#14344C\">1</text><rect x=\"280\" y=\"150\" width=\"160\" height=\"36\" fill=\"white\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"360\" y=\"174\" fill=\"#14344C\">5B</text><rect x=\"40\" y=\"186\" width=\"120\" height=\"36\" fill=\"white\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"100\" y=\"210\" fill=\"#14344C\">3</text><rect x=\"160\" y=\"186\" width=\"120\" height=\"36\" fill=\"white\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"220\" y=\"210\" fill=\"#14344C\">1</text><rect x=\"280\" y=\"186\" width=\"160\" height=\"36\" fill=\"white\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"360\" y=\"210\" fill=\"#14344C\">36</text></g></svg>"
+    },
+    {
+      "slotId": "cs_mock_10_q08",
+      "week": "Week 5",
+      "topic": "Memory left after an I/O range",
+      "estimatedMinutes": 3.5,
+      "inputType": "single_choice",
+      "marks": 4,
+      "promptLatex": "A processor uses 18-bit addresses, each referring to one byte. Addresses `3C000` to `3F7FF` (hexadecimal), including both ends, are reserved for I/O devices. Every other address refers to a byte of usable memory. How many bytes of usable memory are there?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "247,809"
+        },
+        {
+          "id": "b",
+          "labelLatex": "14,336"
+        },
+        {
+          "id": "c",
+          "labelLatex": "245,760"
+        },
+        {
+          "id": "d",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "e",
+          "labelLatex": "247,808",
+          "correct": true
+        }
+      ],
+      "optionFeedback": {
+        "a": "This counts the reserved range one byte short. Both end addresses are included.",
+        "b": "This is the size of the reserved range.",
+        "c": "This reserves everything from `3C000` to the top of memory. The range stops at `3F7FF`.",
+        "d": "One choice matches. Subtracting the reserved bytes from the total gives a listed number.",
+        "e": "The total is 262,144 bytes and 14,336 of them are reserved."
+      },
+      "solutionLatex": "There are $2^{18}=262{,}144$ addresses. The reserved range has $\\mathrm{3F7FF}-\\mathrm{3C000}+1=\\mathrm{3800}$ addresses in hexadecimal, which is 14,336. The usable memory is $262144-14336=247{,}808$ bytes."
+    },
+    {
+      "slotId": "cs_mock_10_q09",
+      "week": "Week 2",
+      "topic": "Scaled signed-magnitude encoding",
+      "estimatedMinutes": 3.5,
+      "inputType": "single_choice",
+      "marks": 4,
+      "promptLatex": "A ten-bit signed-magnitude word has one sign bit, four integer bits and five fraction bits. The sign bit is 1 for a negative number. Which word stores $-6.71875$ exactly?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "`1100101000`"
+        },
+        {
+          "id": "b",
+          "labelLatex": "`1100101001`"
+        },
+        {
+          "id": "c",
+          "labelLatex": "`0011010111`"
+        },
+        {
+          "id": "d",
+          "labelLatex": "None of the other answers.",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "labelLatex": "`1110101110`"
+        }
+      ],
+      "optionFeedback": {
+        "a": "This inverts the bits of the positive number, as in one’s complement.",
+        "b": "This is the two’s-complement form.",
+        "c": "This is $+6.71875$. The sign bit must be 1.",
+        "d": "The word is `1011010111`. No other choice gives this.",
+        "e": "This scales by 64 instead of 32, so the magnitude is twice as large."
+      },
+      "solutionLatex": "Five fraction bits mean the magnitude is stored as a multiple of $\\tfrac1{32}$. Since $6.71875\\times32=215$, the nine magnitude bits are `011010111`. Adding the sign bit 1 in front gives `1011010111`, which is not listed."
+    },
+    {
+      "slotId": "cs_mock_10_q10",
+      "week": "Week 8",
+      "topic": "Moving code above a branch",
+      "estimatedMinutes": 3.0,
+      "inputType": "single_choice",
+      "marks": 3,
+      "promptLatex": "A compiler wants to move I3 so that it runs just before I2. The programme must give the same results whether or not the branch is taken. Is the move safe?\n```\nI1:       R3 ← R1 + R2\nI2:       if R3 = 0, branch to I5\nI3:       R5 ← R4 - R6\nI4:       R7 ← R5 + R1\nI5:       R8 ← R5 + R2\n```",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "No, because I5 would read the wrong R5 when the branch is taken",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelLatex": "No, because I3 would change the register that I2 tests"
+        },
+        {
+          "id": "c",
+          "labelLatex": "Yes, because I3 does not depend on I1 or change R3"
+        },
+        {
+          "id": "d",
+          "labelLatex": "Yes, because I4 would still run after I3"
+        },
+        {
+          "id": "e",
+          "labelLatex": "None of the other answers."
+        }
+      ],
+      "optionFeedback": {
+        "a": "On that path the original programme never runs I3, so I5 needs the earlier value of R5.",
+        "b": "I2 tests R3, and I3 writes only R5.",
+        "c": "This is true, but it does not protect the path where the branch is taken.",
+        "d": "I4 would get the right value, but I5 also reads R5.",
+        "e": "One choice matches. The right verdict is listed with a correct reason."
+      },
+      "solutionLatex": "In the original programme, taking the branch skips I3, so I5 uses the value that R5 already had. After the move, I3 always runs and overwrites R5. I5 would then read a different value whenever the branch is taken, so the move is not safe."
+    },
+    {
+      "slotId": "cs_mock_10_q11",
+      "week": "Week 4",
+      "topic": "Product that overflows",
+      "estimatedMinutes": 4.0,
+      "inputType": "single_choice",
+      "marks": 5,
+      "promptLatex": "In IEEE 754 single precision, the largest exponent of a normal number is 127. All the numbers below can be stored exactly. Which multiplication overflows?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "$(1.75\\times2^{63})\\times(1\\times2^{64})$"
+        },
+        {
+          "id": "b",
+          "labelLatex": "$(1.5\\times2^{70})\\times(1.25\\times2^{57})$"
+        },
+        {
+          "id": "c",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "d",
+          "labelLatex": "$(1.5\\times2^{61})\\times(1.5\\times2^{66})$",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "labelLatex": "$(1.75\\times2^{80})\\times(1.75\\times2^{46})$"
+        }
+      ],
+      "optionFeedback": {
+        "a": "The result is $1.75\\times2^{127}$, which is still in range.",
+        "b": "The significands give 1.875, so the exponent stays at 127.",
+        "c": "One choice matches. One listed product needs an exponent of 128.",
+        "d": "The significands give 2.25, so normalising raises the exponent to 128.",
+        "e": "The significands give 3.0625, but normalising raises the exponent only from 126 to 127."
+      },
+      "solutionLatex": "Add the exponents, multiply the significands and then normalise. The products are $1.75\\times2^{127}$, $1.875\\times2^{127}$, $2.25\\times2^{127}$ and $3.0625\\times2^{126}$. The third becomes $1.125\\times2^{128}$, which is too large. The fourth becomes $1.53125\\times2^{127}$, which still fits."
+    },
+    {
+      "slotId": "cs_mock_10_q12",
+      "week": "Week 3",
+      "topic": "Difference of two negative values",
+      "estimatedMinutes": 4.5,
+      "inputType": "single_choice",
+      "marks": 5,
+      "promptLatex": "A ten-bit two’s-complement unit holds A = `1101000101` and B = `1001101010`. It computes A − B and keeps ten bits. What does it store?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "`0110101111`"
+        },
+        {
+          "id": "b",
+          "labelLatex": "`0011011011`",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "d",
+          "labelLatex": "`1100100101`"
+        },
+        {
+          "id": "e",
+          "labelLatex": "`0011011010`"
+        }
+      ],
+      "optionFeedback": {
+        "a": "This adds B instead of subtracting it.",
+        "b": "The values are $-187$ and $-406$, and their difference is 219.",
+        "c": "One choice matches. Adding the negative of B to A gives a listed word.",
+        "d": "This is B − A, or $-219$.",
+        "e": "This inverts B but does not add 1."
+      },
+      "solutionLatex": "As unsigned patterns, A is 837 and B is 618, so A is $837-1024=-187$ and B is $618-1024=-406$. The difference is $-187-(-406)=219$, which is in range. In ten bits, 219 is `0011011011`. The unit gets this by adding A to `0110010110`, the negative of B, and discarding the carry."
+    },
+    {
+      "slotId": "cs_mock_10_q13",
+      "week": "Week 2",
+      "topic": "Base six to binary",
+      "estimatedMinutes": 3.5,
+      "inputType": "single_choice",
+      "marks": 4,
+      "promptLatex": "Convert the base-six integer $3425_6$ to unsigned binary.",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "`11100010101`"
+        },
+        {
+          "id": "b",
+          "labelLatex": "`10011011100`"
+        },
+        {
+          "id": "c",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "d",
+          "labelLatex": "`1001010011`"
+        },
+        {
+          "id": "e",
+          "labelLatex": "`1100101001`",
+          "correct": true
+        }
+      ],
+      "optionFeedback": {
+        "a": "This writes each digit as three bits. That works for base eight, not base six.",
+        "b": "This uses powers of 7 for the place values.",
+        "c": "One choice matches. Expanding in powers of 6 and converting the total gives a listed word.",
+        "d": "This is the correct set of bits read in reverse order.",
+        "e": "The base-six number equals 809."
+      },
+      "solutionLatex": "The place values are $6^3=216$, $6^2=36$, 6 and 1. The number is $3\\times216+4\\times36+2\\times6+5=648+144+12+5=809$. In binary, $809=512+256+32+8+1$, which is `1100101001`."
+    },
+    {
+      "slotId": "cs_mock_10_q14",
+      "week": "Week 10",
+      "topic": "Access time with a cache and page faults",
+      "estimatedMinutes": 5.0,
+      "inputType": "single_choice",
+      "marks": 6,
+      "promptLatex": "Every reference first checks a cache, which takes 4 ns and hits 92% of the time. Each cache miss then uses main memory, which takes a further 110 ns. For one cache miss in 5,000, the page is not in memory, and this adds a further 6 ms. Address translation takes no extra time. What is the mean time per reference?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "None of the other answers.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelLatex": "12.8 ns"
+        },
+        {
+          "id": "c",
+          "labelLatex": "1,212.8 ns"
+        },
+        {
+          "id": "d",
+          "labelLatex": "104.8 ns"
+        },
+        {
+          "id": "e",
+          "labelLatex": "100 ns"
+        }
+      ],
+      "optionFeedback": {
+        "a": "The mean is 108.8 ns. No other choice gives this.",
+        "b": "This leaves out the page faults. They are rare but very slow.",
+        "c": "This lets one reference in 5,000 cause a fault. The rate given is for cache misses only.",
+        "d": "This leaves out the 4 ns cache check, which every reference pays.",
+        "e": "This leaves out the 110 ns memory access made by every cache miss."
+      },
+      "solutionLatex": "A fault adds $6\\text{ ms}=6{,}000{,}000$ ns. Averaged over the cache misses, this is $6000000/5000=1200$ ns. A miss therefore costs a mean of $110+1200=1310$ ns after the cache check. Only 8% of references miss, so the mean is $4+0.08\\times1310=108.8$ ns, which is not listed."
+    },
+    {
+      "slotId": "cs_mock_10_q15",
+      "week": "Week 8",
+      "topic": "Weighted CPI from latency groups",
+      "estimatedMinutes": 3.0,
+      "inputType": "single_choice",
+      "marks": 3,
+      "promptLatex": "The table shows the instructions executed by a programme. What is its mean number of cycles per instruction (CPI)?\n$$\\begin{array}{lcc}\\text{Type}&\\text{Share}&\\text{Cycles}\\\\\\hline\\text{Integer}&42\\%&1\\\\\\text{Logic}&13\\%&1\\\\\\text{Load}&18\\%&4\\\\\\text{Store}&12\\%&4\\\\\\text{Branch}&15\\%&2\\end{array}$$",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "2.40"
+        },
+        {
+          "id": "b",
+          "labelLatex": "2.33"
+        },
+        {
+          "id": "c",
+          "labelLatex": "2.05",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "e",
+          "labelLatex": "1.57"
+        }
+      ],
+      "optionFeedback": {
+        "a": "This is the plain mean of the five cycle counts. It ignores how often each type runs.",
+        "b": "This is the plain mean of 1, 4 and 2. Each group needs its share of the instructions.",
+        "c": "The groups contribute 0.55, 1.20 and 0.30 cycles.",
+        "d": "One choice matches. Weighting each latency by its total share gives a listed CPI.",
+        "e": "This leaves out the store instructions."
+      },
+      "solutionLatex": "Group the types by latency. One-cycle instructions make up $42+13=55\\%$, four-cycle instructions make up $18+12=30\\%$, and two-cycle instructions make up 15%. The mean is $0.55\\times1+0.30\\times4+0.15\\times2=2.05$ cycles per instruction."
+    },
+    {
+      "slotId": "cs_mock_10_q16",
+      "week": "Week 10",
+      "topic": "Page table size with larger pages",
+      "estimatedMinutes": 3.0,
+      "inputType": "single_choice",
+      "marks": 3,
+      "promptLatex": "A system has 30-bit virtual byte addresses and 8 KiB pages. Its single-level page table has one 5-byte entry for every virtual page, with no gaps. The page size is doubled to 16 KiB, and nothing else changes. What happens to the size of the page table? Use 1 KiB = 1024 bytes.",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "It rises from 640 KiB to 1,280 KiB"
+        },
+        {
+          "id": "b",
+          "labelLatex": "It stays at 640 KiB"
+        },
+        {
+          "id": "c",
+          "labelLatex": "It falls from 640 KiB to 160 KiB"
+        },
+        {
+          "id": "d",
+          "labelLatex": "It falls from 640 KiB to 320 KiB",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "labelLatex": "None of the other answers."
+        }
+      ],
+      "optionFeedback": {
+        "a": "This doubles the table. Larger pages mean fewer entries.",
+        "b": "The entry size stays the same, but the number of entries does not.",
+        "c": "This divides by four. Doubling the page size only halves the number of pages.",
+        "d": "The number of pages halves from $2^{17}$ to $2^{16}$.",
+        "e": "One choice matches. Counting the entries before and after gives a listed change."
+      },
+      "solutionLatex": "An 8 KiB page needs 13 offset bits, so there are $2^{30-13}=2^{17}$ pages. The table holds $2^{17}\\times5=655{,}360$ bytes, or 640 KiB. A 16 KiB page needs 14 offset bits, so there are $2^{16}$ pages and the table holds $2^{16}\\times5=327{,}680$ bytes, or 320 KiB."
+    },
+    {
+      "slotId": "cs_mock_10_q17",
+      "week": "Week 5",
+      "topic": "Words and bits on a chip",
+      "estimatedMinutes": 2.5,
+      "inputType": "single_choice",
+      "marks": 3,
+      "promptLatex": "A memory chip is described as 512K × 36. Here K means 1024 and 1 Mbit means $2^{20}$ bits. How many words does the chip hold, and what is its total capacity?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "524,288 words and 144 Mbit"
+        },
+        {
+          "id": "b",
+          "labelLatex": "524,288 words and 18 Mbit",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "d",
+          "labelLatex": "65,536 words and 18 Mbit"
+        },
+        {
+          "id": "e",
+          "labelLatex": "524,288 words and 36 Mbit"
+        }
+      ],
+      "optionFeedback": {
+        "a": "This multiplies by 8 as well. The width of 36 is already in bits.",
+        "b": "The first number gives the words and the second gives the bits in each word.",
+        "c": "One choice matches. The word count and the capacity are listed together.",
+        "d": "This divides the number of words by 8. The 512K already counts words.",
+        "e": "This treats 512K as a full 1024K. It is half of that."
+      },
+      "solutionLatex": "The chip holds $512\\times1024=524{,}288$ words. Each word has 36 bits, so the capacity is $524288\\times36=18{,}874{,}368$ bits. Dividing by $2^{20}$ gives 18 Mbit."
+    },
+    {
+      "slotId": "cs_mock_10_q18",
+      "week": "Week 9",
+      "topic": "Hits with two block sizes",
+      "estimatedMinutes": 3.5,
+      "inputType": "single_choice",
+      "marks": 4,
+      "promptLatex": "A programme reads single bytes at decimal addresses 200, 205, 214, 222, 228, 250, 207 and 255, in that order. The cache starts empty and is large enough that nothing is ever evicted. Blocks start at multiples of the block size. How many reads hit with 8-byte blocks, and how many hit with 32-byte blocks?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "5 and 2"
+        },
+        {
+          "id": "b",
+          "labelLatex": "6 and 3"
+        },
+        {
+          "id": "c",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "d",
+          "labelLatex": "3 and 3"
+        },
+        {
+          "id": "e",
+          "labelLatex": "3 and 6",
+          "correct": true
+        }
+      ],
+      "optionFeedback": {
+        "a": "These are the numbers of misses.",
+        "b": "This has the two block sizes the wrong way round.",
+        "c": "One choice matches. Counting repeated blocks for each size gives a listed pair.",
+        "d": "This assumes the block size makes no difference. Larger blocks bring in more nearby bytes.",
+        "e": "The reads touch five different 8-byte blocks but only two different 32-byte blocks."
+      },
+      "solutionLatex": "Dividing by 8 and rounding down gives blocks 25, 25, 26, 27, 28, 31, 25 and 31. Five are different, so there are 5 misses and 3 hits. Dividing by 32 gives blocks 6, 6, 6, 6, 7, 7, 6 and 7. Two are different, so there are 2 misses and 6 hits."
+    },
+    {
+      "slotId": "cs_mock_10_q19",
+      "week": "Week 7",
+      "topic": "One halfword in two byte orders",
+      "estimatedMinutes": 4.0,
+      "inputType": "single_choice",
+      "marks": 5,
+      "promptLatex": "The table shows part of memory, with addresses and bytes in hexadecimal. Two machines each read the 16-bit two’s-complement value that starts at address `D38`. The first machine is big-endian and the second is little-endian. What decimal values do they read, in that order?\n$$\\begin{array}{c|cccccc}\\text{Address}&\\mathrm{D36}&\\mathrm{D37}&\\mathrm{D38}&\\mathrm{D39}&\\mathrm{D3A}&\\mathrm{D3B}\\\\\\hline\\text{Byte}&\\mathrm{F1}&\\mathrm{4A}&\\mathrm{8E}&13&\\mathrm{C5}&60\\end{array}$$",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "$-29165$ and $5006$",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelLatex": "$5006$ and $-29165$"
+        },
+        {
+          "id": "c",
+          "labelLatex": "$36371$ and $5006$"
+        },
+        {
+          "id": "d",
+          "labelLatex": "$-3603$ and $5006$"
+        },
+        {
+          "id": "e",
+          "labelLatex": "None of the other answers."
+        }
+      ],
+      "optionFeedback": {
+        "a": "The two words are `8E13` and `138E`.",
+        "b": "This has the two byte orders the wrong way round.",
+        "c": "This reads `8E13` as unsigned. Its leading bit is 1, so the value is negative.",
+        "d": "This reads `8E13` as signed magnitude.",
+        "e": "One choice matches. Both signed values are listed in the right order."
+      },
+      "solutionLatex": "The bytes at `D38` and `D39` are `8E` and `13`. Big-endian order gives `8E13`, which is 36371 as an unsigned number. Its leading bit is 1, so the signed value is $36371-65536=-29165$. Little-endian order gives `138E`, which is 5006."
+    },
+    {
+      "slotId": "cs_mock_10_q20",
+      "week": "Week 2",
+      "topic": "Symmetric range of a signed word",
+      "estimatedMinutes": 2.5,
+      "inputType": "single_choice",
+      "marks": 3,
+      "promptLatex": "A 13-bit two’s-complement word must be able to hold every integer from $-N$ to $+N$. What is the largest possible $N$, and how many integers does that interval contain?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "$N=4096$, with 8,193 integers"
+        },
+        {
+          "id": "b",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "c",
+          "labelLatex": "$N=4095$, with 8,190 integers"
+        },
+        {
+          "id": "d",
+          "labelLatex": "$N=4095$, with 8,191 integers",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "labelLatex": "$N=8191$, with 16,383 integers"
+        }
+      ],
+      "optionFeedback": {
+        "a": "The word can hold $-4096$, but not $+4096$.",
+        "b": "One choice matches. The limit and the size of the interval are listed together.",
+        "c": "This leaves out zero.",
+        "d": "The positive limit is 4095, and the interval includes zero.",
+        "e": "This uses all 13 bits for the magnitude. One of them carries the sign."
+      },
+      "solutionLatex": "A 13-bit two’s-complement word holds $-4096$ to $+4095$. The positive end sets the limit, so $N=4095$. The interval has 4095 negative integers, 4095 positive integers and zero, which is 8,191 in total."
+    },
+    {
+      "slotId": "cs_mock_10_q21",
+      "week": "Week 8",
+      "topic": "Runtimes from MIPS ratings",
+      "estimatedMinutes": 3.5,
+      "inputType": "single_choice",
+      "marks": 4,
+      "promptLatex": "Processor A runs at 900 MIPS (million instructions per second) and executes 5.4 billion instructions for a programme. Processor B runs at 640 MIPS and executes 3.52 billion instructions for the same programme. One billion is $10^9$. Which processor finishes sooner, and by how much?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "A, by 0.5 s"
+        },
+        {
+          "id": "b",
+          "labelLatex": "A, by 1.6 s"
+        },
+        {
+          "id": "c",
+          "labelLatex": "B, by 0.5 s",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "labelLatex": "B, by 4.5 s"
+        },
+        {
+          "id": "e",
+          "labelLatex": "None of the other answers."
+        }
+      ],
+      "optionFeedback": {
+        "a": "The gap is right, but A takes 6.0 s and B takes 5.5 s.",
+        "b": "This gives both processors the 3.52 billion instructions of B. A executes more.",
+        "c": "B is slower per instruction but has far fewer to execute.",
+        "d": "This divides each instruction count by the rate of the other processor.",
+        "e": "One choice matches. Comparing the two runtimes gives a listed result."
+      },
+      "solutionLatex": "Processor A takes $(5.4\\times10^9)/(900\\times10^6)=6.0$ s. Processor B takes $(3.52\\times10^9)/(640\\times10^6)=5.5$ s. Processor B finishes 0.5 s sooner, even though its MIPS rating is lower."
+    },
+    {
+      "slotId": "cs_mock_10_q22",
+      "week": "Week 3",
+      "topic": "Smallest width for a product",
+      "estimatedMinutes": 3.5,
+      "inputType": "single_choice",
+      "marks": 4,
+      "promptLatex": "An unsigned multiplier takes one input from 0 to 170 and another from 0 to 95, both in decimal. What is the smallest number of bits that can hold every possible product?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "15 bits"
+        },
+        {
+          "id": "b",
+          "labelLatex": "14 bits",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelLatex": "13 bits"
+        },
+        {
+          "id": "d",
+          "labelLatex": "16 bits"
+        },
+        {
+          "id": "e",
+          "labelLatex": "None of the other answers."
+        }
+      ],
+      "optionFeedback": {
+        "a": "This adds the input widths of 8 and 7 bits. That is always enough, but here one bit is never used.",
+        "b": "The largest product is 16150, which is less than $2^{14}$.",
+        "c": "Thirteen bits reach only 8191.",
+        "d": "This doubles the width of the larger input.",
+        "e": "One choice matches. Checking the largest product against powers of two gives a listed width."
+      },
+      "solutionLatex": "The largest product is $170\\times95=16150$. Thirteen bits hold values up to $2^{13}-1=8191$, which is too small. Fourteen bits hold values up to $2^{14}-1=16383$, which is enough. The smallest width is 14 bits."
+    },
+    {
+      "slotId": "cs_mock_10_q23",
+      "week": "Week 6",
+      "topic": "Input recovered from an output",
+      "estimatedMinutes": 5.0,
+      "inputType": "single_choice",
+      "marks": 7,
+      "promptLatex": "A user enters one decimal number when this MARIE programme asks for input. The programme then outputs 61. What number did the user enter?\n```\n        .org 1E6\n        Input\n        Store Seed\n        Add Seed\n        Add Seed\n        Subt Shift\n        Store Work\n        Add Work\n        Add Bonus\n        Output\n        Halt\nSeed,   DEC 0\nWork,   DEC 0\nShift,  DEC 28\nBonus,  DEC 15\n```",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "22"
+        },
+        {
+          "id": "b",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "c",
+          "labelLatex": "51"
+        },
+        {
+          "id": "d",
+          "labelLatex": "23"
+        },
+        {
+          "id": "e",
+          "labelLatex": "17",
+          "correct": true
+        }
+      ],
+      "optionFeedback": {
+        "a": "This adds Bonus when working backwards. It must be subtracted.",
+        "b": "One choice matches. Undoing each step in reverse order gives a listed input.",
+        "c": "This stops before dividing by 3. The input is added to itself twice.",
+        "d": "This is the value stored in Work.",
+        "e": "Three times 17 less 28 is 23, and twice 23 plus 15 is 61."
+      },
+      "solutionLatex": "Let the input be $x$. After the two `Add Seed` instructions AC holds $3x$, and `Subt Shift` makes it $3x-28$. This is stored in Work and stays in AC, so `Add Work` doubles it. Working back from the output, $61-15=46$, then $46/2=23$, then $23+28=51$, and finally $51/3=17$."
+    },
+    {
+      "slotId": "cs_mock_10_q24",
+      "week": "Week 1",
+      "topic": "Clock rate from a cycle count",
+      "estimatedMinutes": 2.0,
+      "inputType": "single_choice",
+      "marks": 2,
+      "promptLatex": "A logic analyser counts 93,600 full clock cycles in 2.6 ms. What is the clock rate?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "36 MHz",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelLatex": "36 kHz"
+        },
+        {
+          "id": "c",
+          "labelLatex": "243.36 MHz"
+        },
+        {
+          "id": "d",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "e",
+          "labelLatex": "3.6 MHz"
+        }
+      ],
+      "optionFeedback": {
+        "a": "This is 36,000 cycles in each millisecond.",
+        "b": "This treats 36,000 cycles per millisecond as cycles per second.",
+        "c": "This multiplies the count by the time. The count should be divided by the time.",
+        "d": "One choice matches. Dividing the count by the time in seconds gives a listed rate.",
+        "e": "The decimal point is one place out."
+      },
+      "solutionLatex": "The clock rate is the number of cycles divided by the time in seconds. This is $93600/(2.6\\times10^{-3})=36\\times10^6$ cycles per second, or 36 MHz."
+    },
+    {
+      "slotId": "cs_mock_10_q25",
+      "week": "Week 7",
+      "topic": "Cycle time from a stalled run",
+      "estimatedMinutes": 4.0,
+      "inputType": "single_choice",
+      "marks": 5,
+      "promptLatex": "An eight-stage pipeline starts empty and runs 37 instructions. Each stage takes one clock cycle, and one instruction enters per cycle except when the pipeline stalls. Stalls add 16 cycles in total. The whole run takes 51 ns, up to the end of the last instruction. What is the clock cycle time, to three decimal places?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "1.159 ns"
+        },
+        {
+          "id": "b",
+          "labelLatex": "0.962 ns"
+        },
+        {
+          "id": "c",
+          "labelLatex": "None of the other answers.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "labelLatex": "1.378 ns"
+        },
+        {
+          "id": "e",
+          "labelLatex": "0.836 ns"
+        }
+      ],
+      "optionFeedback": {
+        "a": "This leaves out the 16 stall cycles.",
+        "b": "This leaves out the seven cycles needed to fill the pipeline.",
+        "c": "The run takes 60 cycles, so the cycle time is 0.850 ns. No other choice gives this.",
+        "d": "This divides only by the number of instructions.",
+        "e": "This adds all eight stages to the 37 instructions. The first instruction is then counted twice."
+      },
+      "solutionLatex": "Without stalls, 37 instructions on eight stages take $8+37-1=44$ cycles. The stalls bring this to $44+16=60$ cycles. The cycle time is $51/60=0.850$ ns, which is not listed."
+    }
+  ]
+}
