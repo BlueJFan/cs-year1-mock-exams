@@ -69,6 +69,13 @@ export function formatDuration(startIso, endIso) {
 }
 
 export const marks = (n) => n.toFixed(2);
+
+const percentageFormat = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 });
+export const gradeSuffix = (score, maxMarks) => {
+  const percentage = maxMarks === 0 ? 0 : (score / maxMarks) * 100;
+  return ` out of ${marks(maxMarks)} (${percentageFormat.format(percentage)}%)`;
+};
+
 export const signed = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
 
 export const pageHeading = (text) => el('h1', { tabindex: '-1', class: 'quiz-title' },

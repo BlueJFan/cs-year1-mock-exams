@@ -22,8 +22,27 @@ export function splitMath(source) {
   return parts;
 }
 
+// ```fenced``` or <pre><code> blocks, and `inline` code. Nothing inside them is read as math or HTML.
+const CODE = /```(?:[\w-]*\n)?([\s\S]*?)\n?```|<pre><code>\n?([\s\S]*?)\n?<\/code><\/pre>|`([^`\n]+)`/g;
+// Math spans are matched first so a backtick inside $...$ stays part of the formula.
+const TOKEN = new RegExp(`\\\\.|\\$\\$(?:\\\\.|[^\\\\])*?\\$\\$|\\$(?:\\\\.|[^\\\\$])*\\$|${CODE.source}`, 'g');
+
 export function richText(source) {
   const fragment = document.createDocumentFragment();
+  let from = 0;
+  for (const match of source.matchAll(TOKEN)) {
+    const [whole, fenced, tagged, inline] = match;
+    const block = fenced ?? tagged;
+    if (block === undefined && inline === undefined) continue;
+    appendMath(fragment, source.slice(from, match.index));
+    fragment.append(inline === undefined ? el('pre', {}, el('code', {}, block)) : el('code', {}, inline));
+    from = match.index + whole.length;
+  }
+  appendMath(fragment, source.slice(from));
+  return fragment;
+}
+
+function appendMath(fragment, source) {
   for (const part of splitMath(source)) {
     if (part.type === 'text') { fragment.append(part.value); continue; }
     const holder = el('span', { class: part.display ? 'math-display' : 'math-inline' });
@@ -32,7 +51,6 @@ export function richText(source) {
     });
     fragment.append(holder);
   }
-  return fragment;
 }
 
 /** Plain label for accessible names, e.g. "$a$" -> "a". */
@@ -117,8 +135,8 @@ export function verifyRendering(paper) {
     const text = (field, value) => check(field, () => richText(value));
     text('promptLatex', q.promptLatex);
     text('solutionLatex', q.solutionLatex);
-    q.commonTraps.forEach((t, i) => text(`commonTraps[${i}]`, t));
-    Object.entries(q.optionFeedback).forEach(([k, v]) => text(`optionFeedback.${k}`, v));
+    q.commonTraps?.forEach((t, i) => text(`commonTraps[${i}]`, t));
+    Object.entries(q.optionFeedback ?? {}).forEach(([k, v]) => text(`optionFeedback.${k}`, v));
     q.options?.forEach((o) => text(`option ${o.id}`, o.labelLatex));
     q.header?.forEach((h, i) => text(`header[${i}]`, h));
     q.rows?.flat().forEach((c) => c.fixedLatex !== undefined && text('fixedLatex', c.fixedLatex));

@@ -100,10 +100,10 @@ function validateRecord(record, examId) {
 function validateAttempt(a, examId) {
   need(isObject(a) && typeof a.attemptId === 'string' && /^[\w-]+$/.test(a.attemptId));
   need(a.examId === examId && isDate(a.startedAt));
-  need(a.page === 1 || a.page === 2);
-  need(Number.isInteger(a.focused) && a.focused >= 1 && a.focused <= 10);
   need(a.view === 'quiz' || a.view === 'summary');
   validatePaper(a.snapshot, examId, { snapshot: true });
+  need(Number.isInteger(a.page) && a.page >= 1 && a.page <= a.snapshot.pages.length);
+  need(Number.isInteger(a.focused) && a.focused >= 1 && a.focused <= a.snapshot.questions.length);
   need(a.mode === undefined || a.mode === 'untimed' || (a.mode === 'timed' && isDate(a.deadline)));
   need(isObject(a.answers) && Array.isArray(a.flags));
   const questions = new Map(a.snapshot.questions.map((q) => [q.slotId, q]));
@@ -113,6 +113,7 @@ function validateAttempt(a, examId) {
     need(q);
     if (q.inputType === 'checkbox') need(Array.isArray(response) && response.every((id) => q.options.some((o) => o.id === id)));
     else if (q.inputType === 'numeric') need(typeof response === 'string');
+    else if (q.inputType === 'single_choice') need(response === '' || q.options.some((o) => o.id === response));
     else need(isObject(response) && Object.entries(response).every(([id, v]) => typeof v === 'string' && q.blanks.some((b) => b.id === id)));
   }
 }

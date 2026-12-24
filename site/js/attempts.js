@@ -1,13 +1,17 @@
 // Attempt lifecycle on top of the storage record.
 import { open, save } from './storage.js';
-import { gradeAttempt } from './grading.js';
+import { gradeAttempt, totalMarksOf } from './grading.js';
 
 const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
 export const route = (examId, view, attemptId) => `#/${examId}/${view}${attemptId ? `/${attemptId}` : ''}`;
 
 export const lastSubmitted = (record) => record.submitted.at(-1) ?? null;
-export const bestTotal = (record) => (record.submitted.length ? Math.max(...record.submitted.map((a) => a.total)) : null);
+export const bestAttempt = (record) => record.submitted.reduce(
+  (best, a) => (best && best.total >= a.total ? best : a), null);
+
+// Older submissions carry the matching paper's metadata in their saved snapshot.
+export const attemptMaxMarks = (attempt) => attempt.totalMarks ?? totalMarksOf(attempt.snapshot);
 
 export const isExpired = (draft) => draft?.mode === 'timed' && Date.now() >= Date.parse(draft.deadline);
 

@@ -1,5 +1,5 @@
 // Active quiz pages and the Summary of attempt.
-import { el, button, primaryButton, confirmDialog, pageHeading, breadcrumb } from '../dom.js';
+import { el, button, primaryButton, confirmDialog, marks, pageHeading, breadcrumb } from '../dom.js';
 import { richText, diagram, plain } from '../render.js';
 import { open, save } from '../storage.js';
 import { route, submitAttempt, secondsLeft, formatClock } from '../attempts.js';
@@ -33,6 +33,23 @@ function controls(q, response, update) {
           },
         }),
         el('span', {}, richText(option.labelLatex)))));
+  }
+  if (q.inputType === 'single_choice') {
+    const radios = q.options.map((option) => el('input', {
+      type: 'radio', name: q.slotId, value: option.id, checked: response === option.id,
+      onchange: () => { clear.hidden = false; update(option.id); },
+    }));
+    const clear = button('Clear my choice', () => {
+      radios.forEach((radio) => { radio.checked = false; });
+      clear.hidden = true;
+      update('');
+      radios[0].focus();
+    }, { class: 'btn link clear-choice' });
+    clear.hidden = !response;
+    return el('fieldset', { class: 'options' },
+      el('legend', { class: 'sr-only' }, 'Select one'),
+      q.options.map((option, i) => el('label', { class: 'option' }, radios[i], el('span', {}, richText(option.labelLatex)))),
+      clear);
   }
   if (q.inputType === 'numeric') {
     const hintId = `${q.slotId}-hint`;
@@ -163,7 +180,7 @@ export function quizView(app, draft) {
     el('div', { class: 'info' },
       el('h2', {}, 'Question ', el('span', { class: 'q-number' }, String(number))),
       statusText,
-      el('p', {}, 'Marked out of 10.00'),
+      el('p', {}, `Marked out of ${marks(q.marks)}`),
       flag),
     el('div', { class: 'body' },
       el('div', { class: 'prompt' }, richText(q.promptLatex)),
@@ -190,8 +207,9 @@ export function quizView(app, draft) {
     nav.node,
     el('div', { class: 'questions' }, questions,
       el('div', { class: 'actions page-actions' },
-        draft.page === 2 ? button('Previous page', () => turn(1)) : null,
-        draft.page === 1 ? primaryButton('Next page', () => turn(2)) : primaryButton('Finish attempt...', finish))));
+        draft.page > 1 ? button('Previous page', () => turn(draft.page - 1)) : null,
+        draft.page < snapshot.pages.length
+          ? primaryButton('Next page', () => turn(draft.page + 1)) : primaryButton('Finish attempt...', finish))));
 }
 
 export function summaryView(app, draft) {
@@ -220,7 +238,9 @@ export function summaryView(app, draft) {
       title: 'Submit all your answers and finish?',
       lines: [
         `Unanswered questions: ${count('unanswered')}. Incomplete questions: ${count('incomplete')}.`,
-        'Blanks earn zero, completed table cells still count, and submitted answers are locked.',
+        snapshot.questions.some((q) => q.inputType === 'short_answer_table')
+          ? 'Blanks earn zero, completed table cells still count, and submitted answers are locked.'
+          : 'Blanks earn zero and submitted answers are locked.',
       ],
       confirmLabel: 'Submit all and finish',
     });

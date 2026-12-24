@@ -3,7 +3,7 @@
 // Prefixes keep routes and saved attempts separate between modules.
 export const MODULES = [
   { id: 'foc', name: 'Foundation Of Computing Mock Papers', prefix: '', manifest: '../exams/manifest.json' },
-  { id: 'cs', name: 'Computer Systems Mock Papers', prefix: 'cs_', manifest: null },
+  { id: 'cs', name: 'Computer Systems Mock Papers', prefix: 'cs_', manifest: '../exams_cs/manifest.json' },
   { id: 'logic', name: 'Logic Mock Papers (ELA)',prefix: 'logic_', manifest: null },
 ];
 

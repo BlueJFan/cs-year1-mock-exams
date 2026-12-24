@@ -1,12 +1,23 @@
 // Exam hub and KEATS-style start page.
-import { el, button, primaryButton, confirmDialog, formatDate, marks, pageHeading, breadcrumb } from '../dom.js';
+import { el, button, primaryButton, confirmDialog, formatDate, marks, gradeSuffix, pageHeading, breadcrumb } from '../dom.js';
 import { examIdOf } from '../data.js';
 import { open, setAsideCorrupt } from '../storage.js';
-import { route, lastSubmitted, bestTotal, startAttempt, discardDraft } from '../attempts.js';
-import { responseStatus } from '../grading.js';
+import { route, lastSubmitted, bestAttempt, attemptMaxMarks, startAttempt, discardDraft } from '../attempts.js';
+import { responseStatus, totalMarksOf } from '../grading.js';
 
 const go = (hash) => { location.hash = hash; };
-const score = (total) => (total === null || total === undefined ? '—' : `${marks(total)} / 100`);
+const score = (attempt) => attempt ? `${marks(attempt.total)}${gradeSuffix(attempt.total, attemptMaxMarks(attempt))}` : '—';
+
+/** Start-page rules, worded for the question types the paper actually has. */
+function instructions(paper) {
+  const has = (type) => paper.questions.some((q) => q.inputType === type);
+  if (!has('single_choice')) {
+    return 'Answer all questions. Select all correct choices and only those. Wrong selections deduct marks within that question. Each question has a minimum of zero.';
+  }
+  return ['Answer all questions. Choose one option for each single-choice question; there is no negative marking.',
+    has('checkbox') ? 'For checkbox questions, select all correct choices and only those; wrong selections deduct marks within that question, with a minimum of zero.' : '',
+  ].filter(Boolean).join(' ');
+}
 
 async function resetDraft(examId, after) {
   const ok = await confirmDialog({
@@ -67,9 +78,9 @@ function card(file, item, app) {
     el('p', {}, paper.subtitle),
     el('dl', {},
       el('dt', {}, 'Status'), el('dd', {}, status),
-      el('dt', {}, 'Saved progress'), el('dd', {}, draft ? `${answered} of 10 answered` : '—'),
-      el('dt', {}, 'Last grade'), el('dd', {}, score(last?.total)),
-      el('dt', {}, 'Best score'), el('dd', {}, score(bestTotal(entry.record)))),
+      el('dt', {}, 'Saved progress'), el('dd', {}, draft ? `${answered} of ${draft.snapshot.questions.length} answered` : '—'),
+      el('dt', {}, 'Last grade'), el('dd', {}, score(last)),
+      el('dt', {}, 'Best score'), el('dd', {}, score(bestAttempt(entry.record)))),
     entry.state === 'corrupt'
       ? corruptPanel(examId, app.render)
       : el('div', { class: 'actions' }, actions));
@@ -78,10 +89,11 @@ function card(file, item, app) {
 export function hubView(app, module) {
   const manifest = app.manifests[module.id];
   const root = el('div', { class: 'wrap' }, breadcrumb(), pageHeading(module.name));
-  if (!module.manifest) {
+  const comingSoon = () => {
     root.append(el('p', {}, 'Mock papers coming soon'), el('p', {}, el('a', { href: '#/' }, '← Back to Modules')));
     return root;
-  }
+  };
+  if (!module.manifest) return comingSoon();
   if (!manifest) {
     root.append(el('p', {}, 'Loading…'));
     return root;
@@ -95,10 +107,7 @@ export function hubView(app, module) {
   if (manifest.rejected.length) {
     root.append(el('p', { class: 'error' }, `${manifest.rejected.length} unrecognised manifest entry/entries ignored.`));
   }
-  if (!manifest.files.length) {
-    root.append(el('p', {}, 'No mocks published yet'));
-    return root;
-  }
+  if (!manifest.files.length) return comingSoon();
   root.append(el('div', { class: 'cards' }, manifest.files.map((f) => card(f, app.papers.get(f), app))));
   return root;
 }
@@ -111,10 +120,10 @@ export function startView(app, paper) {
   const root = el('div', { class: 'wrap' },
     breadcrumb(paper.title), pageHeading(paper.title),
     el('p', {}, paper.subtitle),
-    el('p', {}, '10 questions · 100 marks'),
+    el('p', {}, `${paper.questions.length} questions · ${totalMarksOf(paper)} marks`),
     el('p', {}, 'Repeat attempts are allowed. Grading method: last attempt.'),
-    el('p', { class: 'instructions' }, 'Answer all questions. Select all correct choices and only those. Wrong selections deduct marks within that question. Each question has a minimum of zero.'),
-    el('p', {}, el('strong', {}, 'Last grade: '), score(last?.total)));
+    el('p', { class: 'instructions' }, instructions(paper)),
+    el('p', {}, el('strong', {}, 'Last grade: '), score(last)));
 
   if (entry.state === 'corrupt') {
     root.append(corruptPanel(examId, app.render));
@@ -144,7 +153,7 @@ export function startView(app, paper) {
       el('th', { scope: 'row' }, `Attempt ${i + 1}`),
       el('td', {}, formatDate(a.startedAt)),
       el('td', {}, 'Finished'),
-      el('td', {}, score(a.total)),
+      el('td', {}, score(a)),
       el('td', {}, el('a', { href: route(examId, 'review', a.attemptId) }, 'Review'))));
     if (draft) {
       rows.push(el('tr', {},
