@@ -1,0 +1,1056 @@
+{
+  "examId": "cs_mock_08",
+  "title": "Computer Systems – Mock Exam 08",
+  "subtitle": "4CCS1CS1 • Answer all 25 questions. Choose one option per question. 100 marks in total, weighted by question difficulty. Wrong and blank answers earn 0.",
+  "timeLimitMinutes": 120,
+  "totalMarks": 100,
+  "questionCount": 25,
+  "weeksCovered": [
+    "Week 1",
+    "Week 2",
+    "Week 3",
+    "Week 4",
+    "Week 5",
+    "Week 6",
+    "Week 7",
+    "Week 8",
+    "Week 9",
+    "Week 10"
+  ],
+  "pages": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    [
+      21,
+      22,
+      23,
+      24,
+      25
+    ]
+  ],
+  "questions": [
+    {
+      "slotId": "cs_mock_08_q01",
+      "week": "Week 4",
+      "topic": "Exponent field of a product",
+      "estimatedMinutes": 4.5,
+      "inputType": "single_choice",
+      "marks": 6,
+      "promptLatex": "Two positive IEEE 754 single-precision numbers are multiplied. The first has exponent field `10001011` and significand $1.101_2$. The second has exponent field `01111001` and significand $1.011_2$. The bias is 127 and the product is exact. What is the exponent field of the normalised product?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "`10000101`"
+        },
+        {
+          "id": "b",
+          "labelLatex": "`00000111`"
+        },
+        {
+          "id": "c",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "d",
+          "labelLatex": "`10000110`",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "labelLatex": "`10000111`"
+        }
+      ],
+      "optionFeedback": {
+        "a": "This adds the exponents correctly but does not normalise a significand that has reached 2.",
+        "b": "This is the actual exponent, 7. The bias must be added before it is stored.",
+        "c": "One choice matches. The biased exponent after normalising is listed.",
+        "d": "The exponents give 6, normalising adds 1, and the bias makes 134.",
+        "e": "This raises the exponent by 2. The significand needs only one shift."
+      },
+      "solutionLatex": "The fields are 139 and 121, so the exponents are $139-127=12$ and $121-127=-6$. Their sum is 6. The significands multiply to $1.625\\times1.375=2.234375$, which is at least 2, so one right shift is needed and the exponent becomes 7. The stored field is $7+127=134$, or `10000110`."
+    },
+    {
+      "slotId": "cs_mock_08_q02",
+      "week": "Week 8",
+      "topic": "Filling a branch delay slot",
+      "estimatedMinutes": 3.5,
+      "inputType": "single_choice",
+      "marks": 4,
+      "promptLatex": "The instruction in a branch delay slot always runs, whether or not the branch is taken. A compiler wants to move one of I1 to I4 from its present place into the empty slot after I5. The final value of every register must stay the same. Which instruction can it move?\n```\nI1:  R4 ← R1 + R9\nI2:  R7 ← R2 - R6\nI3:  R2 ← R4 + R5\nI4:  R8 ← R3 - R9\nI5:  if R8 = 0, branch to Done\n     (delay slot)\n```",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "I1"
+        },
+        {
+          "id": "b",
+          "labelLatex": "I3",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelLatex": "I2"
+        },
+        {
+          "id": "d",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "e",
+          "labelLatex": "I4"
+        }
+      ],
+      "optionFeedback": {
+        "a": "I3 reads R4, so I1 must run before it.",
+        "b": "Nothing after I3 reads R2 or changes R4 or R5.",
+        "c": "I3 overwrites R2, so a delayed I2 would read the wrong value.",
+        "d": "One choice matches. One listed instruction has no dependency on anything it would pass.",
+        "e": "The branch tests R8, so I4 must finish before it."
+      },
+      "solutionLatex": "I1 supplies R4 to I3. I2 must read R2 before I3 changes it. I4 supplies R8 to the branch. I3 writes R2, which neither I4 nor I5 uses, and its inputs R4 and R5 are not changed later. Only I3 can move into the slot safely."
+    },
+    {
+      "slotId": "cs_mock_08_q03",
+      "week": "Week 1",
+      "topic": "Complete records in flash memory",
+      "estimatedMinutes": 2.5,
+      "inputType": "single_choice",
+      "marks": 3,
+      "promptLatex": "A sensor has 7.3 MB of flash memory, with 1 MB equal to $10^6$ bytes. It stores fixed records of 48 KiB, with 1 KiB equal to $2^{10}$ bytes. How many complete records fit?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "148",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelLatex": "152"
+        },
+        {
+          "id": "c",
+          "labelLatex": "149"
+        },
+        {
+          "id": "d",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "e",
+          "labelLatex": "155"
+        }
+      ],
+      "optionFeedback": {
+        "a": "Each record takes 49,152 bytes, and the space left over is too small for another.",
+        "b": "This treats a KiB as 1,000 bytes.",
+        "c": "This rounds up. The last record would not be complete.",
+        "d": "One choice matches. Dividing in bytes and rounding down gives a listed count.",
+        "e": "This treats the 7.3 MB as 7.3 MiB."
+      },
+      "solutionLatex": "One record is $48\\times1024=49{,}152$ bytes. The memory holds 7,300,000 bytes. The quotient is $7300000/49152\\approx148.5$, so 148 complete records fit."
+    },
+    {
+      "slotId": "cs_mock_08_q04",
+      "week": "Week 10",
+      "topic": "Virtual address from a physical one",
+      "estimatedMinutes": 4.0,
+      "inputType": "single_choice",
+      "marks": 5,
+      "promptLatex": "A process uses 1,024-byte pages. Page and frame numbers start at zero and all values are decimal. V is the valid bit, and rows with V equal to 0 may hold old frame numbers. Every valid row of the page table is shown. Which virtual byte address maps to physical byte address 22197?\n$$\\begin{array}{ccc}\\text{Page}&V&\\text{Frame}\\\\\\hline2&1&13\\\\3&0&21\\\\4&1&8\\\\5&1&30\\\\6&1&21\\\\7&0&-\\end{array}$$",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "3765"
+        },
+        {
+          "id": "b",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "c",
+          "labelLatex": "6144"
+        },
+        {
+          "id": "d",
+          "labelLatex": "7341"
+        },
+        {
+          "id": "e",
+          "labelLatex": "6837",
+          "correct": true
+        }
+      ],
+      "optionFeedback": {
+        "a": "This uses page 3, which shows frame 21 but is not valid.",
+        "b": "One choice matches. The resident page combined with the offset gives a listed address.",
+        "c": "This is the first byte of the correct page. The offset has been left out.",
+        "d": "This finds the offset by subtracting 21,000 instead of $21\\times1024$.",
+        "e": "Page 6 is the valid page in frame 21, and the offset is 693."
+      },
+      "solutionLatex": "$22197=21\\times1024+693$, so the byte is in frame 21 at offset 693. Pages 3 and 6 both show frame 21, but only page 6 is valid. The offset does not change in translation, so the virtual address is $6\\times1024+693=6837$."
+    },
+    {
+      "slotId": "cs_mock_08_q05",
+      "week": "Week 3",
+      "topic": "Adding one’s-complement opposites",
+      "estimatedMinutes": 3.0,
+      "inputType": "single_choice",
+      "marks": 3,
+      "promptLatex": "A ten-bit one’s-complement adder adds `0100110101` to the word for its negative. Any carry out of the leftmost column is added back at the right. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "The carry is 1 and `0000000000` is stored"
+        },
+        {
+          "id": "b",
+          "labelLatex": "The carry is 0 and `0000000000` is stored"
+        },
+        {
+          "id": "c",
+          "labelLatex": "The carry is 0 and `1111111111` is stored",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "e",
+          "labelLatex": "The carry is 1 and `0000000001` is stored"
+        }
+      ],
+      "optionFeedback": {
+        "a": "This is what happens in two’s complement, with the carry discarded.",
+        "b": "The two words differ in every bit, so every column adds to 1 and not 0.",
+        "c": "Each column adds a 0 and a 1, giving negative zero.",
+        "d": "One choice matches. The carry and the stored word are listed together.",
+        "e": "No column produces a carry, so nothing is added back at the right."
+      },
+      "solutionLatex": "The negative is found by inverting every bit, giving `1011001010`. Each column then adds one 0 and one 1, so every sum bit is 1 and there is no carry. The stored word `1111111111` is negative zero in one’s complement."
+    },
+    {
+      "slotId": "cs_mock_08_q06",
+      "week": "Week 6",
+      "topic": "Data label after inline constants",
+      "estimatedMinutes": 3.5,
+      "inputType": "single_choice",
+      "marks": 4,
+      "promptLatex": "A MARIE source file begins with `.org 8B5` (hexadecimal). Four instructions come first, and the fourth is `Jump Main`. Two constants, `Rate, DEC 12` and `Limit, DEC 250`, follow immediately. Five more instructions follow, starting at `Main` and ending with `Halt`. The file ends with `Mask, HEX 00FF` and then `Buffer, DEC 0`. Every instruction or constant occupies one word. What is the hexadecimal address of `Buffer`?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "`8C0`"
+        },
+        {
+          "id": "b",
+          "labelLatex": "None of the other answers.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelLatex": "`8BF`"
+        },
+        {
+          "id": "d",
+          "labelLatex": "`8C2`"
+        },
+        {
+          "id": "e",
+          "labelLatex": "`8C7`"
+        }
+      ],
+      "optionFeedback": {
+        "a": "This is the address of `Mask`.",
+        "b": "Twelve words come before `Buffer`, so its address is `8C1`. No other choice shows this.",
+        "c": "This leaves out the two constants placed after the `Jump`. They occupy memory too.",
+        "d": "This counts `.org` as a word, but it only sets the starting address.",
+        "e": "This adds 12 as though it were a hexadecimal number."
+      },
+      "solutionLatex": "The words before `Buffer` are four instructions, two constants, five instructions and `Mask`, which is $4+2+5+1=12$ words. Twelve is C in hexadecimal, and $\\mathrm{8B5}+\\mathrm{C}=\\mathrm{8C1}$. This address is not listed."
+    },
+    {
+      "slotId": "cs_mock_08_q07",
+      "week": "Week 7",
+      "topic": "Division on a stack machine",
+      "estimatedMinutes": 3.0,
+      "inputType": "single_choice",
+      "marks": 4,
+      "promptLatex": "A stack machine runs this code from an empty stack. `Sub` and `Div` each pop the right operand first and then the left operand. They push left minus right and left divided by right. `Add` replaces the top two values with their sum. What value is on top of the stack at the end?\n```\nPush 96\nPush 24\nPush 8\nSub\nDiv\nPush 7\nAdd\n```",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "1"
+        },
+        {
+          "id": "b",
+          "labelLatex": "16"
+        },
+        {
+          "id": "c",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "d",
+          "labelLatex": "13",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "labelLatex": "6"
+        }
+      ],
+      "optionFeedback": {
+        "a": "This subtracts in the wrong order, giving a divisor of $-16$.",
+        "b": "This works out $(96-24)/8+7$. The subtraction uses the top two values, 24 and 8.",
+        "c": "One choice matches. Following the pops and pushes gives a listed value.",
+        "d": "The code works out $96/(24-8)+7$.",
+        "e": "This is the quotient, before 7 is pushed and added."
+      },
+      "solutionLatex": "After three pushes the stack holds 96, 24 and 8, with 8 on top. `Sub` gives $24-8=16$. `Div` gives $96/16=6$. Pushing 7 and adding gives $6+7=13$."
+    },
+    {
+      "slotId": "cs_mock_08_q08",
+      "week": "Week 5",
+      "topic": "Registers after a direct Add",
+      "estimatedMinutes": 3.0,
+      "inputType": "single_choice",
+      "marks": 3,
+      "promptLatex": "MARIE has fetched and decoded `Add D52`. At this point AC = `1C7E` and memory word `M[D52]` = `0A9B`, both in hexadecimal. The transfers below complete the instruction. What do AC and MBR hold afterwards, in that order?\n```\nMAR ← IR[11-0]\nMBR ← M[MAR]\nAC  ← AC + MBR\n```",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "`2719`, `0A9B`",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelLatex": "`2719`, `2719`"
+        },
+        {
+          "id": "c",
+          "labelLatex": "`2619`, `0A9B`"
+        },
+        {
+          "id": "d",
+          "labelLatex": "`0A9B`, `1C7E`"
+        },
+        {
+          "id": "e",
+          "labelLatex": "None of the other answers."
+        }
+      ],
+      "optionFeedback": {
+        "a": "The sum goes to AC, and MBR still holds the operand.",
+        "b": "The sum is written only to AC. Nothing overwrites MBR.",
+        "c": "This loses the carry from the lower byte into the upper byte.",
+        "d": "This swaps the two values. `Add` keeps the sum in AC.",
+        "e": "One choice matches. The sum and the operand are listed together."
+      },
+      "solutionLatex": "The second line copies `0A9B` into MBR. The third adds it to AC. The lower bytes give $\\mathrm{7E}+\\mathrm{9B}=\\mathrm{119}$, so 1 carries into the upper bytes, giving $\\mathrm{1C}+\\mathrm{0A}+1=\\mathrm{27}$. AC holds `2719` and MBR still holds `0A9B`."
+    },
+    {
+      "slotId": "cs_mock_08_q09",
+      "week": "Week 2",
+      "topic": "Signed fixed-point weight",
+      "estimatedMinutes": 3.5,
+      "inputType": "single_choice",
+      "marks": 4,
+      "promptLatex": "A neural network stores a weight as the ten-bit two’s-complement fixed-point word `1010.011010`. The point is shown only for clarity. What is the weight in decimal?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "10.40625"
+        },
+        {
+          "id": "b",
+          "labelLatex": "$-2.40625$"
+        },
+        {
+          "id": "c",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "d",
+          "labelLatex": "$-5.578125$"
+        },
+        {
+          "id": "e",
+          "labelLatex": "$-5.59375$",
+          "correct": true
+        }
+      ],
+      "optionFeedback": {
+        "a": "This gives the leading 1 a weight of $+8$. In two’s complement its weight is $-8$.",
+        "b": "This treats the leading 1 as a separate sign bit, as in signed magnitude.",
+        "c": "One choice matches. Adding the signed place values gives a listed number.",
+        "d": "This inverts the bits to find the magnitude but does not add 1 in the last place.",
+        "e": "The place values are $-8$, $+2$ and $+0.40625$."
+      },
+      "solutionLatex": "The leading bit has weight $-8$. The other 1s have weights 2, $\\tfrac14$, $\\tfrac18$ and $\\tfrac1{32}$. The total is $-8+2+0.25+0.125+0.03125=-5.59375$."
+    },
+    {
+      "slotId": "cs_mock_08_q10",
+      "week": "Week 9",
+      "topic": "Mean access time with two caches",
+      "estimatedMinutes": 4.0,
+      "inputType": "single_choice",
+      "marks": 5,
+      "promptLatex": "Every read first checks a level 1 (L1) cache, which takes 3 ns and hits 94% of the time. An L1 miss then checks a level 2 (L2) cache, which takes a further 16 ns. L2 finds 85% of the reads that reach it. An L2 miss then needs a further 180 ns for main memory. What is the mean read time, to two decimal places?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "30.96 ns"
+        },
+        {
+          "id": "b",
+          "labelLatex": "5.44 ns"
+        },
+        {
+          "id": "c",
+          "labelLatex": "5.58 ns",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "e",
+          "labelLatex": "4.62 ns"
+        }
+      ],
+      "optionFeedback": {
+        "a": "This charges memory on 15% of all reads. Only 15% of the L1 misses go that far.",
+        "b": "This charges the L2 lookup only when L2 hits. L2 misses pay for it too.",
+        "c": "Of all reads, 6% pay for the L2 lookup and 0.9% also pay for memory.",
+        "d": "One choice matches. Weighting each extra delay by how often it occurs gives a listed time.",
+        "e": "This leaves out the L2 lookup altogether."
+      },
+      "solutionLatex": "The checks happen one after another. Every read pays 3 ns. The 6% that miss in L1 pay a further 16 ns, and 15% of those also pay 180 ns. The mean is $3+0.06\\times(16+0.15\\times180)=3+0.06\\times43=5.58$ ns."
+    },
+    {
+      "slotId": "cs_mock_08_q11",
+      "week": "Week 2",
+      "topic": "Binary fraction to octal",
+      "estimatedMinutes": 2.5,
+      "inputType": "single_choice",
+      "marks": 3,
+      "promptLatex": "Convert $0.1011001101_2$ to octal exactly.",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "$0.5461_8$"
+        },
+        {
+          "id": "b",
+          "labelLatex": "$0.5464_8$",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "d",
+          "labelLatex": "$0.546_8$"
+        },
+        {
+          "id": "e",
+          "labelLatex": "$0.1315_8$"
+        }
+      ],
+      "optionFeedback": {
+        "a": "This pads the last group on the left. Zeros must go on the right of a fraction.",
+        "b": "The last group is `100` after two zeros are added on the right.",
+        "c": "One choice matches. Grouping from the point and padding on the right gives a listed numeral.",
+        "d": "This drops the final 1, so the conversion is not exact.",
+        "e": "This groups the bits from the right-hand end. Groups must start at the point."
+      },
+      "solutionLatex": "Group in threes starting at the point, which gives `101`, `100`, `110` and `1`. Adding two zeros on the right makes the last group `100`. The octal digits are 5, 4, 6 and 4, so the answer is $0.5464_8$."
+    },
+    {
+      "slotId": "cs_mock_08_q12",
+      "week": "Week 7",
+      "topic": "Least significant big-endian byte",
+      "estimatedMinutes": 2.0,
+      "inputType": "single_choice",
+      "marks": 2,
+      "promptLatex": "Two 32-bit words are stored one after the other in big-endian order, starting at address `C5E`. The table shows the bytes, with all values in hexadecimal. Which address and byte belong to the least significant byte of the second word?\n$$\\begin{array}{c|cccccccc}\\text{Address}&\\mathrm{C5E}&\\mathrm{C5F}&\\mathrm{C60}&\\mathrm{C61}&\\mathrm{C62}&\\mathrm{C63}&\\mathrm{C64}&\\mathrm{C65}\\\\\\hline\\text{Byte}&\\mathrm{3A}&07&\\mathrm{B8}&51&\\mathrm{6E}&\\mathrm{F4}&\\mathrm{2D}&99\\end{array}$$",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "`C62`, byte `6E`"
+        },
+        {
+          "id": "b",
+          "labelLatex": "`C61`, byte `51`"
+        },
+        {
+          "id": "c",
+          "labelLatex": "`C5E`, byte `3A`"
+        },
+        {
+          "id": "d",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "e",
+          "labelLatex": "`C65`, byte `99`",
+          "correct": true
+        }
+      ],
+      "optionFeedback": {
+        "a": "This is the most significant byte of the second word.",
+        "b": "This is the least significant byte of the first word.",
+        "c": "This is the most significant byte of the first word.",
+        "d": "One choice matches. The last byte of the second word is listed.",
+        "e": "Big-endian order puts the least significant byte at the highest address of the word."
+      },
+      "solutionLatex": "The first word occupies `C5E` to `C61` and the second occupies `C62` to `C65`. In big-endian order the most significant byte comes first, so the least significant byte is at the last address. That is `C65`, which holds `99`."
+    },
+    {
+      "slotId": "cs_mock_08_q13",
+      "week": "Week 1",
+      "topic": "Comparing oscillator periods",
+      "estimatedMinutes": 2.5,
+      "inputType": "single_choice",
+      "marks": 3,
+      "promptLatex": "Oscillator X runs at 250 kHz and oscillator Y runs at 12.5 MHz. Which has the longer period, and by how much?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "X, by 3.92 µs",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelLatex": "Y, by 3.92 µs"
+        },
+        {
+          "id": "c",
+          "labelLatex": "X, by 3.20 µs"
+        },
+        {
+          "id": "d",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "e",
+          "labelLatex": "X, by 3.992 µs"
+        }
+      ],
+      "optionFeedback": {
+        "a": "The periods are 4 µs and 0.08 µs.",
+        "b": "The gap is right, but the lower frequency has the longer period.",
+        "c": "This writes 80 ns as 0.8 µs. It is 0.08 µs.",
+        "d": "One choice matches. Subtracting the periods in the same unit gives a listed result.",
+        "e": "This writes 80 ns as 0.008 µs. It is 0.08 µs."
+      },
+      "solutionLatex": "The period is one divided by the frequency. For X it is $1/(250\\times10^3)=4$ µs. For Y it is $1/(12.5\\times10^6)=80$ ns, or $0.08$ µs. X has the longer period by $4-0.08=3.92$ µs."
+    },
+    {
+      "slotId": "cs_mock_08_q14",
+      "week": "Week 5",
+      "topic": "Address widths for two unit sizes",
+      "estimatedMinutes": 2.5,
+      "inputType": "single_choice",
+      "marks": 3,
+      "promptLatex": "A 2 GiB memory gives every byte its own address. A redesign of the same memory gives an address only to each 64-bit doubleword. How many address bits are needed before and after the change? Use 1 GiB = $2^{30}$ bytes.",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "31 and 23 bits"
+        },
+        {
+          "id": "b",
+          "labelLatex": "31 and 29 bits"
+        },
+        {
+          "id": "c",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "d",
+          "labelLatex": "31 and 28 bits",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "labelLatex": "28 and 31 bits"
+        }
+      ],
+      "optionFeedback": {
+        "a": "This subtracts 8 from the address width. Dividing the number of units by 8 removes three bits.",
+        "b": "This divides by 4, which would suit 32-bit words.",
+        "c": "One choice matches. Both address widths are listed in order.",
+        "d": "There are $2^{31}$ bytes and $2^{28}$ doublewords.",
+        "e": "This reverses the order. Larger units need fewer addresses."
+      },
+      "solutionLatex": "The memory holds $2\\times2^{30}=2^{31}$ bytes, so byte addresses need 31 bits. A doubleword is $64/8=8=2^3$ bytes, so there are $2^{31}/2^3=2^{28}$ doublewords and their addresses need 28 bits."
+    },
+    {
+      "slotId": "cs_mock_08_q15",
+      "week": "Week 8",
+      "topic": "Prediction accuracy for a CPI limit",
+      "estimatedMinutes": 4.0,
+      "inputType": "single_choice",
+      "marks": 5,
+      "promptLatex": "A processor averages 1.10 cycles per instruction (CPI) when every branch is predicted correctly. Branches make up 16% of instructions, and each wrong prediction adds 12 cycles. What is the lowest prediction accuracy that keeps the mean CPI at or below 1.34?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "12.5%"
+        },
+        {
+          "id": "b",
+          "labelLatex": "98.0%"
+        },
+        {
+          "id": "c",
+          "labelLatex": "87.5%",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "labelLatex": "30.2%"
+        },
+        {
+          "id": "e",
+          "labelLatex": "None of the other answers."
+        }
+      ],
+      "optionFeedback": {
+        "a": "This is the largest share of branches that may be predicted wrongly.",
+        "b": "This spreads the penalty over all instructions. Only 16% of them are branches.",
+        "c": "At most one branch in eight may be predicted wrongly.",
+        "d": "This uses the whole CPI of 1.34 instead of the 0.24 cycles above the base.",
+        "e": "One choice matches. Solving for the largest wrong-prediction rate leads to a listed accuracy."
+      },
+      "solutionLatex": "The limit leaves $1.34-1.10=0.24$ extra cycles per instruction. If $m$ is the share of branches predicted wrongly, then $0.16\\times12\\times m\\le0.24$. This gives $m\\le0.24/1.92=0.125$. The accuracy must be at least $1-0.125=87.5\\%$."
+    },
+    {
+      "slotId": "cs_mock_08_q16",
+      "week": "Week 2",
+      "topic": "Signed-magnitude field width",
+      "estimatedMinutes": 3.5,
+      "inputType": "single_choice",
+      "marks": 4,
+      "promptLatex": "A signed-magnitude field must hold every integer from $-512$ to $+390$ inclusive. What is the smallest number of bits it can have, including the sign bit?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "9 bits"
+        },
+        {
+          "id": "b",
+          "labelLatex": "10 bits"
+        },
+        {
+          "id": "c",
+          "labelLatex": "12 bits"
+        },
+        {
+          "id": "d",
+          "labelLatex": "16 bits"
+        },
+        {
+          "id": "e",
+          "labelLatex": "None of the other answers.",
+          "correct": true
+        }
+      ],
+      "optionFeedback": {
+        "a": "This is enough for the magnitude 390 without a sign bit, but not for 512.",
+        "b": "This is enough in two’s complement. Ten-bit signed magnitude stops at $-511$.",
+        "c": "This adds a sign bit for each endpoint. One sign bit serves every value.",
+        "d": "This rounds up to whole bytes, which the question does not require.",
+        "e": "The magnitude 512 needs ten bits, so with the sign the field needs 11 bits. No other choice gives this."
+      },
+      "solutionLatex": "The largest magnitude is 512. Nine bits reach only $2^9-1=511$, so the magnitude needs ten bits. One sign bit makes 11 bits in total, which is not listed. The positive endpoint 390 also fits."
+    },
+    {
+      "slotId": "cs_mock_08_q17",
+      "week": "Week 6",
+      "topic": "MARIE subroutine called twice",
+      "estimatedMinutes": 5.5,
+      "inputType": "single_choice",
+      "marks": 7,
+      "promptLatex": "This MARIE programme runs from its first instruction. `JnS X` saves the return address in X, overwrites AC and continues at the word after X. `JumpI X` returns to the saved address without changing AC. What decimal value is output?\n```\n        .org 63C\n        Load First\n        Store Arg\n        JnS Scale\n        Store Keep\n        Load Second\n        Store Arg\n        JnS Scale\n        Add Keep\n        Output\n        Halt\nScale,  HEX 0\n        Load Arg\n        Add Arg\n        Add Arg\n        Subt Fee\n        JumpI Scale\nFirst,  DEC 19\nSecond, DEC 34\nArg,    DEC 0\nKeep,   DEC 0\nFee,    DEC 8\n```",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "151"
+        },
+        {
+          "id": "b",
+          "labelLatex": "143",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelLatex": "98"
+        },
+        {
+          "id": "d",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "e",
+          "labelLatex": "94"
+        }
+      ],
+      "optionFeedback": {
+        "a": "This subtracts Fee only once. The subroutine subtracts it on both calls.",
+        "b": "The two calls return 49 and 94.",
+        "c": "This uses the first result twice. Arg is changed before the second call.",
+        "d": "One choice matches. The sum of the two returned values is listed.",
+        "e": "This is the second result alone. `Add Keep` still has to add the first."
+      },
+      "solutionLatex": "The subroutine returns three times Arg, less 8. The first call returns $3\\times19-8=49$, which is stored in Keep. The second call returns $3\\times34-8=94$. `Add Keep` then gives $94+49=143$, which is output."
+    },
+    {
+      "slotId": "cs_mock_08_q18",
+      "week": "Week 3",
+      "topic": "Missing partial product",
+      "estimatedMinutes": 4.0,
+      "inputType": "single_choice",
+      "marks": 5,
+      "promptLatex": "An unsigned multiplier uses the multiplicand `1011011` and a four-bit multiplier word. The multiplier word has exactly three 1s, so there are three nonzero partial products. Two of them, already shifted into place, are `1011011` and `1011011000`. The full product is `10010011111`. What are the missing shifted partial product and the multiplier word, in that order?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "`101101100`, `1101`",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelLatex": "`10110110`, `1011`"
+        },
+        {
+          "id": "c",
+          "labelLatex": "`1011011`, `1101`"
+        },
+        {
+          "id": "d",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "e",
+          "labelLatex": "`101101100`, `1011`"
+        }
+      ],
+      "optionFeedback": {
+        "a": "The missing row is the multiplicand shifted two places.",
+        "b": "This shifts the multiplicand one place, which would make the product 1001 instead of 1183.",
+        "c": "This is the multiplicand before it is shifted two places.",
+        "d": "One choice matches. The missing row and the multiplier word are listed together.",
+        "e": "The row is right, but a shift of two places means the bit with weight 4 is 1."
+      },
+      "solutionLatex": "In decimal the multiplicand is 91, the known rows are 91 and 728, and the product is 1183. The missing row is $1183-91-728=364$, or `101101100`. Since $364=4\\times91$, the multiplier has 1s with weights 8, 4 and 1. The word is `1101`, or 13, and $91\\times13=1183$."
+    },
+    {
+      "slotId": "cs_mock_08_q19",
+      "week": "Week 10",
+      "topic": "Fitting an aligned segment",
+      "estimatedMinutes": 3.5,
+      "inputType": "single_choice",
+      "marks": 4,
+      "promptLatex": "A segment of 13,000 bytes must be placed in one free hole. Its first byte must be at a physical address that is a multiple of 4,096. The table lists the free holes in decimal. Which hole can hold the segment?\n$$\\begin{array}{ccc}\\text{Hole}&\\text{First address}&\\text{Length in bytes}\\\\\\hline\\text{A}&20480&12800\\\\\\text{B}&38000&15000\\\\\\text{C}&60100&15300\\\\\\text{D}&90200&14600\\end{array}$$",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "Hole A"
+        },
+        {
+          "id": "b",
+          "labelLatex": "Hole B"
+        },
+        {
+          "id": "c",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "d",
+          "labelLatex": "Hole C",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "labelLatex": "Hole D"
+        }
+      ],
+      "optionFeedback": {
+        "a": "It starts at a multiple of 4,096 but is 200 bytes too short.",
+        "b": "The first multiple is 40,960, which leaves only 12,040 bytes.",
+        "c": "One choice matches. One listed hole is long enough after its first aligned address.",
+        "d": "The first multiple is 61,440, which leaves 13,960 bytes.",
+        "e": "The first multiple is 94,208, which leaves only 10,592 bytes."
+      },
+      "solutionLatex": "Find the first multiple of 4,096 in each hole and the space after it. Hole A has 12,800 bytes from 20,480. Hole B has $53000-40960=12040$ bytes. Hole C has $75400-61440=13960$ bytes. Hole D has $104800-94208=10592$ bytes. Only hole C has at least 13,000 bytes."
+    },
+    {
+      "slotId": "cs_mock_08_q20",
+      "week": "Week 1",
+      "topic": "Control unit during decoding",
+      "estimatedMinutes": 1.5,
+      "inputType": "single_choice",
+      "marks": 2,
+      "promptLatex": "The controller in a smart lock has just fetched an instruction into its instruction register. What does the control unit do in the decode step?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "It adds the operands and keeps the result"
+        },
+        {
+          "id": "b",
+          "labelLatex": "It holds the address of the next instruction"
+        },
+        {
+          "id": "c",
+          "labelLatex": "It works out which operation is needed and which components to activate",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "e",
+          "labelLatex": "It keeps the whole programme until it is needed"
+        }
+      ],
+      "optionFeedback": {
+        "a": "Arithmetic is done by the arithmetic logic unit during execution.",
+        "b": "This is the job of the program counter.",
+        "c": "Decoding turns the instruction into control signals for the rest of the processor.",
+        "d": "One choice matches. The control unit’s part in decoding is listed.",
+        "e": "Main memory stores the programme."
+      },
+      "solutionLatex": "In the decode step the control unit interprets the instruction that was fetched. It identifies the operation and prepares the signals that activate the right components. Arithmetic, the next address and programme storage belong to the arithmetic logic unit, the program counter and main memory."
+    },
+    {
+      "slotId": "cs_mock_08_q21",
+      "week": "Week 8",
+      "topic": "Time for a floating-point workload",
+      "estimatedMinutes": 3.0,
+      "inputType": "single_choice",
+      "marks": 4,
+      "promptLatex": "A climate model needs $3.15\\times10^{12}$ floating-point operations. A processor has a peak rate of 240 GFLOPS, where 1 GFLOPS is $10^9$ operations per second. On this model it sustains 35% of its peak rate. How long does the model take, to one decimal place?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "13.1 s"
+        },
+        {
+          "id": "b",
+          "labelLatex": "20.2 s"
+        },
+        {
+          "id": "c",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "d",
+          "labelLatex": "4.6 s"
+        },
+        {
+          "id": "e",
+          "labelLatex": "37.5 s",
+          "correct": true
+        }
+      ],
+      "optionFeedback": {
+        "a": "This assumes the processor runs at its peak rate throughout.",
+        "b": "This uses the 65% of the peak rate that is not achieved.",
+        "c": "One choice matches. Dividing the operations by the sustained rate gives a listed time.",
+        "d": "This takes 35% of the time at peak rate. A lower rate makes the run longer.",
+        "e": "The sustained rate is 84 GFLOPS."
+      },
+      "solutionLatex": "The sustained rate is $0.35\\times240=84$ GFLOPS, or $84\\times10^9$ operations per second. The time is $(3.15\\times10^{12})/(84\\times10^9)=37.5$ s."
+    },
+    {
+      "slotId": "cs_mock_08_q22",
+      "week": "Week 10",
+      "topic": "Mean delay added by page faults",
+      "estimatedMinutes": 3.5,
+      "inputType": "single_choice",
+      "marks": 4,
+      "promptLatex": "A page table is kept in memory and there is no TLB. Every reference makes one page-table read and one data read, and each takes 120 ns. On average, one reference in 40,000 also causes a page fault, which adds 8.4 ms to that reference. By how much do page faults raise the mean time per reference?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "450 ns"
+        },
+        {
+          "id": "b",
+          "labelLatex": "210 ns",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelLatex": "330 ns"
+        },
+        {
+          "id": "d",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "e",
+          "labelLatex": "0.21 ns"
+        }
+      ],
+      "optionFeedback": {
+        "a": "This is the whole mean time. The question asks only for the part due to page faults.",
+        "b": "Sharing 8.4 ms among 40,000 references adds this much to each.",
+        "c": "This adds one 120 ns memory read to the delay caused by faults.",
+        "d": "One choice matches. Dividing the fault delay by 40,000 gives a listed increase.",
+        "e": "This converts 8.4 ms to 8,400 ns. It is 8,400,000 ns."
+      },
+      "solutionLatex": "One fault adds $8.4\\text{ ms}=8{,}400{,}000$ ns. Averaged over 40,000 references, this is $8400000/40000=210$ ns. The two memory reads take 240 ns with or without faults, so they do not affect the increase."
+    },
+    {
+      "slotId": "cs_mock_08_q23",
+      "week": "Week 9",
+      "topic": "Blocks competing for one set",
+      "estimatedMinutes": 4.0,
+      "inputType": "single_choice",
+      "marks": 5,
+      "promptLatex": "A four-way set-associative cache has 128 sets and 32-byte blocks. Block numbers start at zero, and a block goes to the set given by the remainder when its number is divided by 128. A programme uses every byte address from 0 up to but not including 768 KiB, with 1 KiB equal to 1024 bytes. How many different memory blocks compete for set 0?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "48"
+        },
+        {
+          "id": "b",
+          "labelLatex": "768"
+        },
+        {
+          "id": "c",
+          "labelLatex": "6,144"
+        },
+        {
+          "id": "d",
+          "labelLatex": "None of the other answers.",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "labelLatex": "188"
+        }
+      ],
+      "optionFeedback": {
+        "a": "This divides by the number of ways as well. The ways share the same competing blocks.",
+        "b": "This multiplies by the number of ways.",
+        "c": "This divides the byte count by the number of sets without first grouping bytes into blocks.",
+        "d": "There are 24,576 blocks shared among 128 sets, so 192 compete for set 0. No other choice shows this.",
+        "e": "This removes the four blocks that can be resident. Those four compete for the set too."
+      },
+      "solutionLatex": "The range holds $768\\times1024=786{,}432$ bytes, or $786432/32=24{,}576$ blocks. Every 128th block goes to set 0, which gives $24576/128=192$ blocks. The four ways decide how many can be present at once, not how many compete. The value 192 is not listed."
+    },
+    {
+      "slotId": "cs_mock_08_q24",
+      "week": "Week 5",
+      "topic": "Bank and row from an address",
+      "estimatedMinutes": 2.0,
+      "inputType": "single_choice",
+      "marks": 3,
+      "promptLatex": "A memory board splits each ten-bit address into a bank number and a row number, as the diagram shows. A0 is the least significant bit. Banks and rows are numbered from zero. Which bank and row does this address select, in decimal?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "Bank 6, row 45",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelLatex": "Bank 5, row 101"
+        },
+        {
+          "id": "c",
+          "labelLatex": "Bank 3, row 45"
+        },
+        {
+          "id": "d",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "e",
+          "labelLatex": "Bank 6, row 90"
+        }
+      ],
+      "optionFeedback": {
+        "a": "The top three bits give 6 and the remaining seven give 45.",
+        "b": "This takes the bank from the lowest three bits and the row from the rest.",
+        "c": "This reads the three bank bits from right to left.",
+        "d": "One choice matches. Converting the two labelled fields gives a listed pair.",
+        "e": "This reads the seven row bits from right to left."
+      },
+      "solutionLatex": "Bits A9 to A7 are `110`, so the bank is 6. Bits A6 to A0 are `0101101`, which is $32+8+4+1=45$, so the row is 45.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"190\" viewBox=\"0 0 480 190\" role=\"img\" aria-label=\"Ten-bit address 1100101101. Bits A9 to A7 are 110 and select the bank. Bits A6 to A0 are 0101101 and select the row.\"><g font-family=\"sans-serif\" text-anchor=\"middle\" font-size=\"16\"><rect x=\"4\" y=\"4\" width=\"472\" height=\"36\" fill=\"#15354D\"/><text x=\"240\" y=\"28\" fill=\"white\" font-weight=\"bold\">Address sent to the memory board</text><text x=\"51\" y=\"66\" fill=\"#14344C\" font-size=\"13\">A9</text><rect x=\"30\" y=\"74\" width=\"42\" height=\"40\" fill=\"#B9E4DD\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"51\" y=\"100\" fill=\"#14344C\" font-weight=\"bold\">1</text><text x=\"93\" y=\"66\" fill=\"#14344C\" font-size=\"13\">A8</text><rect x=\"72\" y=\"74\" width=\"42\" height=\"40\" fill=\"#B9E4DD\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"93\" y=\"100\" fill=\"#14344C\" font-weight=\"bold\">1</text><text x=\"135\" y=\"66\" fill=\"#14344C\" font-size=\"13\">A7</text><rect x=\"114\" y=\"74\" width=\"42\" height=\"40\" fill=\"#B9E4DD\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"135\" y=\"100\" fill=\"#14344C\" font-weight=\"bold\">0</text><text x=\"177\" y=\"66\" fill=\"#14344C\" font-size=\"13\">A6</text><rect x=\"156\" y=\"74\" width=\"42\" height=\"40\" fill=\"#F1F5F9\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"177\" y=\"100\" fill=\"#14344C\" font-weight=\"bold\">0</text><text x=\"219\" y=\"66\" fill=\"#14344C\" font-size=\"13\">A5</text><rect x=\"198\" y=\"74\" width=\"42\" height=\"40\" fill=\"#F1F5F9\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"219\" y=\"100\" fill=\"#14344C\" font-weight=\"bold\">1</text><text x=\"261\" y=\"66\" fill=\"#14344C\" font-size=\"13\">A4</text><rect x=\"240\" y=\"74\" width=\"42\" height=\"40\" fill=\"#F1F5F9\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"261\" y=\"100\" fill=\"#14344C\" font-weight=\"bold\">0</text><text x=\"303\" y=\"66\" fill=\"#14344C\" font-size=\"13\">A3</text><rect x=\"282\" y=\"74\" width=\"42\" height=\"40\" fill=\"#F1F5F9\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"303\" y=\"100\" fill=\"#14344C\" font-weight=\"bold\">1</text><text x=\"345\" y=\"66\" fill=\"#14344C\" font-size=\"13\">A2</text><rect x=\"324\" y=\"74\" width=\"42\" height=\"40\" fill=\"#F1F5F9\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"345\" y=\"100\" fill=\"#14344C\" font-weight=\"bold\">1</text><text x=\"387\" y=\"66\" fill=\"#14344C\" font-size=\"13\">A1</text><rect x=\"366\" y=\"74\" width=\"42\" height=\"40\" fill=\"#F1F5F9\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"387\" y=\"100\" fill=\"#14344C\" font-weight=\"bold\">0</text><text x=\"429\" y=\"66\" fill=\"#14344C\" font-size=\"13\">A0</text><rect x=\"408\" y=\"74\" width=\"42\" height=\"40\" fill=\"#F1F5F9\" stroke=\"#15354D\" stroke-width=\"1.5\"/><text x=\"429\" y=\"100\" fill=\"#14344C\" font-weight=\"bold\">1</text><polyline points=\"34,122 34,132 152,132 152,122\" fill=\"none\" stroke=\"#15354D\" stroke-width=\"2\"/><polyline points=\"160,122 160,132 446,132 446,122\" fill=\"none\" stroke=\"#15354D\" stroke-width=\"2\"/><text x=\"93\" y=\"158\" fill=\"#14344C\">Bank number</text><text x=\"303\" y=\"158\" fill=\"#14344C\">Row number</text></g></svg>"
+    },
+    {
+      "slotId": "cs_mock_08_q25",
+      "week": "Week 4",
+      "topic": "Does a small addend survive?",
+      "estimatedMinutes": 4.0,
+      "inputType": "single_choice",
+      "marks": 5,
+      "promptLatex": "A binary floating-point format keeps an implied leading 1 and six fraction bits, with an ample exponent range. Results are rounded to the nearest representable value. The programme adds 0.375 to 44, both of which are stored exactly. What result is stored?",
+      "options": [
+        {
+          "id": "a",
+          "labelLatex": "44"
+        },
+        {
+          "id": "b",
+          "labelLatex": "44.375"
+        },
+        {
+          "id": "c",
+          "labelLatex": "44.5",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "labelLatex": "None of the other answers."
+        },
+        {
+          "id": "e",
+          "labelLatex": "45"
+        }
+      ],
+      "optionFeedback": {
+        "a": "The addend is more than half the spacing between neighbouring values, so it is not lost.",
+        "b": "The exact sum needs eight fraction bits, but only six are kept.",
+        "c": "The neighbouring values are 44 and 44.5, and the second is closer.",
+        "d": "One choice matches. The nearest representable value is listed.",
+        "e": "This rounds to a whole number. Values near 44 are 0.5 apart."
+      },
+      "solutionLatex": "$44=1.011_2\\times2^5$. With six fraction bits, neighbouring values at this exponent differ by $2^{5-6}=0.5$. The exact sum 44.375 lies between 44 and 44.5. It is 0.375 from the first and 0.125 from the second, so 44.5 is stored. The addend changes the result, but not by its exact value."
+    }
+  ]
+}
