@@ -1,12 +1,12 @@
 // Exam hub and KEATS-style start page.
-import { el, button, primaryButton, confirmDialog, formatDate, marks, gradeSuffix, pageHeading, breadcrumb } from '../dom.js';
+import { el, button, primaryButton, confirmDialog, formatDate, formatGrade, pageHeading, breadcrumb } from '../dom.js';
 import { examIdOf } from '../data.js';
 import { open, setAsideCorrupt } from '../storage.js';
 import { route, lastSubmitted, bestAttempt, attemptMaxMarks, startAttempt, discardDraft } from '../attempts.js';
 import { responseStatus, totalMarksOf } from '../grading.js';
 
 const go = (hash) => { location.hash = hash; };
-const score = (attempt) => attempt ? `${marks(attempt.total)}${gradeSuffix(attempt.total, attemptMaxMarks(attempt))}` : '—';
+const score = (attempt) => attempt ? formatGrade(attempt.total, attemptMaxMarks(attempt)) : '—';
 
 /** Start-page rules, worded for the question types the paper actually has. */
 function instructions(paper) {

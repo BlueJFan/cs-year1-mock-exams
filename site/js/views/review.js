@@ -1,5 +1,5 @@
 // Read-only Review & Solutions page. Everything comes from the attempt snapshot.
-import { el, button, formatDate, formatDuration, marks, gradeSuffix, signed, pageHeading, breadcrumb } from '../dom.js';
+import { el, button, formatDate, formatDuration, marks, formatGrade, signed, pageHeading, breadcrumb } from '../dom.js';
 import { richText, diagram } from '../render.js';
 import { open } from '../storage.js';
 import { route, attemptMaxMarks } from '../attempts.js';
@@ -135,7 +135,7 @@ export function reviewView(app, attempt) {
         el('select', { onchange: (e) => { location.hash = route(examId, 'review', e.target.value); } },
           history.map((a, i) => el('option', {
             value: a.attemptId, selected: a.attemptId === attempt.attemptId,
-          }, `Attempt ${i + 1} — ${formatDate(a.startedAt)} — ${marks(a.total)}${gradeSuffix(a.total, attemptMaxMarks(a))}`)))),
+          }, `Attempt ${i + 1} — ${formatDate(a.startedAt)} — ${formatGrade(a.total, attemptMaxMarks(a))}`)))),
       el('table', { class: 'review-summary' }, el('tbody', {},
         row('Status', 'Finished'),
         row('Mode', attempt.mode === 'timed' ? 'Timed' : 'Untimed'),
@@ -143,7 +143,7 @@ export function reviewView(app, attempt) {
         row('Completed', formatDate(attempt.completedAt)),
         row('Time taken', formatDuration(attempt.startedAt, attempt.completedAt)),
         row('Marks', el('strong', {}, marks(attempt.total)), `/${marks(maxMarks)}`),
-        row('Grade', el('strong', {}, marks(attempt.total)), gradeSuffix(attempt.total, maxMarks))))),
+        row('Grade', formatGrade(attempt.total, maxMarks))))),
     el('nav', { class: 'quiz-nav', 'aria-label': 'Quiz navigation' },
       el('h2', {}, 'Quiz navigation'),
       el('div', { class: 'nav-grid' }, snapshot.questions.map((q, i) => {
