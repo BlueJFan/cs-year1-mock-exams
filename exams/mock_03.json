@@ -1,0 +1,633 @@
+{
+  "examId": "mock_03",
+  "title": "Foundations of Computing: Mock Exam 03",
+  "subtitle": "Full-module practice paper covering Weeks 1–11 and Reading Week",
+  "totalMarks": 100,
+  "questionCount": 10,
+  "pages": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  ],
+  "weeksCovered": [
+    "Week 1",
+    "Week 2",
+    "Week 3",
+    "Week 4",
+    "Week 5",
+    "Week 6",
+    "Week 7",
+    "Week 8",
+    "Week 9",
+    "Week 10",
+    "Week 11",
+    "Reading Week"
+  ],
+  "timeLimitMinutes": 120,
+  "questions": [
+    {
+      "slotId": "mock_03_W06",
+      "week": "Week 6",
+      "topic": "missing degree",
+      "marks": 10,
+      "promptLatex": "Let $G$ be a simple graph with seven vertices $a,b,c,d,e,f$ and $g$. We know the degrees of six of these vertices: $$\\begin{array}{c|cccccc}\\text{vertex}&a&b&c&d&e&f\\\\\\hline\\text{degree}&6&5&4&4&2&1\\end{array}$$ What is the degree of $g$?",
+      "diagramSvg": null,
+      "inputType": "numeric",
+      "correctInteger": 4,
+      "tolerance": 0,
+      "formatHint": "Enter a whole number, using digits only.",
+      "solutionLatex": "As $G$ is simple and has seven vertices, a vertex can be adjacent to at most $6$ others. Now go through the vertices, starting with the greatest and smallest degrees. As $\\mathit{degree}(a)=6$, the vertex $a$ is adjacent to all others. As $\\mathit{degree}(f)=1$, the vertex $f$ is adjacent to $a$ only. As $\\mathit{degree}(b)=5$ and $b$ is not adjacent to $f$, it is adjacent to all of $a,c,d,e,g$. As $\\mathit{degree}(e)=2$, the vertex $e$ is adjacent to $a$ and $b$ only. Now $c$ is not adjacent to $e$ or $f$, so the only possible neighbours of $c$ are $a,b,d,g$. As $\\mathit{degree}(c)=4$, it is adjacent to all four. Similarly, $d$ is adjacent to $a,b,c,g$. So $g$ is adjacent to $a,b,c,d$, but not to $e$ or $f$, and $\\mathit{degree}(g)=4$. Check: the sum of the degrees is $6+5+4+4+2+1+4=26$, an even number, and $G$ has $\\frac{26}{2}=13$ edges.",
+      "optionFeedback": {
+        "answer": "The answer is $4$: the vertex $g$ is adjacent to exactly $a,b,c$ and $d$. The sum of the six given degrees is $22$, so an even sum only tells us that the degree of $g$ is even. To decide between $0,2,4$ and $6$ we need to find out which vertices are adjacent."
+      },
+      "commonTraps": [
+        "Stopping after noticing that the sum of all degrees must be even. This leaves several possibilities.",
+        "Forgetting that in a simple graph there are no loops and no multiple edges, so degree $6$ means being adjacent to every other vertex.",
+        "Giving the number of edges, $13$, instead of the degree of $g$."
+      ]
+    },
+    {
+      "slotId": "mock_03_W07",
+      "week": "Week 7",
+      "topic": "subtree descendants",
+      "marks": 10,
+      "promptLatex": "Consider the following rooted tree $T$ with root $t$. Select all true statements below about $T$.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 400\" role=\"img\" aria-labelledby=\"mock_03_W07_title mock_03_W07_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_03_W07_title\">Rooted tree T</title><desc id=\"mock_03_W07_desc\">Rooted tree with root t at the top. Children from left to right: t has k, d; k has h, p, e; p has m, g; d has w; w has c, u; u has n, a. The vertices h, m, g, e, c, n, a are leaves.</desc><rect x=\"0\" y=\"0\" width=\"670\" height=\"400\" fill=\"#ffffff\"/><line x1=\"330\" y1=\"40\" x2=\"170\" y2=\"115\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"330\" y1=\"40\" x2=\"490\" y2=\"115\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"170\" y1=\"115\" x2=\"70\" y2=\"195\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"170\" y1=\"115\" x2=\"170\" y2=\"195\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"170\" y1=\"115\" x2=\"270\" y2=\"195\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"490\" y1=\"115\" x2=\"490\" y2=\"195\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"170\" y1=\"195\" x2=\"125\" y2=\"275\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"170\" y1=\"195\" x2=\"215\" y2=\"275\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"490\" y1=\"195\" x2=\"430\" y2=\"275\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"490\" y1=\"195\" x2=\"550\" y2=\"275\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"550\" y1=\"275\" x2=\"500\" y2=\"355\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"550\" y1=\"275\" x2=\"600\" y2=\"355\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"330\" cy=\"40\" r=\"5.5\" fill=\"#111827\"/><text x=\"330\" y=\"26\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">t</text><circle cx=\"170\" cy=\"115\" r=\"5.5\" fill=\"#111827\"/><text x=\"152\" y=\"117\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">k</text><circle cx=\"490\" cy=\"115\" r=\"5.5\" fill=\"#111827\"/><text x=\"508\" y=\"117\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">d</text><circle cx=\"70\" cy=\"195\" r=\"5.5\" fill=\"#111827\"/><text x=\"70\" y=\"221\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">h</text><circle cx=\"170\" cy=\"195\" r=\"5.5\" fill=\"#111827\"/><text x=\"188\" y=\"197\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"270\" cy=\"195\" r=\"5.5\" fill=\"#111827\"/><text x=\"270\" y=\"221\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">e</text><circle cx=\"490\" cy=\"195\" r=\"5.5\" fill=\"#111827\"/><text x=\"508\" y=\"197\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">w</text><circle cx=\"125\" cy=\"275\" r=\"5.5\" fill=\"#111827\"/><text x=\"125\" y=\"301\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">m</text><circle cx=\"215\" cy=\"275\" r=\"5.5\" fill=\"#111827\"/><text x=\"215\" y=\"301\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">g</text><circle cx=\"430\" cy=\"275\" r=\"5.5\" fill=\"#111827\"/><text x=\"430\" y=\"301\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">c</text><circle cx=\"550\" cy=\"275\" r=\"5.5\" fill=\"#111827\"/><text x=\"568\" y=\"277\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">u</text><circle cx=\"500\" cy=\"355\" r=\"5.5\" fill=\"#111827\"/><text x=\"500\" y=\"381\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">n</text><circle cx=\"600\" cy=\"355\" r=\"5.5\" fill=\"#111827\"/><text x=\"600\" y=\"381\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">a</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "ancestors",
+          "labelLatex": "Every ancestor of $c$ is also an ancestor of $n$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "five_vertices",
+          "labelLatex": "The subtree of $T$ with root $d$ has exactly five vertices.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "same_number",
+          "labelLatex": "The vertices $k$ and $d$ have the same number of descendants.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "full",
+          "labelLatex": "The subtree of $T$ with root $d$ is a full binary tree.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "balanced",
+          "labelLatex": "The subtree of $T$ with root $d$ is balanced, but $T$ itself is not balanced.",
+          "isCorrect": true,
+          "weight": 4
+        }
+      ],
+      "solutionLatex": "The descendants of a vertex are its children, the children of its children, and so on. For $k$ these are $h,p,e,m,g$, and for $d$ these are $w,c,u,n,a$. So both have five descendants. The subtree of $T$ with root $d$ consists of $d$ together with its descendants, so it has six vertices. It is not a full binary tree, because $d$ has just one child. For the ancestors, go up to the root: $$c\\to w\\to d\\to t,\\qquad n\\to u\\to w\\to d\\to t.$$ So the ancestors of $c$, namely $w,d,t$, are all ancestors of $n$. Finally, a rooted tree of height $h$ is balanced if all its leaves are at level $h$ or $h-1$. In the subtree the levels are counted from its own root $d$. So $c$ is at level $2$ and $n,a$ are at level $3$, and the height is $3$. Thus the subtree is balanced. But $T$ has height $4$ and has leaves at level $2$ (namely, $h$ and $e$), so $T$ is not balanced.",
+      "optionFeedback": {
+        "ancestors": "True. The ancestors of $c$ are $w,d,t$, and the ancestors of $n$ are $u,w,d,t$.",
+        "five_vertices": "False. The vertex $d$ has five descendants, but $d$ itself also belongs to this subtree. So the subtree has six vertices.",
+        "same_number": "True. The descendants of $k$ are $h,p,e,m,g$, and the descendants of $d$ are $w,c,u,n,a$. Both have five.",
+        "full": "False. The vertex $d$ is an internal vertex with only one child, $w$. In a full binary tree every internal vertex has exactly two children.",
+        "balanced": "True. The subtree has height $3$, and its leaves are at level $2$ ($c$) and level $3$ ($n$ and $a$). The tree $T$ has height $4$, but its leaves $h$ and $e$ are at level $2$."
+      },
+      "commonTraps": [
+        "Leaving out the root of the subtree when counting its vertices. A vertex is not its own descendant, but it does belong to its own subtree.",
+        "Using the levels of $T$ for a subtree. The root of the subtree is at level $0$ in the subtree.",
+        "Mixing up full and balanced. A vertex with only one child spoils the first but not necessarily the second."
+      ]
+    },
+    {
+      "slotId": "mock_03_W08",
+      "week": "Week 8",
+      "topic": "diagram transcription",
+      "marks": 10,
+      "promptLatex": "Consider the DFA $A$ with input alphabet $\\{a,b,c\\}$ that is given by the following state transition diagram. Fill in the missing entries in the table below. The columns $a$, $b$ and $c$ describe the transition function of $A$. In the last column, enter the state that $A$ reaches if it is in the state at the beginning of the row, and then reads the word $cab$ from left to right. (Enter one state name in each empty cell.)",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 400\" role=\"img\" aria-labelledby=\"mock_03_W08_title mock_03_W08_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_03_W08_title\">State transition diagram of the DFA A</title><desc id=\"mock_03_W08_desc\">DFA with four states drawn as a square: s top left, p top right, q bottom right, r bottom left. Initial state s, only favourable state q. Arrows: s to p on a; p to s on a; s to r on c; r to s on c; p to q on b; q to p on c; q to r on a and b; r to q on b; loops: s on b, p on c, r on a.</desc><defs><marker id=\"mock_03_W08_arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#111827\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"500\" height=\"400\" fill=\"#ffffff\"/><line x1=\"151.9\" y1=\"103\" x2=\"346.1\" y2=\"103\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_03_W08_arrow)\"/><text x=\"249\" y=\"96\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">a</text><line x1=\"348.1\" y1=\"117\" x2=\"153.9\" y2=\"117\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_03_W08_arrow)\"/><text x=\"251\" y=\"136\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">a</text><line x1=\"377\" y1=\"131.9\" x2=\"377\" y2=\"286.1\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_03_W08_arrow)\"/><text x=\"391\" y=\"215\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">b</text><line x1=\"363\" y1=\"288.1\" x2=\"363\" y2=\"133.9\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_03_W08_arrow)\"/><text x=\"349\" y=\"217\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">c</text><line x1=\"348.1\" y1=\"317\" x2=\"153.9\" y2=\"317\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_03_W08_arrow)\"/><text x=\"251\" y=\"338\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">a, b</text><line x1=\"151.9\" y1=\"303\" x2=\"346.1\" y2=\"303\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_03_W08_arrow)\"/><text x=\"249\" y=\"295\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">b</text><line x1=\"123\" y1=\"288.1\" x2=\"123\" y2=\"133.9\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_03_W08_arrow)\"/><text x=\"109\" y=\"217\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">c</text><line x1=\"137\" y1=\"131.9\" x2=\"137\" y2=\"286.1\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_03_W08_arrow)\"/><text x=\"151\" y=\"215\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">c</text><path d=\"M 119.2 89.7 C 90 58.8, 170 58.8, 141 87.5\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_03_W08_arrow)\"/><text x=\"130\" y=\"55\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">b</text><path d=\"M 390.3 99.2 C 421.2 70, 421.2 150, 392.5 121\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_03_W08_arrow)\"/><text x=\"431\" y=\"116\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">c</text><path d=\"M 109.7 320.8 C 78.8 350, 78.8 270, 107.5 299\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_03_W08_arrow)\"/><text x=\"69\" y=\"316\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">a</text><circle cx=\"130\" cy=\"110\" r=\"23\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"71\" y1=\"110\" x2=\"105\" y2=\"110\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_03_W08_arrow)\"/><text x=\"130\" y=\"116\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">s</text><circle cx=\"370\" cy=\"110\" r=\"23\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"370\" y=\"116\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"370\" cy=\"310\" r=\"23\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"310\" r=\"18\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"370\" y=\"316\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">q</text><circle cx=\"130\" cy=\"310\" r=\"23\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"130\" y=\"316\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">r</text></svg>",
+      "inputType": "short_answer_table",
+      "header": [
+        "State",
+        "$a$",
+        "$b$",
+        "$c$",
+        "After reading $cab$"
+      ],
+      "rows": [
+        [
+          {
+            "fixedLatex": "$s$"
+          },
+          {
+            "fixedLatex": "$p$"
+          },
+          {
+            "fixedLatex": "$s$"
+          },
+          {
+            "blankId": "s_c"
+          },
+          {
+            "blankId": "s_word"
+          }
+        ],
+        [
+          {
+            "fixedLatex": "$p$"
+          },
+          {
+            "blankId": "p_a"
+          },
+          {
+            "blankId": "p_b"
+          },
+          {
+            "fixedLatex": "$p$"
+          },
+          {
+            "blankId": "p_word"
+          }
+        ],
+        [
+          {
+            "fixedLatex": "$q$"
+          },
+          {
+            "blankId": "q_a"
+          },
+          {
+            "blankId": "q_b"
+          },
+          {
+            "fixedLatex": "$p$"
+          },
+          {
+            "blankId": "q_word"
+          }
+        ],
+        [
+          {
+            "fixedLatex": "$r$"
+          },
+          {
+            "fixedLatex": "$r$"
+          },
+          {
+            "blankId": "r_b"
+          },
+          {
+            "fixedLatex": "$s$"
+          },
+          {
+            "blankId": "r_word"
+          }
+        ]
+      ],
+      "blanks": [
+        {
+          "id": "s_c",
+          "acceptedAnswers": [
+            "r"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "p_a",
+          "acceptedAnswers": [
+            "s"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "p_b",
+          "acceptedAnswers": [
+            "q"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "q_a",
+          "acceptedAnswers": [
+            "r"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "q_b",
+          "acceptedAnswers": [
+            "r"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "r_b",
+          "acceptedAnswers": [
+            "q"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "s_word",
+          "acceptedAnswers": [
+            "q"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "p_word",
+          "acceptedAnswers": [
+            "s"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "q_word",
+          "acceptedAnswers": [
+            "s"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "r_word",
+          "acceptedAnswers": [
+            "q"
+          ],
+          "marks": 1
+        }
+      ],
+      "normalization": {
+        "caseSensitive": false,
+        "whitespace": "trim"
+      },
+      "solutionLatex": "In a DFA there is exactly one arrow for each symbol from each state. So for each state, follow the arrows that start at this state, and not the ones that arrive there. A loop leads back to the same state, and an arrow with two labels gives two entries. This gives the transition table $$\\begin{array}{c|ccc}&a&b&c\\\\\\hline s&p&s&r\\\\p&s&q&p\\\\q&r&r&p\\\\r&r&q&s\\end{array}$$ For the last column, use this table three times, first for $c$, then for $a$, then for $b$: $$\\begin{array}{l}s\\xrightarrow{c}r\\xrightarrow{a}r\\xrightarrow{b}q\\\\p\\xrightarrow{c}p\\xrightarrow{a}s\\xrightarrow{b}s\\\\q\\xrightarrow{c}p\\xrightarrow{a}s\\xrightarrow{b}s\\\\r\\xrightarrow{c}s\\xrightarrow{a}p\\xrightarrow{b}q\\end{array}$$ As $s$ is the initial state and $q$ is favourable, the first line also shows that $A$ accepts the word $cab$.",
+      "optionFeedback": {
+        "s_c": "The $c$-arrow from $s$ goes down to $r$. The other $c$-arrow on that side goes back from $r$ to $s$.",
+        "p_a": "The $a$-arrow from $p$ goes to $s$. It is the one of the two parallel arrows that points to the left.",
+        "p_b": "The $b$-arrow from $p$ goes down to $q$.",
+        "q_a": "The arrow from $q$ to $r$ is labelled by both $a$ and $b$, so $a$ leads from $q$ to $r$.",
+        "q_b": "The arrow from $q$ to $r$ is labelled by both $a$ and $b$, so $b$ leads from $q$ to $r$. The $b$-arrow between $p$ and $q$ goes in the other direction, into $q$.",
+        "r_b": "The $b$-arrow from $r$ goes to $q$.",
+        "s_word": "From $s$ we obtain $s\\xrightarrow{c}r\\xrightarrow{a}r\\xrightarrow{b}q$. So $A$ accepts $cab$.",
+        "p_word": "From $p$ we obtain $p\\xrightarrow{c}p\\xrightarrow{a}s\\xrightarrow{b}s$.",
+        "q_word": "From $q$ we obtain $q\\xrightarrow{c}p\\xrightarrow{a}s\\xrightarrow{b}s$.",
+        "r_word": "From $r$ we obtain $r\\xrightarrow{c}s\\xrightarrow{a}p\\xrightarrow{b}q$."
+      },
+      "commonTraps": [
+        "Reading an arrow backwards. The state at the beginning of the row is where the arrow starts.",
+        "Starting every computation in the last column from the initial state $s$. Here each row starts from its own state.",
+        "Reading the word $cab$ from right to left."
+      ]
+    },
+    {
+      "slotId": "mock_03_W09",
+      "week": "Week 9",
+      "topic": "stuck versus complete runs",
+      "marks": 10,
+      "promptLatex": "Consider the following nondeterministic finite automaton $A$ with input alphabet $\\{a,b\\}$. Select all true statements about $A$.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 340\" role=\"img\" aria-labelledby=\"mock_03_W09_title mock_03_W09_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_03_W09_title\">State transition diagram of the NFA A</title><desc id=\"mock_03_W09_desc\">NFA with four states: s on the left, p at the top, q at the bottom, r on the right. Initial state s, only favourable state r. Arrows: s to p on a, s to q on a, loop at p on b, p to r on a, q to r on b, epsilon-jump from r to s.</desc><defs><marker id=\"mock_03_W09_arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#111827\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"520\" height=\"340\" fill=\"#ffffff\"/><line x1=\"130\" y1=\"178.7\" x2=\"248.2\" y2=\"112.3\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_03_W09_arrow)\"/><text x=\"182.3\" y=\"139.3\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">a</text><line x1=\"129.8\" y1=\"201.7\" x2=\"248.5\" y2=\"272.2\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_03_W09_arrow)\"/><text x=\"181\" y=\"256.7\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">a</text><line x1=\"290\" y1=\"111.3\" x2=\"408.2\" y2=\"177.7\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_03_W09_arrow)\"/><text x=\"356\" y=\"138.3\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">a</text><line x1=\"289.8\" y1=\"273.3\" x2=\"408.5\" y2=\"202.8\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_03_W09_arrow)\"/><text x=\"357.3\" y=\"257.8\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">b</text><line x1=\"407\" y1=\"190\" x2=\"135\" y2=\"190\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_03_W09_arrow)\"/><text x=\"271\" y=\"209\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">ε</text><path d=\"M 259.2 79.7 C 230 48.8, 310 48.8, 281 77.5\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_03_W09_arrow)\"/><text x=\"270\" y=\"45\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">b</text><circle cx=\"110\" cy=\"190\" r=\"23\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"51\" y1=\"190\" x2=\"85\" y2=\"190\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_03_W09_arrow)\"/><text x=\"110\" y=\"196\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">s</text><circle cx=\"270\" cy=\"100\" r=\"23\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"270\" y=\"106\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"270\" cy=\"285\" r=\"23\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"270\" y=\"291\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">q</text><circle cx=\"430\" cy=\"190\" r=\"23\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"430\" cy=\"190\" r=\"18\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"430\" y=\"196\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">r</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "abab",
+          "labelLatex": "$A$ accepts the word $abab$, although there is a computation of $A$ on $abab$ that gets stuck.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "abb",
+          "labelLatex": "$A$ accepts the word $abb$, because there is a computation of $A$ on $abb$ that reaches the favourable state $r$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "aab",
+          "labelLatex": "Every computation of $A$ on the word $aab$ gets stuck.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "ab",
+          "labelLatex": "$A$ rejects the word $ab$, because there is a computation of $A$ on $ab$ that ends in the state $p$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "language",
+          "labelLatex": "The language of $A$ is represented by the regular expression $(ab^*a\\cup ab)(ab^*a\\cup ab)^*$.",
+          "isCorrect": true,
+          "weight": 4
+        }
+      ],
+      "solutionLatex": "A word is accepted if at least one computation reads the whole word and ends in a favourable state. Computations that get stuck, or end in other states, do no harm. Just passing through $r$ is not enough. The computations on $abb$ are $$s\\xrightarrow{a}p\\xrightarrow{b}p\\xrightarrow{b}p\\qquad\\text{and}\\qquad s\\xrightarrow{a}q\\xrightarrow{b}r\\xrightarrow{\\varepsilon}s\\text{ (stuck)}.$$ The first one ends in $p$, which is not favourable, so $abb$ is rejected. The computations on $aab$ are $$s\\xrightarrow{a}q\\text{ (stuck)}\\qquad\\text{and}\\qquad s\\xrightarrow{a}p\\xrightarrow{a}r\\xrightarrow{\\varepsilon}s\\text{ (stuck)},$$ so here there is no complete computation at all. The word $ab$ is accepted by $s\\xrightarrow{a}q\\xrightarrow{b}r$, and $abab$ is accepted by using this twice, with a jump from $r$ to $s$ in between. In general, each part of a computation from $s$ to $r$ reads either $ab^na$ for some $n\\in\\mathbf{N}$, or $ab$. After such a part we can stop, or jump back to $s$ and begin another part. As at least one part is needed, the language is represented by $(ab^*a\\cup ab)(ab^*a\\cup ab)^*$.",
+      "optionFeedback": {
+        "abab": "True. The computation $s\\xrightarrow{a}q\\xrightarrow{b}r\\xrightarrow{\\varepsilon}s\\xrightarrow{a}q\\xrightarrow{b}r$ reads the whole word and ends in $r$. The computation $s\\xrightarrow{a}p\\xrightarrow{b}p\\xrightarrow{a}r\\xrightarrow{\\varepsilon}s$ gets stuck, as the final $b$ cannot be read, but this does not matter.",
+        "abb": "False. After reading $ab$, the computation through $q$ reaches $r$, but the last $b$ cannot be read from $r$, nor from $s$ after the jump. The only computation that reads all of $abb$ ends in $p$. So $A$ rejects $abb$.",
+        "aab": "True. If the first $a$ leads to $q$, then the second $a$ cannot be read. If it leads to $p$, then the second $a$ leads to $r$, and $b$ cannot be read from $r$, nor from $s$ after the jump.",
+        "ab": "False. There is such a computation, but the computation $s\\xrightarrow{a}q\\xrightarrow{b}r$ also reads the whole word, and it ends in the favourable state $r$. One such computation is enough, so $A$ accepts $ab$.",
+        "language": "True. Going from $s$ to $r$ without the jump means reading a word following the pattern $ab^*a$ (through $p$) or the word $ab$ (through $q$). The jump from $r$ to $s$ allows us to repeat this any number of times."
+      },
+      "commonTraps": [
+        "Accepting a word because some computation gets stuck in a favourable state. All symbols of the word must be read.",
+        "Rejecting a word because one of its computations is unsuccessful. All of them must be unsuccessful.",
+        "Forgetting that at $r$ the $\\varepsilon$-jump to $s$ is possible before the next symbol is read."
+      ]
+    },
+    {
+      "slotId": "mock_03_W10",
+      "week": "Week 10",
+      "topic": "short-word enumeration",
+      "marks": 10,
+      "promptLatex": "Take the regular expression $R=(a\\cup ba)^*b(\\varepsilon\\cup aa)$ over the alphabet $\\{a,b\\}$. Select all true statements about $\\text{Language\\_of}(R)$.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "no_bb",
+          "labelLatex": "No word in $\\text{Language\\_of}(R)$ contains $bb$ as a substring.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "ends_b",
+          "labelLatex": "Every word in $\\text{Language\\_of}(R)$ different from $baa$ ends with $b$.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "four_words",
+          "labelLatex": "$\\text{Language\\_of}(R)$ contains exactly four words of length $4$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "aba_aab",
+          "labelLatex": "The words $aab$ and $aba$ are both in $\\text{Language\\_of}(R)$.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "same_short",
+          "labelLatex": "$\\text{Language\\_of}(R)$ and $\\text{Language\\_of}(a^*b\\cup bab\\cup baa)$ contain exactly the same words of length at most $3$.",
+          "isCorrect": true,
+          "weight": 4
+        }
+      ],
+      "solutionLatex": "List the words by their length. The words of length at most $3$ that follow $(a\\cup ba)^*$ are $$\\varepsilon,\\quad a,\\quad aa,\\quad ba,\\quad aaa,\\quad aba,\\quad baa.$$ To obtain a word in $\\text{Language\\_of}(R)$, we add either $b$ or $baa$ to the end of such a word. So the words of length at most $3$ are $b$, $ab$, $aab$, $bab$ (ending with $b$) and $baa$ (from $\\varepsilon$ and $baa$). The words of length $4$ are $aaab$, $abab$, $baab$ (from the three words of length $3$ and $b$) and $abaa$ (from $a$ and $baa$). The words of length at most $3$ that follow $a^*b\\cup bab\\cup baa$ are $b,ab,aab$ and $bab$ and $baa$, so they are the same. The word $aba$ is not in $\\text{Language\\_of}(R)$, because after its only $b$ there is exactly one $a$. Finally, in $(a\\cup ba)^*$ every $b$ is directly followed by $a$, so $bb$ can never occur.",
+      "optionFeedback": {
+        "no_bb": "True. Every $b$ that comes from the part $(a\\cup ba)^*$ is directly followed by $a$, and the last $b$ is followed either by nothing or by $aa$.",
+        "ends_b": "False. If we choose $aa$ at the end, then there can be other symbols before the last $b$. For example, $abaa$ is in the language.",
+        "four_words": "True. These are $aaab$, $abab$, $baab$ and $abaa$.",
+        "aba_aab": "False. The word $aab$ is in the language, but $aba$ is not. After the last $b$ there must be either nothing or exactly $aa$.",
+        "same_short": "True. In both languages the words of length at most $3$ are $b,ab,aab,bab,baa$. The two languages are different though: for example, only the first one contains $abab$."
+      },
+      "commonTraps": [
+        "Forgetting that $(a\\cup ba)^*$ also gives $\\varepsilon$, so $b$ and $baa$ are in the language.",
+        "Choosing the same part of $a\\cup ba$ in every repetition. For example, $aba$ comes from $a$ followed by $ba$.",
+        "Reading $\\varepsilon\\cup aa$ as ‘any number of $a$’s’. Only zero or two $a$’s are possible."
+      ]
+    },
+    {
+      "slotId": "mock_03_W01",
+      "week": "Week 1",
+      "topic": "Complement shading",
+      "marks": 10,
+      "promptLatex": "Let $A$, $B$ and $C$ be subsets of a universal set $U$. Which of the sets below are represented by the shaded region of the following Venn diagram? Select all correct choices.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 390\" role=\"img\" aria-labelledby=\"mock_03_W01_title mock_03_W01_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_03_W01_title\">Venn diagram with a shaded region</title><desc id=\"mock_03_W01_desc\">Universal set U drawn as a rectangle containing three overlapping circles: A on the left, B on the right, C at the bottom. Shaded parts: the part of U outside all three circles, the part that is only in B, and the part that is in both B and C but not in A. All other parts, including the whole of A and the part that is only in C, are not shaded.</desc><rect x=\"0\" y=\"0\" width=\"520\" height=\"390\" fill=\"#ffffff\"/><rect x=\"20\" y=\"20\" width=\"480\" height=\"350\" fill=\"#9ca3af\"/><circle cx=\"260\" cy=\"240\" r=\"90\" fill=\"#ffffff\"/><circle cx=\"315\" cy=\"150\" r=\"90\" fill=\"#9ca3af\"/><circle cx=\"205\" cy=\"150\" r=\"90\" fill=\"#ffffff\"/><circle cx=\"205\" cy=\"150\" r=\"90\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"315\" cy=\"150\" r=\"90\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"260\" cy=\"240\" r=\"90\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><rect x=\"20\" y=\"20\" width=\"480\" height=\"350\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"42\" y=\"48\" font-size=\"22\" text-anchor=\"middle\" font-style=\"italic\">U</text><text x=\"105\" y=\"100\" font-size=\"22\" text-anchor=\"middle\" font-style=\"italic\">A</text><text x=\"415\" y=\"100\" font-size=\"22\" text-anchor=\"middle\" font-style=\"italic\">B</text><text x=\"362\" y=\"308\" font-size=\"22\" text-anchor=\"middle\" font-style=\"italic\">C</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "all_b",
+          "labelLatex": "$\\overline{A\\cup C}\\cup B$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "one_complement",
+          "labelLatex": "$\\overline{A\\cup(C-B)}$",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "swapped_difference",
+          "labelLatex": "$\\overline{A}-(B-C)$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "two_parts",
+          "labelLatex": "$(B-A)\\cup\\overline{A\\cup C}$",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "intersection",
+          "labelLatex": "$\\overline{A\\cap(C-B)}$",
+          "isCorrect": false,
+          "weight": -5
+        }
+      ],
+      "solutionLatex": "The shaded region consists of three parts: the part outside all three sets, the part that is only in $B$, and the part that is in $B$ and $C$ but not in $A$. It is easier to describe what is not shaded: the whole of $A$, and the part of $C$ that is outside $B$. So the shaded region is $\\overline{A\\cup(C-B)}$. We can also build it up from pieces. $B-A$ consists of the two shaded parts inside $B$. What remains is the part outside all three sets. This is contained in $\\overline{A\\cup C}$, which consists of this part and the part that is only in $B$. As both are shaded, $(B-A)\\cup\\overline{A\\cup C}$ is the shaded region as well. For the other three sets, find one part of the diagram where they go wrong. The part in both $A$ and $B$ is in $\\overline{A\\cup C}\\cup B$. The part that is only in $C$ is in $\\overline{A}-(B-C)$. The part that is only in $A$ is in $\\overline{A\\cap(C-B)}$. None of these parts is shaded.",
+      "optionFeedback": {
+        "all_b": "Wrong. This contains the whole of $B$, but the common part of $A$ and $B$ is not shaded.",
+        "one_complement": "Correct. The parts that are not shaded are exactly $A$ and the part of $C$ that is outside $B$. The shaded region is everything else.",
+        "swapped_difference": "Wrong. This leaves out the part that is only in $B$, which is shaded, and contains the part that is only in $C$, which is not shaded.",
+        "two_parts": "Correct. $B-A$ gives the two shaded parts inside $B$, and $\\overline{A\\cup C}$ gives the part outside all three sets, together with the part that is only in $B$.",
+        "intersection": "Wrong. This leaves out only the common part of $A$ and $C$ that is outside $B$. So it contains, for example, the part that is only in $A$, which is not shaded."
+      },
+      "commonTraps": [
+        "Rejecting an expression because its pieces overlap. In a union the same part can be covered twice.",
+        "Forgetting the part of $U$ outside all three sets.",
+        "Swapping $B-C$ and $C-B$, or $\\cup$ and $\\cap$ under the complement line."
+      ]
+    },
+    {
+      "slotId": "mock_03_W02",
+      "week": "Week 2",
+      "topic": "mutual-pair violations",
+      "marks": 10,
+      "promptLatex": "Take the following relation $R$ on the set $\\{a,b,c,d\\}$: $$\\begin{aligned}R=\\{&(a,a),(a,b),(a,c),(a,d),(b,a),(b,b),\\\\&(b,c),(b,d),(c,c),(c,d),(d,c)\\}.\\end{aligned}$$ Select all true statements below.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "transitive",
+          "labelLatex": "$R$ is transitive.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "neither",
+          "labelLatex": "$R$ is neither symmetric nor antisymmetric.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "add_loop",
+          "labelLatex": "$R\\cup\\{(d,d)\\}$ is transitive.",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "linear",
+          "labelLatex": "If we remove $(b,a)$ and $(d,c)$ from $R$, then we obtain a linear order.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "two_pairs",
+          "labelLatex": "In order to obtain an antisymmetric relation from $R$ by removing pairs, we must remove at least two pairs.",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "List for each element the elements to which it is related: $$a:\\ a,b,c,d\\qquad b:\\ a,b,c,d\\qquad c:\\ c,d\\qquad d:\\ c$$ $R$ is antisymmetric if there are no different $x,y$ such that both $(x,y)$ and $(y,x)$ are in $R$. This fails in exactly two places: for $a,b$ and for $c,d$. As these two violations have no common pair, we need to remove at least two pairs, and removing, say, $(b,a)$ and $(d,c)$ is enough. $R$ is not symmetric either, as $(a,c)\\in R$ but $(c,a)\\notin R$. $R$ is not transitive because of $d,c,d$: the pairs $(d,c)$ and $(c,d)$ are in $R$, but $(d,d)$ is not. If we add $(d,d)$, then $d$ is related to both $c$ and $d$. Then from $c$ and $d$ we can only go to $c$ and $d$, and all these pairs are there, while $a$ and $b$ are related to everything. So $R\\cup\\{(d,d)\\}$ is transitive. Finally, a linear order must be reflexive. After removing $(b,a)$ and $(d,c)$ from $R$, the pair $(d,d)$ is still missing, so the result is not a linear order.",
+      "optionFeedback": {
+        "transitive": "False. Both $(d,c)$ and $(c,d)$ are in $R$, but $(d,d)$ is not.",
+        "neither": "True. $(a,c)\\in R$ but $(c,a)\\notin R$, so $R$ is not symmetric. Both $(a,b)$ and $(b,a)$ are in $R$ and $a\\ne b$, so $R$ is not antisymmetric.",
+        "add_loop": "True. In this relation both $a$ and $b$ are related to all four elements, and both $c$ and $d$ are related to exactly $c$ and $d$. So every two-step chain ends in an element that can also be reached in one step.",
+        "linear": "False. The resulting relation is antisymmetric, but it is not reflexive, because $(d,d)$ is missing. So it is not even a partial order.",
+        "two_pairs": "True. One of $(a,b),(b,a)$ and also one of $(c,d),(d,c)$ must be removed. Removing one from each is enough."
+      },
+      "commonTraps": [
+        "Checking transitivity only for three different elements. A pair and its reverse require loops at both elements.",
+        "Thinking that ‘antisymmetric’ means the same as ‘not symmetric’.",
+        "Counting loops such as $(a,a)$ as violations of antisymmetry."
+      ]
+    },
+    {
+      "slotId": "mock_03_W03",
+      "week": "Week 3",
+      "topic": "inverse then square",
+      "marks": 10,
+      "promptLatex": "Let $f$ and $g$ be the following $\\mathbf{R}\\to\\mathbf{R}$ functions: $$f(x)=\\begin{cases}x+7,&\\text{if }x<1,\\\\2x+6,&\\text{if }x\\ge1,\\end{cases}\\qquad\\text{and}\\qquad g(x)=x^2.$$ Select all true statements below.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "old_bound",
+          "labelLatex": "$(g\\circ f^{-1})(x)=\\begin{cases}x^2-14x+49,&\\text{if }x<1,\\\\\\frac{x^2}{4}-3x+9,&\\text{if }x\\ge1.\\end{cases}$",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "correct_formula",
+          "labelLatex": "$(g\\circ f^{-1})(x)=\\begin{cases}x^2-14x+49,&\\text{if }x<8,\\\\\\frac{x^2}{4}-3x+9,&\\text{if }x\\ge8.\\end{cases}$",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "wrong_order",
+          "labelLatex": "$(g\\circ f^{-1})(4)=5$",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "same_value",
+          "labelLatex": "$(g\\circ f^{-1})(5)=(g\\circ f^{-1})(10)$",
+          "isCorrect": true,
+          "weight": 5
+        }
+      ],
+      "solutionLatex": "First, find the values of the two branches. If $x<1$ then $x+7<8$, and every real number below $8$ is obtained exactly once. If $x\\ge1$ then $2x+6\\ge8$, and every real number from $8$ upwards is obtained exactly once. So $f$ is a bijection, and we obtain its inverse by solving $y=x+7$ and $y=2x+6$ for $x$: $$f^{-1}(x)=\\begin{cases}x-7,&\\text{if }x<8,\\\\\\frac{x-6}{2},&\\text{if }x\\ge8.\\end{cases}$$ Now apply $g$ to the result: $$(g\\circ f^{-1})(x)=g(f^{-1}(x))=\\begin{cases}(x-7)^2,&\\text{if }x<8,\\\\\\left(\\frac{x-6}{2}\\right)^2,&\\text{if }x\\ge8\\end{cases}=\\begin{cases}x^2-14x+49,&\\text{if }x<8,\\\\\\frac{x^2}{4}-3x+9,&\\text{if }x\\ge8.\\end{cases}$$ In particular, the value at $4$ is $(-3)^2=9$, the value at $5$ is $(-2)^2=4$, and the value at $10$ is $2^2=4$.",
+      "optionFeedback": {
+        "old_bound": "False. The formulas are right, but the bound is wrong. The input of $f^{-1}$ is a value of $f$, and the values of the first branch of $f$ are the numbers below $8$. For example, for $x=4$ we need $(4-7)^2=9$, but this description gives $4-12+9=1$.",
+        "correct_formula": "True. We have $f^{-1}(x)=x-7$ if $x<8$, and $f^{-1}(x)=\\frac{x-6}{2}$ if $x\\ge8$. Squaring these gives $x^2-14x+49$ and $\\frac{x^2-12x+36}{4}=\\frac{x^2}{4}-3x+9$.",
+        "wrong_order": "False. $(g\\circ f^{-1})(4)=g(f^{-1}(4))=g(-3)=9$. The value $5$ is obtained in the wrong order: $f^{-1}(g(4))=f^{-1}(16)=5$.",
+        "same_value": "True. $f^{-1}(5)=5-7=-2$ and $f^{-1}(10)=\\frac{10-6}{2}=2$, and both $-2$ and $2$ have square $4$."
+      },
+      "commonTraps": [
+        "Keeping the bound $1$ of $f$ for $f^{-1}$. The two branches of the inverse are separated by the value $f(1)=8$.",
+        "Applying $g$ first. In $g\\circ f^{-1}$ the function $f^{-1}$ is applied first.",
+        "Halving only one of the two terms of $x-6$ before squaring."
+      ]
+    },
+    {
+      "slotId": "mock_03_W04",
+      "week": "Week 4",
+      "topic": "repeated-letter arrangements",
+      "marks": 10,
+      "promptLatex": "How many different words can be made by rearranging the letters in the word TOMORROW such that the new word begins and ends with the same letter? (The new words do not have to be meaningful, and all eight letters must be used.)",
+      "diagramSvg": null,
+      "inputType": "numeric",
+      "correctInteger": 480,
+      "tolerance": 0,
+      "formatHint": "Enter a whole number, using digits only.",
+      "solutionLatex": "The eight letters are three O’s, two R’s, and one of each of T, M and W. Only O and R occur more than once, so the first and the last letter are either both O or both R. Case 1: both are O. Then the remaining six letters O, R, R, T, M, W are arranged at the six places in between. As the two R’s are the same, there are $$\\frac{6!}{2!}=\\frac{720}{2}=360$$ ways. Case 2: both are R. Then the remaining six letters O, O, O, T, M, W are arranged in between. As the three O’s are the same, there are $$\\frac{6!}{3!}=\\frac{720}{6}=120$$ ways. The two cases are disjoint, so by the sum rule there are $360+120=480$ such words.",
+      "optionFeedback": {
+        "answer": "The answer is $480=360+120$. If you obtained $360$ or $120$, you considered only one of the two possible letters. If you obtained $1440=2\\cdot6!$, you did not take into account that the equal letters that remain in the middle can be swapped without changing the word."
+      },
+      "commonTraps": [
+        "Forgetting that both O and R can be the common first and last letter.",
+        "Dividing by $3!\\cdot2!$ in both cases. After two equal letters are placed at the ends, fewer equal letters remain in the middle.",
+        "Multiplying by the number of ways to choose which two O’s go to the ends. Equal letters are not distinguished."
+      ]
+    },
+    {
+      "slotId": "mock_03_W05",
+      "week": "Week 5",
+      "topic": "loaded sum",
+      "marks": 10,
+      "promptLatex": "Suppose that a dice is loaded so that each of the even numbers $2,4,6$ is twice as likely as each of the odd numbers $1,3,5$. We throw this dice twice. Let $E$ be the event that the sum of the two numbers is $4$, and let $F$ be the event that the first number is $2$. Select all true statements below.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "conditional",
+          "labelLatex": "$p(F\\mid E)=\\frac{2}{3}$",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "uniform",
+          "labelLatex": "$p(E)=\\frac{1}{12}$",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "sum_four",
+          "labelLatex": "$p(E)=\\frac{2}{27}$",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "mirror",
+          "labelLatex": "The sum of the two numbers is $10$ with the same probability as it is $4$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "even_sum",
+          "labelLatex": "The probability that the sum of the two numbers is even is $\\frac{5}{9}$.",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "Let $x$ be the probability of each odd number in one throw. Then each even number has probability $2x$, and $3x+3\\cdot2x=9x=1$. So each odd number has probability $\\frac{1}{9}$ and each even number has probability $\\frac{2}{9}$. The two throws do not influence each other, so we multiply: an outcome with two odd numbers has probability $\\frac{1}{81}$, and an outcome with two even numbers has probability $\\frac{4}{81}$. As $E=\\{(1,3),(3,1),(2,2)\\}$, $$p(E)=\\frac{1}{81}+\\frac{1}{81}+\\frac{4}{81}=\\frac{6}{81}=\\frac{2}{27}.$$ Then $$p(F\\mid E)=\\frac{p(E\\cap F)}{p(E)}=\\frac{\\frac{4}{81}}{\\frac{6}{81}}=\\frac{2}{3}.$$ For the sum $10$ we have $(4,6),(6,4),(5,5)$, which gives $\\frac{4+4+1}{81}=\\frac{1}{9}$. Finally, one throw gives an even number with probability $3\\cdot\\frac{2}{9}=\\frac{2}{3}$. The sum of two numbers is even if both are even or both are odd, so its probability is $\\frac{4}{9}+\\frac{1}{9}=\\frac{5}{9}$.",
+      "optionFeedback": {
+        "conditional": "True. $E\\cap F$ contains only the outcome $(2,2)$, with probability $\\frac{4}{81}$. So $p(F\\mid E)=\\frac{4}{81}:\\frac{6}{81}=\\frac{2}{3}$.",
+        "uniform": "False. This is $\\frac{3}{36}$, which would be right for a fair dice. Here the three outcomes in $E$ are not equally likely.",
+        "sum_four": "True. $E=\\{(1,3),(3,1),(2,2)\\}$, so $p(E)=\\frac{1}{81}+\\frac{1}{81}+\\frac{4}{81}=\\frac{6}{81}=\\frac{2}{27}$.",
+        "mirror": "False. The sum is $10$ for $(4,6),(6,4),(5,5)$, and so with probability $\\frac{4}{81}+\\frac{4}{81}+\\frac{1}{81}=\\frac{9}{81}=\\frac{1}{9}$. This is not $\\frac{2}{27}$.",
+        "even_sum": "True. A single throw is even with probability $\\frac{2}{3}$ and odd with probability $\\frac{1}{3}$. The sum is even if both numbers are even or both are odd: $\\frac{2}{3}\\cdot\\frac{2}{3}+\\frac{1}{3}\\cdot\\frac{1}{3}=\\frac{5}{9}$."
+      },
+      "commonTraps": [
+        "Dividing the number of outcomes in $E$ by $36$. This only works if all outcomes are equally likely.",
+        "Giving the even numbers probability $\\frac{2}{6}$. The six probabilities must add up to $1$.",
+        "Assuming that the sums $4$ and $10$ behave in the same way, as they do for a fair dice."
+      ]
+    }
+  ]
+}

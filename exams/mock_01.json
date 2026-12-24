@@ -1,0 +1,629 @@
+{
+  "examId": "mock_01",
+  "title": "Foundations of Computing: Mock Exam 01",
+  "subtitle": "Full-module practice paper covering Weeks 1–11 and Reading Week",
+  "totalMarks": 100,
+  "questionCount": 10,
+  "pages": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  ],
+  "weeksCovered": [
+    "Week 1",
+    "Week 2",
+    "Week 3",
+    "Week 4",
+    "Week 5",
+    "Week 6",
+    "Week 7",
+    "Week 8",
+    "Week 9",
+    "Week 10",
+    "Week 11",
+    "Reading Week"
+  ],
+  "timeLimitMinutes": 120,
+  "questions": [
+    {
+      "slotId": "mock_01_W03",
+      "week": "Week 3",
+      "topic": "parity range",
+      "marks": 10,
+      "promptLatex": "Take the following $\\mathbf{Z}\\to\\mathbf{Z}$ function: $$f(n)=\\begin{cases}2n+1,&\\text{if }n\\text{ is even,}\\\\n-3,&\\text{if }n\\text{ is odd.}\\end{cases}$$ Select all true statements about $f$.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "one_to_one",
+          "labelLatex": "$f$ is one-to-one.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "range_fours",
+          "labelLatex": "The range of $f$ is $\\{4k\\mid k\\in\\mathbf{Z}\\}\\cup\\{4k+1\\mid k\\in\\mathbf{Z}\\}$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "range_union",
+          "labelLatex": "The range of $f$ is $\\{2k\\mid k\\in\\mathbf{Z}\\}\\cup\\{4k+1\\mid k\\in\\mathbf{Z}\\}$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "onto",
+          "labelLatex": "$f$ is onto.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "range_complement",
+          "labelLatex": "The range of $f$ is $\\mathbf{Z}-\\{4k+3\\mid k\\in\\mathbf{Z}\\}$.",
+          "isCorrect": true,
+          "weight": 4
+        }
+      ],
+      "solutionLatex": "Follow each branch using the parity of the input. If $n$ is even, write $n=2k$. Then $f(n)=2(2k)+1=4k+1$, so this branch gives exactly the set $\\{4k+1\\mid k\\in\\mathbf{Z}\\}$. If $n$ is odd, write $n=2k+3$, which covers every odd integer as $k$ runs through $\\mathbf{Z}$. Then $f(n)=2k$, so this branch gives exactly the even integers. $$\\text{range}(f)=\\{2k\\mid k\\in\\mathbf{Z}\\}\\cup\\{4k+1\\mid k\\in\\mathbf{Z}\\}=\\mathbf{Z}-\\{4k+3\\mid k\\in\\mathbf{Z}\\}.$$ So, say, $3$ is not in the range and $f$ is not onto. Each branch is one-to-one on its own, and the two branches have no common value because one gives only odd and the other only even integers. So $f$ is one-to-one.",
+      "optionFeedback": {
+        "one_to_one": "True. Even inputs give odd values and odd inputs give even values, so inputs of different parity never collide. Within one branch, $2n+1=2m+1$ or $n-3=m-3$ forces $n=m$.",
+        "range_fours": "False. The odd branch gives every even integer, not only the multiples of $4$. For example, $f(5)=2$, and $2$ is not in the given set.",
+        "range_union": "True. Odd $n=2k+3$ gives $f(n)=2k$, so all even integers are obtained. Even $n=2k$ gives $f(n)=4k+1$.",
+        "onto": "False. The value $3$ is never obtained: $n-3=3$ needs $n=6$, which is not odd, and $2n+1=3$ needs $n=1$, which is not even.",
+        "range_complement": "True. Every integer has the form $2k$, $4k+1$ or $4k+3$. The range consists of exactly the first two kinds, so this is another description of the same set."
+      },
+      "commonTraps": [
+        "Reading $2n+1$ with $n$ even as “all odd integers”. As $n$ is even, only the integers $4k+1$ appear.",
+        "Solving $f(n)=y$ in a branch without checking that the solution $n$ has the parity which that branch requires.",
+        "Rejecting a correct range because it is written as a difference and not as a union."
+      ]
+    },
+    {
+      "slotId": "mock_01_W04",
+      "week": "Week 4",
+      "topic": "incompatible committee members",
+      "marks": 10,
+      "promptLatex": "Seven lecturers and five students are candidates for a committee. The committee must consist of exactly three lecturers and exactly two students. Nia and Omar are two of the lecturers, and Priya is one of the students. Nia refuses to serve together with Omar, and Nia also refuses to serve together with Priya. (Omar and Priya are willing to serve together.) How many different committees are possible?",
+      "diagramSvg": null,
+      "inputType": "numeric",
+      "correctInteger": 260,
+      "tolerance": 0,
+      "formatHint": "Enter a whole number, using digits only.",
+      "solutionLatex": "Split into two disjoint cases according to whether Nia is in the committee. Case 1: Nia serves. Then Omar and Priya do not. The other two lecturers come from the remaining $5$, and the two students come from the $4$ students other than Priya: $$\\binom{5}{2}\\cdot\\binom{4}{2}=10\\cdot6=60.$$ Case 2: Nia does not serve. Then there are no restrictions on the others. We choose three of the other $6$ lecturers and any two of the $5$ students: $$\\binom{6}{3}\\cdot\\binom{5}{2}=20\\cdot10=200.$$ By the sum rule there are $60+200=260$ committees. Check by the opposite count: there are $\\binom{7}{3}\\binom{5}{2}=350$ committees without the refusals. Those with both Nia and Omar number $\\binom{5}{1}\\binom{5}{2}=50$, those with both Nia and Priya number $\\binom{6}{2}\\binom{4}{1}=60$, and those with all three number $\\binom{5}{1}\\binom{4}{1}=20$. By inclusion-exclusion, $350-(50+60-20)=260$.",
+      "optionFeedback": {
+        "answer": "The answer is $260=60+200$. If you obtained $240$, you subtracted the committees containing Nia, Omar and Priya twice. If you obtained $300$, you enforced only the refusal between Nia and Omar, and if you obtained $290$, only the one between Nia and Priya."
+      },
+      "commonTraps": [
+        "Subtracting $50$ and $60$ from $350$ without adding back the $20$ committees that contain Nia, Omar and Priya, which gives $240$.",
+        "Excluding committees that contain Omar and Priya but not Nia. These are allowed.",
+        "Counting ordered selections. A committee is a set, so combinations are needed here."
+      ]
+    },
+    {
+      "slotId": "mock_01_W05",
+      "week": "Week 5",
+      "topic": "posterior after a negative",
+      "marks": 10,
+      "promptLatex": "A workshop makes ceramic tiles, and $20\\%$ of its tiles have a hidden crack. A scanner gives a signal for $85\\%$ of the cracked tiles, and also (wrongly) for $10\\%$ of the tiles that are not cracked. A randomly chosen tile is scanned. Let $C$ be the event that the tile is cracked, and let $N$ be the event that the scanner gives no signal. Select all true statements below.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "posterior_likelihood",
+          "labelLatex": "$p(C\\mid N)=\\frac{3}{20}$",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "negative_total",
+          "labelLatex": "$p(N)=\\frac{3}{4}$",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "uncracked_likelihood",
+          "labelLatex": "$p(\\overline{C}\\mid N)=\\frac{9}{10}$",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "independent",
+          "labelLatex": "$C$ and $N$ are independent.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "posterior_small",
+          "labelLatex": "$p(C\\mid N)=\\frac{1}{25}$",
+          "isCorrect": true,
+          "weight": 5
+        }
+      ],
+      "solutionLatex": "We have $p(C)=\\frac{1}{5}$ and $p(\\overline{C})=\\frac{4}{5}$. As $N$ means that there is no signal, we need the complements of the given signal rates: $$p(N\\mid C)=1-0.85=0.15,\\qquad p(N\\mid\\overline{C})=1-0.1=0.9.$$ Therefore, $$p(N)=0.15\\cdot0.2+0.9\\cdot0.8=0.03+0.72=0.75=\\frac{3}{4}.$$ Now we apply Bayes’ theorem: $$p(C\\mid N)=\\frac{p(N\\mid C)p(C)}{p(N\\mid C)p(C)+p(N\\mid\\overline{C})p(\\overline{C})}=\\frac{0.03}{0.75}=\\frac{1}{25}.$$ So $p(\\overline{C}\\mid N)=1-\\frac{1}{25}=\\frac{24}{25}$. The events are not independent, as $p(C\\mid N)=\\frac{1}{25}\\ne\\frac{1}{5}=p(C)$.",
+      "optionFeedback": {
+        "posterior_likelihood": "False. This is $p(N\\mid C)=1-\\frac{85}{100}=\\frac{3}{20}$, the conditional probability in the reverse direction.",
+        "negative_total": "True. $p(N)=p(N\\mid C)p(C)+p(N\\mid\\overline{C})p(\\overline{C})=0.15\\cdot0.2+0.9\\cdot0.8=0.03+0.72=0.75$.",
+        "uncracked_likelihood": "False. This is $p(N\\mid\\overline{C})$. The requested probability is $p(\\overline{C}\\mid N)=\\frac{0.72}{0.75}=\\frac{24}{25}$.",
+        "independent": "False. $p(C\\cap N)=0.03$, but $p(C)\\cdot p(N)=0.2\\cdot0.75=0.15$.",
+        "posterior_small": "True. By Bayes’ theorem, $p(C\\mid N)=\\frac{0.03}{0.75}=\\frac{1}{25}$."
+      },
+      "commonTraps": [
+        "Using the signal rates $0.85$ and $0.1$ directly, although the condition is that there is no signal.",
+        "Confusing $p(C\\mid N)$ with $p(N\\mid C)$.",
+        "Leaving out the priors $\\frac{1}{5}$ and $\\frac{4}{5}$, as if cracked and uncracked tiles were equally likely."
+      ]
+    },
+    {
+      "slotId": "mock_01_W06",
+      "week": "Week 6",
+      "topic": "Hamiltonian witnesses",
+      "marks": 10,
+      "promptLatex": "Consider the following graph $G$ with seven vertices $a,b,c,d,e,f$ and $g$. Select all true statements about $G$.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 320\" role=\"img\" aria-labelledby=\"mock_01_W06_title mock_01_W06_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_01_W06_title\">Graph G with seven vertices</title><desc id=\"mock_01_W06_desc\">Undirected simple graph with vertices a, b, c, d, e, f, g and nine edges: ab, ad, bc, be, bg, cd, df, eg, fg. No edges cross.</desc><rect x=\"0\" y=\"0\" width=\"540\" height=\"320\" fill=\"#ffffff\"/><line x1=\"200\" y1=\"60\" x2=\"340\" y2=\"110\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"200\" y1=\"60\" x2=\"60\" y2=\"160\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"340\" y1=\"110\" x2=\"200\" y2=\"160\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"340\" y1=\"110\" x2=\"480\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"340\" y1=\"110\" x2=\"400\" y2=\"260\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"200\" y1=\"160\" x2=\"60\" y2=\"160\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"60\" y1=\"160\" x2=\"200\" y2=\"260\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"480\" y1=\"140\" x2=\"400\" y2=\"260\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"200\" y1=\"260\" x2=\"400\" y2=\"260\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"160\" r=\"5.5\" fill=\"#111827\"/><text x=\"42\" y=\"166\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">d</text><circle cx=\"200\" cy=\"60\" r=\"5.5\" fill=\"#111827\"/><text x=\"200\" y=\"46\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">a</text><circle cx=\"200\" cy=\"160\" r=\"5.5\" fill=\"#111827\"/><text x=\"200\" y=\"186\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">c</text><circle cx=\"200\" cy=\"260\" r=\"5.5\" fill=\"#111827\"/><text x=\"200\" y=\"286\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">f</text><circle cx=\"340\" cy=\"110\" r=\"5.5\" fill=\"#111827\"/><text x=\"344\" y=\"96\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">b</text><circle cx=\"400\" cy=\"260\" r=\"5.5\" fill=\"#111827\"/><text x=\"404\" y=\"286\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">g</text><circle cx=\"480\" cy=\"140\" r=\"5.5\" fill=\"#111827\"/><text x=\"498\" y=\"146\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">e</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "repeat_d",
+          "labelLatex": "$(d,a,b,c,d,f,g,e)$ is a Hamiltonian path in $G$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "ham_path",
+          "labelLatex": "$(c,b,a,d,f,g,e)$ is a Hamiltonian path in $G$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "ham_cycle",
+          "labelLatex": "There is a Hamiltonian cycle in $G$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "long_simple",
+          "labelLatex": "$(e,b,a,d,c,b,g,f)$ is a simple path of length $7$ in $G$.",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "missing_edge",
+          "labelLatex": "$(f,d,a,b,c,e,g)$ is a Hamiltonian path in $G$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "short_cycle",
+          "labelLatex": "$(b,c,d,f,g,e,b)$ is a simple cycle in $G$, but it is not Hamiltonian.",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "The edges of $G$ are $ab,ad,bc,be,bg,cd,df,eg,fg$. For each listed sequence, first check that the consecutive pairs are edges, then look for repeated edges, and finally for repeated or missing vertices. The sequence $(c,b,a,d,f,g,e)$ passes all three checks, so it is a Hamiltonian path. In $(f,d,a,b,c,e,g)$ the pair $ce$ is not an edge. The sequence $(d,a,b,c,d,f,g,e)$ repeats the vertex $d$. The sequence $(e,b,a,d,c,b,g,f)$ repeats the vertex $b$ but no edge, so it is simple, and it has $7$ edges. The cycle $(b,c,d,f,g,e,b)$ is simple but misses $a$. Finally, there is no Hamiltonian cycle: $\\mathit{degree}(a)=\\mathit{degree}(c)=\\mathit{degree}(f)=2$, and each of $a,c,f$ is adjacent to $d$. A Hamiltonian cycle passes every vertex using two different edges at it, so it would have to contain both edges at $a$, both at $c$ and both at $f$. Then it would contain $ad$, $cd$ and $df$, which are three edges at $d$. This is impossible.",
+      "optionFeedback": {
+        "repeat_d": "False. It is a simple path that passes every vertex, but it passes $d$ twice. A Hamiltonian path must pass every vertex exactly once.",
+        "ham_path": "True. The consecutive pairs $cb,ba,ad,df,fg,ge$ are all edges of $G$, and each of the seven vertices occurs exactly once.",
+        "ham_cycle": "False. The vertices $a,c,f$ all have degree $2$, so a Hamiltonian cycle would have to use $ad$, $cd$ and $df$. That is three edges at $d$, but a Hamiltonian cycle uses exactly two edges at each vertex.",
+        "long_simple": "True. It uses the seven different edges $eb,ba,ad,dc,cb,bg,gf$. Passing the vertex $b$ twice is allowed in a simple path, as only repeated edges are forbidden.",
+        "missing_edge": "False. Each vertex is listed exactly once, but there is no edge between $c$ and $e$, so this is not a path in $G$.",
+        "short_cycle": "True. It uses the six different edges $bc,cd,df,fg,ge,eb$ and returns to $b$, but it does not pass $a$."
+      },
+      "commonTraps": [
+        "Thinking that a simple path cannot repeat a vertex. In this module, simple means that no edge is repeated.",
+        "Counting vertices instead of edges when computing the length of a path.",
+        "Concluding that there must be a Hamiltonian cycle because there is a Hamiltonian path."
+      ]
+    },
+    {
+      "slotId": "mock_01_W07",
+      "week": "Week 7",
+      "topic": "preorder block order",
+      "marks": 10,
+      "promptLatex": "Consider the following rooted tree $T$ with root $m$, where the children of each vertex are ordered from left to right. Select all true statements below about $T$.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 740 340\" role=\"img\" aria-labelledby=\"mock_01_W07_title mock_01_W07_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_01_W07_title\">Ordered rooted tree T</title><desc id=\"mock_01_W07_desc\">Rooted tree with root m at the top. Children from left to right: m has k, r, c; k has t, b; b has h, n, e; r has p; p has w, d; c has a, s; s has u, g. The vertices t, h, n, e, w, d, a, u, g are leaves.</desc><rect x=\"0\" y=\"0\" width=\"740\" height=\"340\" fill=\"#ffffff\"/><line x1=\"370\" y1=\"40\" x2=\"150\" y2=\"115\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"370\" y1=\"40\" x2=\"370\" y2=\"115\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"370\" y1=\"40\" x2=\"590\" y2=\"115\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"150\" y1=\"115\" x2=\"80\" y2=\"200\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"150\" y1=\"115\" x2=\"220\" y2=\"200\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"220\" y1=\"200\" x2=\"155\" y2=\"290\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"220\" y1=\"200\" x2=\"220\" y2=\"290\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"220\" y1=\"200\" x2=\"285\" y2=\"290\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"370\" y1=\"115\" x2=\"370\" y2=\"200\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"370\" y1=\"200\" x2=\"335\" y2=\"290\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"370\" y1=\"200\" x2=\"405\" y2=\"290\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"590\" y1=\"115\" x2=\"520\" y2=\"200\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"590\" y1=\"115\" x2=\"660\" y2=\"200\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"660\" y1=\"200\" x2=\"620\" y2=\"290\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"660\" y1=\"200\" x2=\"700\" y2=\"290\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"40\" r=\"5.5\" fill=\"#111827\"/><text x=\"370\" y=\"26\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">m</text><circle cx=\"150\" cy=\"115\" r=\"5.5\" fill=\"#111827\"/><text x=\"132\" y=\"117\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">k</text><circle cx=\"370\" cy=\"115\" r=\"5.5\" fill=\"#111827\"/><text x=\"388\" y=\"117\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">r</text><circle cx=\"590\" cy=\"115\" r=\"5.5\" fill=\"#111827\"/><text x=\"608\" y=\"117\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">c</text><circle cx=\"80\" cy=\"200\" r=\"5.5\" fill=\"#111827\"/><text x=\"80\" y=\"226\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">t</text><circle cx=\"220\" cy=\"200\" r=\"5.5\" fill=\"#111827\"/><text x=\"238\" y=\"202\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">b</text><circle cx=\"370\" cy=\"200\" r=\"5.5\" fill=\"#111827\"/><text x=\"388\" y=\"202\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"520\" cy=\"200\" r=\"5.5\" fill=\"#111827\"/><text x=\"520\" y=\"226\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">a</text><circle cx=\"660\" cy=\"200\" r=\"5.5\" fill=\"#111827\"/><text x=\"678\" y=\"202\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">s</text><circle cx=\"155\" cy=\"290\" r=\"5.5\" fill=\"#111827\"/><text x=\"155\" y=\"316\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">h</text><circle cx=\"220\" cy=\"290\" r=\"5.5\" fill=\"#111827\"/><text x=\"220\" y=\"316\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">n</text><circle cx=\"285\" cy=\"290\" r=\"5.5\" fill=\"#111827\"/><text x=\"285\" y=\"316\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">e</text><circle cx=\"335\" cy=\"290\" r=\"5.5\" fill=\"#111827\"/><text x=\"335\" y=\"316\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">w</text><circle cx=\"405\" cy=\"290\" r=\"5.5\" fill=\"#111827\"/><text x=\"405\" y=\"316\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">d</text><circle cx=\"620\" cy=\"290\" r=\"5.5\" fill=\"#111827\"/><text x=\"620\" y=\"316\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">u</text><circle cx=\"700\" cy=\"290\" r=\"5.5\" fill=\"#111827\"/><text x=\"700\" y=\"316\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">g</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "swapped_blocks",
+          "labelLatex": "The preorder traversal of $T$ is $m,k,t,b,h,n,e,c,a,s,u,g,r,p,w,d$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "block_positions",
+          "labelLatex": "The vertices of the subtree of $T$ with root $r$ take the positions $8$ to $11$ in the preorder traversal of $T$, and the positions $7$ to $10$ in the postorder traversal of $T$.",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "level_order",
+          "labelLatex": "The preorder traversal of $T$ is $m,k,r,c,t,b,p,a,s,h,n,e,w,d,u,g$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "preorder_full",
+          "labelLatex": "The preorder traversal of $T$ is $m,k,t,b,h,n,e,r,p,w,d,c,a,s,u,g$.",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "c_versus_d",
+          "labelLatex": "The preorder traversal of $T$ visits $c$ after $d$, but the postorder traversal of $T$ visits $c$ before $d$.",
+          "isCorrect": false,
+          "weight": -10
+        }
+      ],
+      "solutionLatex": "In a preorder traversal we visit the root and then the subtrees one by one, from left to right. So after $m$ we obtain three consecutive blocks: $$\\underbrace{k,t,b,h,n,e}_{\\text{subtree of }k}\\qquad\\underbrace{r,p,w,d}_{\\text{subtree of }r}\\qquad\\underbrace{c,a,s,u,g}_{\\text{subtree of }c}$$ Thus the preorder traversal of $T$ is $m,k,t,b,h,n,e,r,p,w,d,c,a,s,u,g$, and the subtree of $r$ takes positions $8,9,10,11$. In a postorder traversal the blocks come in the same order, but every root is visited after its subtrees. So the postorder traversal of $T$ is $t,h,n,e,b,k,w,d,p,r,a,u,g,s,c,m$. Here the subtree of $r$ takes positions $7,8,9,10$, and $c$ (position $15$) comes after $d$ (position $8$).",
+      "optionFeedback": {
+        "swapped_blocks": "False. The block $c,a,s,u,g$ and the block $r,p,w,d$ are in the wrong order. As $r$ is to the left of $c$, the whole subtree of $r$ must be traversed first.",
+        "block_positions": "True. In preorder, $m$ and the six vertices $k,t,b,h,n,e$ come before the block $r,p,w,d$. In postorder, only the six vertices $t,h,n,e,b,k$ come before the block $w,d,p,r$.",
+        "level_order": "False. This lists the vertices level by level. In preorder, after visiting $k$ we must finish the subtree of $k$ before visiting $r$.",
+        "preorder_full": "True. After the root $m$ come the blocks $k,t,b,h,n,e$ and $r,p,w,d$ and $c,a,s,u,g$ of the three subtrees, from left to right.",
+        "c_versus_d": "False. Both traversals visit $d$ before $c$. The vertices $c$ and $d$ are in different subtrees below $m$, and both traversals go through these subtrees from left to right."
+      },
+      "commonTraps": [
+        "Swapping whole blocks of sibling subtrees. The order of the blocks is always from left to right.",
+        "Visiting the vertices level by level.",
+        "Believing that postorder reverses preorder. It moves each root to the end of its own block, but keeps the left-to-right order of the subtrees."
+      ]
+    },
+    {
+      "slotId": "mock_01_W08",
+      "week": "Week 8",
+      "topic": "terminal suffix language",
+      "marks": 10,
+      "promptLatex": "Consider the following DFA $A$ with input alphabet $\\{x,y\\}$. It has four states, $s,p,q$ and $r$, its initial state is $s$, its only favourable state is $r$, and its transition function is described by the table $$\\begin{array}{c|cc}&x&y\\\\\\hline s&p&s\\\\p&p&q\\\\q&p&r\\\\r&p&s\\end{array}$$ Select all true statements about $A$.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "substring",
+          "labelLatex": "$L(A)$ consists of all words over $\\{x,y\\}$ that contain $xyy$ as a substring.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "suffix",
+          "labelLatex": "$L(A)$ consists of all words over $\\{x,y\\}$ that have $xyy$ as a suffix.",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "ends_yy",
+          "labelLatex": "$A$ accepts every word over $\\{x,y\\}$ that has length at least $3$ and ends with $yy$.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "powers",
+          "labelLatex": "$L(A)=\\{(xyy)^n\\mid n\\in\\mathbf{N}^+\\}$.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "reject_extensions",
+          "labelLatex": "For every word $w$, if $A$ accepts $w$ then $A$ rejects both $wx$ and $wy$.",
+          "isCorrect": true,
+          "weight": 5
+        }
+      ],
+      "solutionLatex": "Read the states as the ‘memory’ of $A$. In $p$ the last character was $x$. In $q$ the last two characters were $xy$. In $r$ the last three characters were $xyy$. In $s$ none of these holds. The table agrees with this: reading $x$ always leads to $p$, because this $x$ may begin a new $xyy$, while reading $y$ moves $p\\to q\\to r\\to s$ and keeps $s$ in $s$. So $L(A)$ consists of all words that end with $xyy$. The computation must end in $r$: just passing through $r$ is not enough, as the rejected word $xyyx$ shows. If $w$ is accepted then $w=vxyy$ for some word $v$. Then $wx$ ends with $x$ and $wy$ ends with $yyy$, so neither has $xyy$ as a suffix, and both are rejected.",
+      "optionFeedback": {
+        "substring": "False. The word $xyyx$ contains $xyy$, but its computation $s,p,q,r,p$ does not end in the favourable state $r$.",
+        "suffix": "True. The states record how much of $xyy$ has just been read: nothing useful in $s$, $x$ in $p$, $xy$ in $q$ and $xyy$ in $r$.",
+        "ends_yy": "False. The word $yyy$ has length $3$ and ends with $yy$, but the automaton stays in $s$ throughout.",
+        "powers": "False. All these words are accepted, but there are others as well. For example, $A$ accepts $yxyy$, with computation $s,s,p,q,r$.",
+        "reject_extensions": "True. After an accepted word $A$ is in state $r$. From there $x$ leads to $p$ and $y$ leads to $s$, and neither of these is favourable."
+      },
+      "commonTraps": [
+        "Accepting a word because its computation passes through a favourable state. Only the state at the end of the word matters.",
+        "Forgetting that some $x$ must come directly before the final $yy$.",
+        "Checking only that the listed words are accepted, without checking that no other words are."
+      ]
+    },
+    {
+      "slotId": "mock_01_W09",
+      "week": "Week 9",
+      "topic": "parity plus last symbol",
+      "marks": 10,
+      "promptLatex": "Consider a DFA $A$ with three states $s,p,q$ such that its initial state is $s$ and its only favourable state is $p$. Fill in the missing entries in the following transition table of $A$ such that the language $L(A)$ of $A$ consists of all words over the alphabet $\\{a,b,c\\}$ that contain an even number of $a$’s and end with $b$. (Remember that $0$ is an even number. Enter one state name in each empty cell.)",
+      "diagramSvg": null,
+      "inputType": "short_answer_table",
+      "header": [
+        "State",
+        "$a$",
+        "$b$",
+        "$c$"
+      ],
+      "rows": [
+        [
+          {
+            "fixedLatex": "$s$"
+          },
+          {
+            "fixedLatex": "$q$"
+          },
+          {
+            "blankId": "s_b"
+          },
+          {
+            "blankId": "s_c"
+          }
+        ],
+        [
+          {
+            "fixedLatex": "$p$"
+          },
+          {
+            "blankId": "p_a"
+          },
+          {
+            "blankId": "p_b"
+          },
+          {
+            "blankId": "p_c"
+          }
+        ],
+        [
+          {
+            "fixedLatex": "$q$"
+          },
+          {
+            "blankId": "q_a"
+          },
+          {
+            "blankId": "q_b"
+          },
+          {
+            "fixedLatex": "$q$"
+          }
+        ]
+      ],
+      "blanks": [
+        {
+          "id": "s_b",
+          "acceptedAnswers": [
+            "p"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "s_c",
+          "acceptedAnswers": [
+            "s"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "p_a",
+          "acceptedAnswers": [
+            "q"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "p_b",
+          "acceptedAnswers": [
+            "p"
+          ],
+          "marks": 2
+        },
+        {
+          "id": "p_c",
+          "acceptedAnswers": [
+            "s"
+          ],
+          "marks": 2
+        },
+        {
+          "id": "q_a",
+          "acceptedAnswers": [
+            "s"
+          ],
+          "marks": 2
+        },
+        {
+          "id": "q_b",
+          "acceptedAnswers": [
+            "q"
+          ],
+          "marks": 1
+        }
+      ],
+      "normalization": {
+        "caseSensitive": false,
+        "whitespace": "trim"
+      },
+      "solutionLatex": "Let the states remember the parity of the number of $a$’s read so far and, when this number is even, whether the last character was $b$. In $s$ there have been an even number of $a$’s and the word read so far does not end with $b$. This includes $\\varepsilon$, which contains $0$ $a$’s but does not end with $b$, so $s$ is not favourable. In $p$ there have been an even number of $a$’s and the last character was $b$. In $q$ there have been an odd number of $a$’s. In $q$ the last character does not matter, as at least one more $a$ is needed anyway. This gives $$\\begin{array}{c|ccc}&a&b&c\\\\\\hline s&q&p&s\\\\p&q&p&s\\\\q&s&q&q\\end{array}$$ For example, $aba$ has the computation $s,q,q,s$ and is rejected, while $abab$ has the computation $s,q,q,s,p$ and is accepted. No other completion works. The word $b$ must be accepted, so $s\\xrightarrow{b}p$. Similarly, $bb$ must be accepted, so $p\\xrightarrow{b}p$. After each of $c$, $bc$ and $aa$ the word read so far must be rejected but becomes acceptable if we add $b$, so all three must lead to $s$. After $ba$ and $ab$ the word must be rejected and must still be rejected if we add $b$, so both must lead to $q$.",
+      "optionFeedback": {
+        "s_b": "From $s$, reading $b$ leads to $p$: the number of $a$’s is still even and the word now ends with $b$.",
+        "s_c": "From $s$, reading $c$ leads to $s$: the number of $a$’s is still even, but the word does not end with $b$.",
+        "p_a": "From $p$, reading $a$ leads to $q$: the number of $a$’s becomes odd.",
+        "p_b": "From $p$, reading $b$ leads to $p$: the word $bb$, for example, contains $0$ $a$’s and ends with $b$, so it must be accepted.",
+        "p_c": "From $p$, reading $c$ leads to $s$: the number of $a$’s is still even, but the last character is no longer $b$. For example, $bc$ must be rejected, but $bcb$ must be accepted.",
+        "q_a": "From $q$, reading $a$ leads to $s$, not to $p$: the number of $a$’s becomes even, but the last character is $a$. For example, $aa$ must be rejected.",
+        "q_b": "From $q$, reading $b$ leads to $q$: the number of $a$’s is still odd, so ending with $b$ does not help yet."
+      },
+      "commonTraps": [
+        "Sending $q$ to the favourable state $p$ on reading $a$. The parity is then right, but the word ends with $a$.",
+        "Leaving $p$ unchanged on reading $c$. The parity is unchanged, but the last character is not.",
+        "Making $s$ behave as an accepting state because $\\varepsilon$ contains an even number of $a$’s. The word must also end with $b$."
+      ]
+    },
+    {
+      "slotId": "mock_01_W10",
+      "week": "Week 10",
+      "topic": "union construction starts",
+      "marks": 10,
+      "promptLatex": "Let $R=a^*b$ and $Z=(ba)^*$. The first row of the diagram shows finite automata $A_R$ and $A_Z$ with $L(A_R)=\\text{Language\\_of}(R)$ and $L(A_Z)=\\text{Language\\_of}(Z)$. Apply the step of Thompson’s construction for $R\\cup Z$ to $A_R$ and $A_Z$. Identify the result from the following options, where Automata $1$ to $4$ are shown in the diagram below $A_R$ and $A_Z$.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 820 900\" role=\"img\" aria-labelledby=\"mock_01_W10_title mock_01_W10_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_01_W10_title\">Automata for R and Z, and four candidate automata</title><desc id=\"mock_01_W10_desc\">Favourable states have double circles. A_R: initial state p, loop p to p on a, p to q on b, favourable q. A_Z: initial state r, r to t on b, t to r on a, favourable r. Every candidate contains all transitions of A_R and A_Z. Automaton 1: initial state p, extra epsilon-jump p to r, favourable q and r. Automaton 2: new initial state s, epsilon-jumps s to p and s to r, favourable q only. Automaton 3: new initial state s, epsilon-jumps s to p and s to r, favourable q and r. Automaton 4: new initial state s, epsilon-jumps s to p, s to r and q to r, favourable q and r.</desc><defs><marker id=\"mock_01_W10_arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#111827\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"820\" height=\"900\" fill=\"#ffffff\"/><rect x=\"10\" y=\"10\" width=\"390\" height=\"170\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><text x=\"24\" y=\"36\" font-size=\"17\" text-anchor=\"start\" font-weight=\"bold\"><tspan font-style=\"italic\">A</tspan><tspan font-size=\"12\" font-style=\"italic\" dy=\"5\">R</tspan></text><path d=\"M 120 96 C 106 61, 154 61, 141 94\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"130\" y=\"64\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><line x1=\"151.0\" y1=\"115.0\" x2=\"257.0\" y2=\"115.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"204\" y=\"107\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><circle cx=\"130\" cy=\"115\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"130\" y=\"121\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">p</text><line x1=\"75\" y1=\"115\" x2=\"107\" y2=\"115\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><circle cx=\"280\" cy=\"115\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"280\" cy=\"115\" r=\"16\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"280\" y=\"121\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">q</text><rect x=\"420\" y=\"10\" width=\"390\" height=\"170\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><text x=\"434\" y=\"36\" font-size=\"17\" text-anchor=\"start\" font-weight=\"bold\"><tspan font-style=\"italic\">A</tspan><tspan font-size=\"12\" font-style=\"italic\" dy=\"5\">Z</tspan></text><line x1=\"559.8\" y1=\"108.0\" x2=\"668.2\" y2=\"108.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"614\" y=\"103\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><line x1=\"670.2\" y1=\"122.0\" x2=\"561.8\" y2=\"122.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"616\" y=\"142\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><circle cx=\"540\" cy=\"115\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"540\" cy=\"115\" r=\"16\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"540\" y=\"121\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">r</text><line x1=\"485\" y1=\"115\" x2=\"517\" y2=\"115\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><circle cx=\"690\" cy=\"115\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"690\" y=\"121\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">t</text><rect x=\"10\" y=\"200\" width=\"390\" height=\"335\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><text x=\"24\" y=\"226\" font-size=\"17\" text-anchor=\"start\" font-weight=\"bold\">Automaton 1</text><line x1=\"180.0\" y1=\"336.0\" x2=\"180.0\" y2=\"442.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"166\" y=\"395\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">ε</text><path d=\"M 170 296 C 156 261, 204 261, 191 294\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"180\" y=\"264\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><line x1=\"201.0\" y1=\"315.0\" x2=\"307.0\" y2=\"315.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"254\" y=\"307\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><circle cx=\"180\" cy=\"315\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"180\" y=\"321\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">p</text><line x1=\"125\" y1=\"315\" x2=\"157\" y2=\"315\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><circle cx=\"330\" cy=\"315\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"330\" cy=\"315\" r=\"16\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"330\" y=\"321\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">q</text><line x1=\"199.8\" y1=\"458.0\" x2=\"308.2\" y2=\"458.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"254\" y=\"453\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><line x1=\"310.2\" y1=\"472.0\" x2=\"201.8\" y2=\"472.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"256\" y=\"492\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><circle cx=\"180\" cy=\"465\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"465\" r=\"16\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"180\" y=\"471\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">r</text><circle cx=\"330\" cy=\"465\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"330\" y=\"471\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">t</text><rect x=\"420\" y=\"200\" width=\"390\" height=\"335\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><text x=\"434\" y=\"226\" font-size=\"17\" text-anchor=\"start\" font-weight=\"bold\">Automaton 2</text><line x1=\"502.1\" y1=\"377.8\" x2=\"571.3\" y2=\"328.4\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"528.5\" y=\"347.7\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">ε</text><line x1=\"502.1\" y1=\"402.2\" x2=\"571.3\" y2=\"451.6\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"528.5\" y=\"444.3\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">ε</text><path d=\"M 580 296 C 566 261, 614 261, 601 294\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"590\" y=\"264\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><line x1=\"611.0\" y1=\"315.0\" x2=\"717.0\" y2=\"315.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"664\" y=\"307\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><circle cx=\"590\" cy=\"315\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"590\" y=\"321\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"740\" cy=\"315\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"740\" cy=\"315\" r=\"16\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"740\" y=\"321\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">q</text><line x1=\"609.8\" y1=\"458.0\" x2=\"718.2\" y2=\"458.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"664\" y=\"453\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><line x1=\"720.2\" y1=\"472.0\" x2=\"611.8\" y2=\"472.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"666\" y=\"492\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><circle cx=\"590\" cy=\"465\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"590\" y=\"471\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">r</text><circle cx=\"740\" cy=\"465\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"740\" y=\"471\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">t</text><circle cx=\"485\" cy=\"390\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"485\" y=\"396\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">s</text><line x1=\"430\" y1=\"390\" x2=\"462\" y2=\"390\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><rect x=\"10\" y=\"555\" width=\"390\" height=\"335\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><text x=\"24\" y=\"581\" font-size=\"17\" text-anchor=\"start\" font-weight=\"bold\">Automaton 3</text><line x1=\"92.1\" y1=\"732.8\" x2=\"161.3\" y2=\"683.4\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"118.5\" y=\"702.7\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">ε</text><line x1=\"92.1\" y1=\"757.2\" x2=\"161.3\" y2=\"806.6\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"118.5\" y=\"799.3\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">ε</text><path d=\"M 170 651 C 156 616, 204 616, 191 649\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"180\" y=\"619\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><line x1=\"201.0\" y1=\"670.0\" x2=\"307.0\" y2=\"670.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"254\" y=\"662\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><circle cx=\"180\" cy=\"670\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"180\" y=\"676\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"330\" cy=\"670\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"330\" cy=\"670\" r=\"16\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"330\" y=\"676\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">q</text><line x1=\"199.8\" y1=\"813.0\" x2=\"308.2\" y2=\"813.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"254\" y=\"808\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><line x1=\"310.2\" y1=\"827.0\" x2=\"201.8\" y2=\"827.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"256\" y=\"847\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><circle cx=\"180\" cy=\"820\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"820\" r=\"16\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"180\" y=\"826\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">r</text><circle cx=\"330\" cy=\"820\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"330\" y=\"826\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">t</text><circle cx=\"75\" cy=\"745\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"75\" y=\"751\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">s</text><line x1=\"20\" y1=\"745\" x2=\"52\" y2=\"745\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><rect x=\"420\" y=\"555\" width=\"390\" height=\"335\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><text x=\"434\" y=\"581\" font-size=\"17\" text-anchor=\"start\" font-weight=\"bold\">Automaton 4</text><line x1=\"502.1\" y1=\"732.8\" x2=\"571.3\" y2=\"683.4\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"528.5\" y=\"702.7\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">ε</text><line x1=\"502.1\" y1=\"757.2\" x2=\"571.3\" y2=\"806.6\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"528.5\" y=\"799.3\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">ε</text><line x1=\"725.2\" y1=\"684.8\" x2=\"606.3\" y2=\"803.7\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"655.8\" y=\"740.4\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">ε</text><path d=\"M 580 651 C 566 616, 614 616, 601 649\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"590\" y=\"619\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><line x1=\"611.0\" y1=\"670.0\" x2=\"717.0\" y2=\"670.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"664\" y=\"662\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><circle cx=\"590\" cy=\"670\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"590\" y=\"676\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"740\" cy=\"670\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"740\" cy=\"670\" r=\"16\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"740\" y=\"676\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">q</text><line x1=\"609.8\" y1=\"813.0\" x2=\"718.2\" y2=\"813.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"664\" y=\"808\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><line x1=\"720.2\" y1=\"827.0\" x2=\"611.8\" y2=\"827.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/><text x=\"666\" y=\"847\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><circle cx=\"590\" cy=\"820\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"590\" cy=\"820\" r=\"16\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"590\" y=\"826\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">r</text><circle cx=\"740\" cy=\"820\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"740\" y=\"826\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">t</text><circle cx=\"485\" cy=\"745\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"485\" y=\"751\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">s</text><line x1=\"430\" y1=\"745\" x2=\"462\" y2=\"745\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_01_W10_arrow)\"/></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "automaton_1",
+          "labelLatex": "Automaton $1$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "automaton_2",
+          "labelLatex": "Automaton $2$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "automaton_3",
+          "labelLatex": "Automaton $3$",
+          "isCorrect": true,
+          "weight": 10
+        },
+        {
+          "id": "automaton_4",
+          "labelLatex": "Automaton $4$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "none",
+          "labelLatex": "None of the other four options.",
+          "isCorrect": false,
+          "weight": -5
+        }
+      ],
+      "solutionLatex": "To obtain $A_{R\\cup Z}$, create a new initial state, connect it with $\\varepsilon$-jumps to the initial states of $A_R$ and $A_Z$, and keep all favourable states of $A_R$ and $A_Z$ favourable. Nothing else changes. Here the new state is $s$, the jumps are $s\\xrightarrow{\\varepsilon}p$ and $s\\xrightarrow{\\varepsilon}r$, and the favourable states are $q$ and $r$. This is Automaton $3$. The other automata do not even have the right language. Automaton $1$ accepts $a$ by the computation $p\\xrightarrow{a}p\\xrightarrow{\\varepsilon}r$. Automaton $2$ rejects $\\varepsilon$, because none of $s,p,r$ is favourable in it. Automaton $4$ accepts $bba$ by the computation $s\\xrightarrow{\\varepsilon}p\\xrightarrow{b}q\\xrightarrow{\\varepsilon}r\\xrightarrow{b}t\\xrightarrow{a}r$. But $a$ and $bba$ are not in $\\text{Language\\_of}(a^*b\\cup(ba)^*)$, while $\\varepsilon$ is.",
+      "optionFeedback": {
+        "automaton_1": "Wrong. No new initial state is created here. By using the loop at $p$ before the $\\varepsilon$-jump to $r$, this automaton accepts $a$, which is not in the language of $a^*b\\cup(ba)^*$.",
+        "automaton_2": "Wrong. The new initial state and its $\\varepsilon$-jumps are correct, but $r$ is no longer favourable. So $\\varepsilon$ and $ba$ are rejected, although both are in $\\text{Language\\_of}(Z)$.",
+        "automaton_3": "Correct. There is a new initial state $s$ with $\\varepsilon$-jumps to the old initial states $p$ and $r$, and exactly the old favourable states $q$ and $r$ are favourable.",
+        "automaton_4": "Wrong. The extra $\\varepsilon$-jump from $q$ to $r$ belongs to the construction for concatenation. Because of it the automaton accepts $bba$, which is in neither $\\text{Language\\_of}(R)$ nor $\\text{Language\\_of}(Z)$.",
+        "none": "Wrong. Automaton $3$ is exactly the result of the construction."
+      },
+      "commonTraps": [
+        "Using an old initial state as the common start. If there is a loop at it, words of the two languages can get mixed.",
+        "Removing the favourable status of an old state. This happens in the constructions for concatenation and star, but not for union.",
+        "Adding $\\varepsilon$-jumps from the favourable states of $A_R$ to the initial state of $A_Z$. That step belongs to concatenation."
+      ]
+    },
+    {
+      "slotId": "mock_01_W01",
+      "week": "Week 1",
+      "topic": "Nested singleton membership",
+      "marks": 10,
+      "promptLatex": "Let $$S=\\{2,\\{2\\},\\{\\emptyset\\},\\{2,\\{2\\}\\}\\}.$$ Select all true statements about $S$.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "empty_singleton_subset",
+          "labelLatex": "$\\{\\emptyset\\}\\subseteq S$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "element_and_subset",
+          "labelLatex": "$\\{2,\\{2\\}\\}$ is both an element of $S$ and a subset of $S$.",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "double_singleton_element",
+          "labelLatex": "$\\{\\{2\\}\\}\\in S$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "two_not_element",
+          "labelLatex": "$\\{2\\}\\subseteq S$, but $\\{2\\}\\notin S$.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "double_empty_power",
+          "labelLatex": "$\\{\\{\\emptyset\\}\\}\\in P(S)$",
+          "isCorrect": true,
+          "weight": 5
+        }
+      ],
+      "solutionLatex": "The set $S$ has exactly four elements: $2$, $\\{2\\}$, $\\{\\emptyset\\}$ and $\\{2,\\{2\\}\\}$. For $x\\in S$ we look for $x$ itself in this list. For $X\\subseteq S$, which means the same as $X\\in P(S)$, we look for every element of $X$ in this list. As $2\\in S$ and $\\{2\\}\\in S$, we have $\\{2,\\{2\\}\\}\\subseteq S$, and $\\{2,\\{2\\}\\}$ is also listed itself. As $\\{\\emptyset\\}\\in S$, we have $\\{\\{\\emptyset\\}\\}\\subseteq S$, that is, $\\{\\{\\emptyset\\}\\}\\in P(S)$. On the other hand, $\\emptyset\\notin S$, and so $\\{\\emptyset\\}\\not\\subseteq S$. The set $\\{\\{2\\}\\}$ is a subset of $S$ but it is not listed as an element. Finally, $\\{2\\}$ is both an element and a subset of $S$.",
+      "optionFeedback": {
+        "empty_singleton_subset": "False. This would need $\\emptyset\\in S$. But $\\emptyset$ is not one of the four elements of $S$, only $\\{\\emptyset\\}$ is.",
+        "element_and_subset": "True. It is listed as the fourth element of $S$. It is also a subset, because both of its elements, $2$ and $\\{2\\}$, are elements of $S$.",
+        "double_singleton_element": "False. $\\{\\{2\\}\\}$ is not listed among the elements of $S$. What is true is that $\\{2\\}\\in S$, and so $\\{\\{2\\}\\}\\subseteq S$.",
+        "two_not_element": "False. The first part holds because $2\\in S$. But the second part fails, as $\\{2\\}$ is listed as the second element of $S$.",
+        "double_empty_power": "True. This means that $\\{\\{\\emptyset\\}\\}\\subseteq S$. The only element of $\\{\\{\\emptyset\\}\\}$ is $\\{\\emptyset\\}$, which is an element of $S$."
+      },
+      "commonTraps": [
+        "Thinking that $\\emptyset\\in S$ because $\\emptyset\\subseteq S$ holds for every set $S$.",
+        "Losing or adding one pair of curly brackets. The things $2$, $\\{2\\}$ and $\\{\\{2\\}\\}$ are three different things.",
+        "Assuming that a set cannot be both an element and a subset of the same set."
+      ]
+    },
+    {
+      "slotId": "mock_01_W02",
+      "week": "Week 2",
+      "topic": "divisibility covers",
+      "marks": 10,
+      "promptLatex": "Let $A=\\{2,3,4,9,12,18,36\\}$, and take the ‘divisibility’ relation $$\\{(x,y)\\in A\\times A\\mid x\\text{ divides }y\\}$$ on $A$. The following drawing is an attempt at the Hasse diagram of this relation, but it contains some mistakes. Select all true statements below.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 400\" role=\"img\" aria-labelledby=\"mock_01_W02_title mock_01_W02_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_01_W02_title\">Attempted Hasse diagram on the set A</title><desc id=\"mock_01_W02_desc\">Drawing with 2 and 3 at the bottom, 4 and 9 above them, 12 and 18 above those, and 36 at the top. Drawn segments, lower endpoint first: 2 to 4, 2 to 12, 3 to 9, 3 to 12, 4 to 12, 9 to 18, 12 to 36, 18 to 36.</desc><rect x=\"0\" y=\"0\" width=\"480\" height=\"400\" fill=\"#ffffff\"/><line x1=\"150\" y1=\"350\" x2=\"80\" y2=\"245\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"150\" y1=\"350\" x2=\"150\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"330\" y1=\"350\" x2=\"400\" y2=\"245\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"330\" y1=\"350\" x2=\"150\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"80\" y1=\"245\" x2=\"150\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"400\" y1=\"245\" x2=\"330\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"150\" y1=\"140\" x2=\"240\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"330\" y1=\"140\" x2=\"240\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"350\" r=\"5.5\" fill=\"#111827\"/><text x=\"150\" y=\"378\" font-size=\"20\" text-anchor=\"middle\">2</text><circle cx=\"330\" cy=\"350\" r=\"5.5\" fill=\"#111827\"/><text x=\"330\" y=\"378\" font-size=\"20\" text-anchor=\"middle\">3</text><circle cx=\"80\" cy=\"245\" r=\"5.5\" fill=\"#111827\"/><text x=\"60\" y=\"251\" font-size=\"20\" text-anchor=\"middle\">4</text><circle cx=\"400\" cy=\"245\" r=\"5.5\" fill=\"#111827\"/><text x=\"420\" y=\"251\" font-size=\"20\" text-anchor=\"middle\">9</text><circle cx=\"150\" cy=\"140\" r=\"5.5\" fill=\"#111827\"/><text x=\"126\" y=\"142\" font-size=\"20\" text-anchor=\"middle\">12</text><circle cx=\"330\" cy=\"140\" r=\"5.5\" fill=\"#111827\"/><text x=\"354\" y=\"142\" font-size=\"20\" text-anchor=\"middle\">18</text><circle cx=\"240\" cy=\"45\" r=\"5.5\" fill=\"#111827\"/><text x=\"240\" y=\"31\" font-size=\"20\" text-anchor=\"middle\">36</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "delete_3_12",
+          "labelLatex": "The segment between $3$ and $12$ must be deleted.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "add_2_18",
+          "labelLatex": "A segment between $2$ and $18$ must be added.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "eight_segments",
+          "labelLatex": "The correct Hasse diagram has exactly eight segments.",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "add_3_36",
+          "labelLatex": "A segment between $3$ and $36$ must be added.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "delete_2_12",
+          "labelLatex": "The segment between $2$ and $12$ must be deleted.",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "In a Hasse diagram there is a segment from $x$ up to $y$ exactly when $x\\ne y$, $x$ divides $y$, and no third element $z\\in A$ satisfies both that $x$ divides $z$ and that $z$ divides $y$. Go through the elements of $A$ one by one. Above $2$ are $4,12,18,36$. As $4$ divides both $12$ and $36$, but not $18$, the segments going up from $2$ lead to $4$ and $18$. Above $3$ are $9,12,18,36$. As $9$ divides both $18$ and $36$, but not $12$, the segments going up from $3$ lead to $9$ and $12$. From $4$ we go up to $12$, from $9$ to $18$, and from both $12$ and $18$ to $36$. So the segments correspond to $$(2,4),(2,18),(3,9),(3,12),(4,12),(9,18),(12,36),(18,36).$$ These are eight pairs. The drawing also has eight segments, but it has $(2,12)$ in place of $(2,18)$. So the first must be deleted and the second must be added.",
+      "optionFeedback": {
+        "delete_3_12": "False. $3$ divides $12$, and there is no other element of $A$ between them. The number $6$ would be between them, but $6\\notin A$. So this segment must stay.",
+        "add_2_18": "True. $2$ divides $18$, and there is no $z\\in A$ different from $2$ and $18$ such that $2$ divides $z$ and $z$ divides $18$. Without this segment the pair $(2,18)$ cannot be read from the drawing.",
+        "eight_segments": "True. The segments are between $2,4$ and $2,18$ and $3,9$ and $3,12$ and $4,12$ and $9,18$ and $12,36$ and $18,36$.",
+        "add_3_36": "False. The pair $(3,36)$ belongs to the relation, but it can already be read from the drawing by going upwards from $3$ through $12$ to $36$.",
+        "delete_2_12": "True. $2$ divides $4$ and $4$ divides $12$, so the pair $(2,12)$ already follows by transitivity from the segments through $4$."
+      },
+      "commonTraps": [
+        "Using numbers that are not in $A$. As $6\\notin A$, there is nothing between $3$ and $12$, and nothing between $2$ and $18$.",
+        "Drawing a segment for every pair of the relation. Pairs that follow by transitivity are left out.",
+        "Assuming that a segment can only connect neighbouring levels of the drawing."
+      ]
+    }
+  ]
+}

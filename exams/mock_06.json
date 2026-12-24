@@ -1,0 +1,699 @@
+{
+  "examId": "mock_06",
+  "title": "Foundations of Computing: Mock Exam 06",
+  "subtitle": "Full-module practice paper covering Weeks 1–11 and Reading Week",
+  "totalMarks": 100,
+  "questionCount": 10,
+  "pages": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  ],
+  "weeksCovered": [
+    "Week 1",
+    "Week 2",
+    "Week 3",
+    "Week 4",
+    "Week 5",
+    "Week 6",
+    "Week 7",
+    "Week 8",
+    "Week 9",
+    "Week 10",
+    "Week 11",
+    "Reading Week"
+  ],
+  "timeLimitMinutes": 120,
+  "questions": [
+    {
+      "slotId": "mock_06_W04",
+      "week": "Week 4",
+      "topic": "constrained flip sequences",
+      "marks": 10,
+      "promptLatex": "A coin is flipped ten times, where each flip comes up either heads or tails. How many possible outcomes are there such that heads come up exactly six times altogether, and at least two of the first three flips come up heads?",
+      "diagramSvg": null,
+      "inputType": "numeric",
+      "correctInteger": 140,
+      "tolerance": 0,
+      "formatHint": "Enter a whole number, using digits only.",
+      "solutionLatex": "Split into two disjoint cases according to the number of heads among the first three flips. Case 1: all three are heads. This can happen in $1$ way. The other three heads come up among the last seven flips, in $\\binom73=35$ ways. Case 2: exactly two of the first three are heads. There are $\\binom32=3$ ways to choose which two. The other four heads come up among the last seven flips, in $\\binom74=35$ ways. By the product rule this case gives $3\\cdot35=105$ outcomes. By the sum rule there are $$\\binom33\\cdot\\binom73+\\binom32\\cdot\\binom74=35+105=140$$ such outcomes.",
+      "optionFeedback": {
+        "answer": "The answer is $140=35+105$. If you obtained $70$, you forgot that the two heads among the first three flips can be chosen in $3$ ways. If you obtained $105$, you left out the case of three heads at the start. The number $210=\\binom{10}6$ ignores the condition on the first three flips."
+      },
+      "commonTraps": [
+        "Forgetting the factor $\\binom32=3$ in the case when exactly two of the first three flips are heads.",
+        "Reading “at least two” as “exactly two”.",
+        "Choosing six heads from the last seven flips. The heads that already came up in the first three flips count towards the six."
+      ]
+    },
+    {
+      "slotId": "mock_06_W05",
+      "week": "Week 5",
+      "topic": "overlapping roulette events",
+      "marks": 10,
+      "promptLatex": "A roulette wheel has $37$ slots, numbered $0,1,2,\\ldots,36$. When the wheel is spun, the ball lands in each slot with equal probability. Let $E$ be the event that the number is one of $2,4,6,\\ldots,36$, and let $F$ be the event that the number is one of $3,6,9,\\ldots,36$. (So $0$ belongs to neither $E$ nor $F$.) Select all true statements below.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "neither",
+          "labelLatex": "The probability that neither $E$ nor $F$ occurs is $\\frac{12}{37}$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "union",
+          "labelLatex": "$p(E\\cup F)=\\frac{24}{37}$",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "f_given_e",
+          "labelLatex": "$p(F\\mid E)=\\frac13$",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "independent",
+          "labelLatex": "$E$ and $F$ are independent.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "given_not_f",
+          "labelLatex": "$p(E\\mid\\overline F)=\\frac{12}{25}$",
+          "isCorrect": true,
+          "weight": 4
+        }
+      ],
+      "solutionLatex": "There are $37$ equally likely outcomes. $E$ has $18$ elements, $F$ has $12$, and $E\\cap F=\\{6,12,18,24,30,36\\}$ has $6$. So $\\lvert E\\cup F\\rvert=18+12-6=24$ and $p(E\\cup F)=\\frac{24}{37}$. The complement of $E\\cup F$ has $37-24=13$ elements, one of which is $0$. For the conditional probabilities, $$p(F\\mid E)=\\frac{6/37}{18/37}=\\frac13,\\qquad p(E\\mid\\overline F)=\\frac{12/37}{25/37}=\\frac{12}{25}.$$ Finally, $p(F\\mid E)=\\frac13=\\frac{12}{36}$ is not the same as $p(F)=\\frac{12}{37}$, so $E$ and $F$ are not independent.",
+      "optionFeedback": {
+        "union": "True. $\\lvert E\\rvert=18$, $\\lvert F\\rvert=12$ and $\\lvert E\\cap F\\rvert=6$, so $\\lvert E\\cup F\\rvert=18+12-6=24$.",
+        "independent": "False. $p(E)\\cdot p(F)=\\frac{18\\cdot12}{37^2}=\\frac{216}{1369}$, but $p(E\\cap F)=\\frac6{37}=\\frac{222}{1369}$.",
+        "given_not_f": "True. $\\overline F$ has $37-12=25$ elements, including $0$, and $18-6=12$ of them are in $E$.",
+        "neither": "False. It is $1-\\frac{24}{37}=\\frac{13}{37}$. The number $0$ has to be counted as well.",
+        "f_given_e": "True. Of the $18$ numbers in $E$, exactly the six numbers $6,12,18,24,30,36$ are in $F$."
+      },
+      "commonTraps": [
+        "Forgetting the slot $0$. Among the numbers $1$ to $36$ alone, the two events would be independent.",
+        "Adding $p(E)$ and $p(F)$ without subtracting $p(E\\cap F)$.",
+        "Dividing by $37$ instead of by the size of the event that is given."
+      ]
+    },
+    {
+      "slotId": "mock_06_W06",
+      "week": "Week 6",
+      "topic": "Connected components after deletion",
+      "marks": 10,
+      "promptLatex": "Consider the following graph $G$ with ten vertices $a,b,c,d,e,f,g,h,i$ and $j$. The point where the edges $gh$ and $ij$ cross is not a vertex. Deleting a vertex means that all edges incident with it are deleted as well. Deleting an edge leaves all vertices in place. Select all true statements about $G$.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 280\" role=\"img\" aria-labelledby=\"mock_06_W06_title mock_06_W06_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_06_W06_title\">Graph G with ten vertices</title><desc id=\"mock_06_W06_desc\">Undirected simple graph with vertices a to j and ten edges: ab, ac, bc, cd, de, df, gh, hi, ij, gj. The edges gh and ij cross at a point that is not a vertex.</desc><rect x=\"0\" y=\"0\" width=\"680\" height=\"280\" fill=\"#ffffff\"/><line x1=\"60\" y1=\"60\" x2=\"60\" y2=\"220\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"60\" y1=\"60\" x2=\"160\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"60\" y1=\"220\" x2=\"160\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"160\" y1=\"140\" x2=\"270\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"270\" y1=\"140\" x2=\"360\" y2=\"60\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"270\" y1=\"140\" x2=\"360\" y2=\"220\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"470\" y1=\"60\" x2=\"620\" y2=\"220\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"620\" y1=\"220\" x2=\"620\" y2=\"60\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"620\" y1=\"60\" x2=\"470\" y2=\"220\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"470\" y1=\"60\" x2=\"470\" y2=\"220\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"60\" r=\"5.5\" fill=\"#111827\"/><text x=\"42\" y=\"66\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">a</text><circle cx=\"60\" cy=\"220\" r=\"5.5\" fill=\"#111827\"/><text x=\"42\" y=\"226\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">b</text><circle cx=\"160\" cy=\"140\" r=\"5.5\" fill=\"#111827\"/><text x=\"164\" y=\"126\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">c</text><circle cx=\"270\" cy=\"140\" r=\"5.5\" fill=\"#111827\"/><text x=\"266\" y=\"126\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">d</text><circle cx=\"360\" cy=\"60\" r=\"5.5\" fill=\"#111827\"/><text x=\"378\" y=\"66\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">e</text><circle cx=\"360\" cy=\"220\" r=\"5.5\" fill=\"#111827\"/><text x=\"378\" y=\"226\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">f</text><circle cx=\"470\" cy=\"60\" r=\"5.5\" fill=\"#111827\"/><text x=\"452\" y=\"66\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">g</text><circle cx=\"620\" cy=\"60\" r=\"5.5\" fill=\"#111827\"/><text x=\"638\" y=\"66\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">i</text><circle cx=\"470\" cy=\"220\" r=\"5.5\" fill=\"#111827\"/><text x=\"452\" y=\"226\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">j</text><circle cx=\"620\" cy=\"220\" r=\"5.5\" fill=\"#111827\"/><text x=\"638\" y=\"226\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">h</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "delete_d",
+          "labelLatex": "Deleting the vertex $d$ gives a graph with exactly $4$ connected components.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "delete_h",
+          "labelLatex": "Deleting the vertex $h$ gives a graph with exactly $3$ connected components.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "three_edges",
+          "labelLatex": "It is possible to delete three edges of $G$ such that the resulting graph still has exactly $2$ connected components.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "bridges",
+          "labelLatex": "There are exactly three edges in $G$ such that deleting just that one edge increases the number of connected components.",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "two_edges",
+          "labelLatex": "Deleting both of the edges $gh$ and $ij$ gives a graph with exactly $3$ connected components.",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "$G$ has two connected components, one with the vertices $a,b,c,d,e,f$ and one with $g,h,i,j$. The second one is just the simple cycle $(g,h,i,j,g)$ of length $4$, drawn with a crossing. Without $d$, the vertices $e$ and $f$ become isolated, so there are $4$ components. Without $h$, the vertices $g,j,i$ still form a path, so there are $2$. Deleting an edge that lies in a simple cycle does not disconnect anything. The edges in no simple cycle are $cd$, $de$ and $df$, and each of these increases the number of components when deleted. After one edge is deleted from the cycle on $a,b,c$ and one from the cycle on $g,h,i,j$, no simple cycles are left, so a third deletion always creates a new component. Deleting $gh$ and $ij$ leaves $hi$ and $gj$, giving the $3$ components $\\{a,b,c,d,e,f\\}$, $\\{h,i\\}$ and $\\{g,j\\}$.",
+      "optionFeedback": {
+        "delete_d": "True. The components are then $\\{a,b,c\\}$, $\\{e\\}$, $\\{f\\}$ and $\\{g,h,i,j\\}$.",
+        "delete_h": "False. The vertices $g,j,i$ remain connected by the edges $gj$ and $ij$, so there are still only $2$ connected components.",
+        "three_edges": "False. Only one edge can be spared from the cycle on $a,b,c$ and only one from the cycle on $g,h,i,j$. Any third deletion separates something.",
+        "bridges": "True. These are $cd$, $de$ and $df$. Every other edge is in a simple cycle, so its two ends stay connected without it.",
+        "two_edges": "True. Only $hi$ and $gj$ remain of the right-hand cycle, so $\\{g,h,i,j\\}$ splits into $\\{h,i\\}$ and $\\{g,j\\}$."
+      },
+      "commonTraps": [
+        "Treating the crossing of $gh$ and $ij$ as a vertex.",
+        "Forgetting that an isolated vertex is a connected component on its own.",
+        "Forgetting that $G$ has two connected components to begin with."
+      ]
+    },
+    {
+      "slotId": "mock_06_W07",
+      "week": "Week 7",
+      "topic": "balanced height bounds",
+      "marks": 10,
+      "promptLatex": "Let $T$ be a full $3$-ary tree of height $4$ that is balanced. (So every internal vertex of $T$ has exactly three children, and every leaf of $T$ is of level $3$ or $4$.) Select all true statements.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "fifty",
+          "labelLatex": "$T$ can have exactly $50$ leaves.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "min_leaves",
+          "labelLatex": "$T$ has at least $29$ leaves.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "twenty",
+          "labelLatex": "If $T$ has exactly $20$ internal vertices, then exactly $20$ leaves of $T$ are of level $3$.",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "unbalanced",
+          "labelLatex": "Every full $3$-ary tree of height $4$, balanced or not, has at least $29$ leaves.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "max_internal",
+          "labelLatex": "$T$ has at most $40$ internal vertices.",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "As $T$ is balanced and of height $4$, there are no leaves of level $0$, $1$ or $2$. So these levels are complete and contain $1+3+9=13$ internal vertices, and there are $27$ vertices of level $3$. Let $k$ be the number of internal ones among these, where $1\\le k\\le27$. Then $T$ has $13+k$ internal vertices, $27-k$ leaves of level $3$ and $3k$ leaves of level $4$. Altogether this is $$(27-k)+3k=27+2k$$ leaves. The least value is $29$, for $k=1$, and the number of leaves is always odd. The greatest number of internal vertices is $13+27=40$. If $13+k=20$ then $k=7$, so $20$ leaves are of level $3$ and $21$ are of level $4$. Without the condition “balanced”, a full $3$-ary tree of height $4$ can have as few as $9$ leaves.",
+      "optionFeedback": {
+        "fifty": "False. If there are $k$ internal vertices of level $3$, then there are $(27-k)+3k=27+2k$ leaves, and this number is always odd.",
+        "min_leaves": "True. At least one of the $27$ vertices of level $3$ is internal. If it is just one, there are $26+3=29$ leaves.",
+        "twenty": "True. The levels $0,1,2$ contain $13$ internal vertices, so $7$ are of level $3$. The other $27-7=20$ vertices of level $3$ are leaves.",
+        "unbalanced": "False. If just one vertex is internal on each of the levels $0,1,2,3$, then there are only $2+2+2+3=9$ leaves.",
+        "max_internal": "True. The internal vertices are of level at most $3$, and $1+3+9+27=40$."
+      },
+      "commonTraps": [
+        "Taking $27$ as the least number of leaves. With only $27$ leaves of level $3$ the height would be $3$.",
+        "Forgetting the leaves of level $3$ and counting only those of level $4$.",
+        "Using a bound for balanced trees when the tree need not be balanced."
+      ]
+    },
+    {
+      "slotId": "mock_06_W08",
+      "week": "Week 8",
+      "topic": "missing computation states",
+      "marks": 10,
+      "promptLatex": "Consider the DFA $A$ given by the following state transition diagram. Its initial state is $s$. The table shows the computations of $A$ on two words $u$ and $v$ of length $6$. For each of the steps $1$ to $6$ it gives the character read in that step and the state reached after reading it. Fill in the missing entries.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 320\" role=\"img\" aria-labelledby=\"mock_06_W08_title mock_06_W08_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_06_W08_title\">State transition diagram of the DFA A</title><desc id=\"mock_06_W08_desc\">DFA with five states. Initial state s, only favourable state p. Arrows: s to p on a, s to r on b, p to q on a, p to r on b, q to q on a, q to t on b, r to p on a, r to s on b, t to p on a, t to r on b.</desc><defs><marker id=\"mock_06_W08_arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#111827\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"560\" height=\"320\" fill=\"#ffffff\"/><line x1=\"110.5\" y1=\"162\" x2=\"247.6\" y2=\"108.7\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W08_arrow)\"/><line x1=\"111.9\" y1=\"172.1\" x2=\"252\" y2=\"234.3\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W08_arrow)\"/><line x1=\"248.1\" y1=\"247.9\" x2=\"108\" y2=\"185.7\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W08_arrow)\"/><line x1=\"292\" y1=\"100\" x2=\"436\" y2=\"100\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W08_arrow)\"/><line x1=\"277\" y1=\"120.9\" x2=\"277\" y2=\"227.1\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W08_arrow)\"/><line x1=\"263\" y1=\"229.1\" x2=\"263\" y2=\"122.9\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W08_arrow)\"/><line x1=\"460\" y1=\"122\" x2=\"460\" y2=\"226\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W08_arrow)\"/><line x1=\"438\" y1=\"250\" x2=\"294\" y2=\"250\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W08_arrow)\"/><line x1=\"442.7\" y1=\"236.4\" x2=\"288.8\" y2=\"114.9\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W08_arrow)\"/><path d=\"M 449 81 C 433 42, 487 42, 472 79\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W08_arrow)\"/><line x1=\"32\" y1=\"170\" x2=\"66\" y2=\"170\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W08_arrow)\"/><text x=\"174.9\" y=\"128\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"187.7\" y=\"198.6\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"172.3\" y=\"233.4\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"365\" y=\"92\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"289\" y=\"181\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"251\" y=\"181\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"474\" y=\"181\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"365\" y=\"240\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"356.3\" y=\"192\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"460\" y=\"45\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><circle cx=\"90\" cy=\"170\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"90\" y=\"176\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">s</text><circle cx=\"270\" cy=\"100\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"270\" cy=\"100\" r=\"17\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"270\" y=\"106\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"460\" cy=\"100\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"460\" y=\"106\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">q</text><circle cx=\"270\" cy=\"250\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"270\" y=\"256\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">r</text><circle cx=\"460\" cy=\"250\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"460\" y=\"256\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">t</text></svg>",
+      "inputType": "short_answer_table",
+      "header": [
+        "Step",
+        "$1$",
+        "$2$",
+        "$3$",
+        "$4$",
+        "$5$",
+        "$6$"
+      ],
+      "rows": [
+        [
+          {
+            "fixedLatex": "$u$: character read"
+          },
+          {
+            "fixedLatex": "$b$"
+          },
+          {
+            "fixedLatex": "$a$"
+          },
+          {
+            "fixedLatex": "$a$"
+          },
+          {
+            "fixedLatex": "$b$"
+          },
+          {
+            "fixedLatex": "$a$"
+          },
+          {
+            "fixedLatex": "$b$"
+          }
+        ],
+        [
+          {
+            "fixedLatex": "$u$: state reached"
+          },
+          {
+            "fixedLatex": "$r$"
+          },
+          {
+            "blankId": "u_two"
+          },
+          {
+            "blankId": "u_three"
+          },
+          {
+            "blankId": "u_four"
+          },
+          {
+            "fixedLatex": "$p$"
+          },
+          {
+            "blankId": "u_six"
+          }
+        ],
+        [
+          {
+            "fixedLatex": "$v$: character read"
+          },
+          {
+            "blankId": "v_char_one"
+          },
+          {
+            "fixedLatex": "$a$"
+          },
+          {
+            "blankId": "v_char_three"
+          },
+          {
+            "fixedLatex": "$b$"
+          },
+          {
+            "blankId": "v_char_five"
+          },
+          {
+            "fixedLatex": "$a$"
+          }
+        ],
+        [
+          {
+            "fixedLatex": "$v$: state reached"
+          },
+          {
+            "blankId": "v_state_one"
+          },
+          {
+            "fixedLatex": "$q$"
+          },
+          {
+            "blankId": "v_state_three"
+          },
+          {
+            "fixedLatex": "$r$"
+          },
+          {
+            "blankId": "v_state_five"
+          },
+          {
+            "fixedLatex": "$p$"
+          }
+        ]
+      ],
+      "blanks": [
+        {
+          "id": "u_two",
+          "acceptedAnswers": [
+            "p"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "u_three",
+          "acceptedAnswers": [
+            "q"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "u_four",
+          "acceptedAnswers": [
+            "t"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "u_six",
+          "acceptedAnswers": [
+            "r"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "v_char_one",
+          "acceptedAnswers": [
+            "a"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "v_state_one",
+          "acceptedAnswers": [
+            "p"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "v_char_three",
+          "acceptedAnswers": [
+            "b"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "v_state_three",
+          "acceptedAnswers": [
+            "t"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "v_char_five",
+          "acceptedAnswers": [
+            "b"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "v_state_five",
+          "acceptedAnswers": [
+            "s"
+          ],
+          "marks": 1
+        }
+      ],
+      "normalization": {
+        "caseSensitive": false,
+        "whitespace": "remove"
+      },
+      "solutionLatex": "For $u=baabab$, follow the arrows from $s$: $$s\\xrightarrow{b}r\\xrightarrow{a}p\\xrightarrow{a}q\\xrightarrow{b}t\\xrightarrow{a}p\\xrightarrow{b}r.$$ For $v$, look at two steps at a time and try both characters for the missing one. From $s$ we have to reach $q$ in two steps such that the second character is $a$. Via $p$ this works, and via $r$ it does not, as the $a$-arrow from $r$ goes to $p$. From $q$ we have to reach $r$ such that the second character is $b$. Staying in $q$ would lead to $t$, so the third step has to go to $t$. From $r$ we have to reach $p$ such that the second character is $a$. Via $p$ we would reach $q$, so the fifth step has to go to $s$. So $v=aabbba$, with $$s\\xrightarrow{a}p\\xrightarrow{a}q\\xrightarrow{b}t\\xrightarrow{b}r\\xrightarrow{b}s\\xrightarrow{a}p.$$",
+      "optionFeedback": {
+        "u_two": "$p$, because the $a$-arrow from $r$ goes to $p$.",
+        "u_three": "$q$, because the $a$-arrow from $p$ goes to $q$.",
+        "u_four": "$t$, because the $b$-arrow from $q$ goes to $t$.",
+        "u_six": "$r$, because the $b$-arrow from $p$ goes to $r$.",
+        "v_char_one": "$a$. Reading $b$ would lead to $r$, and the $a$-arrow from $r$ does not go to $q$.",
+        "v_state_one": "$p$, because $s\\xrightarrow{a}p\\xrightarrow{a}q$.",
+        "v_char_three": "$b$. Reading $a$ would keep $A$ in $q$, and the $b$-arrow from $q$ does not go to $r$.",
+        "v_state_three": "$t$, because $q\\xrightarrow{b}t\\xrightarrow{b}r$.",
+        "v_char_five": "$b$. Reading $a$ would lead to $p$, and the $a$-arrow from $p$ does not go to $p$.",
+        "v_state_five": "$s$, because $r\\xrightarrow{b}s\\xrightarrow{a}p$."
+      },
+      "commonTraps": [
+        "Writing the state before the step instead of the state reached after it.",
+        "Following an arrow backwards. There are arrows in both directions between $p$ and $r$ and between $s$ and $r$, with different roles.",
+        "Choosing a character that fits one step of $v$ without checking the next step."
+      ]
+    },
+    {
+      "slotId": "mock_06_W09",
+      "week": "Week 9",
+      "topic": "pattern fallback",
+      "marks": 10,
+      "promptLatex": "A student wants to design a DFA that accepts exactly those words over the alphabet $\\{a,b\\}$ that contain $abaa$ as a substring. The student's DFA $B$ is given by the following state transition diagram. Select all true statements about $B$.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 300\" role=\"img\" aria-labelledby=\"mock_06_W09_title mock_06_W09_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_06_W09_title\">State transition diagram of the DFA B</title><desc id=\"mock_06_W09_desc\">DFA with five states in a row: s, p, q, r, t. Initial state s, only favourable state t. Arrows: s to p on a, loop at s on b, loop at p on a, p to q on b, q to r on a, q to s on b, r to t on a, r to s on b, loop at t on a and b.</desc><defs><marker id=\"mock_06_W09_arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#111827\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"720\" height=\"300\" fill=\"#ffffff\"/><line x1=\"117\" y1=\"110\" x2=\"211\" y2=\"110\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W09_arrow)\"/><line x1=\"257\" y1=\"110\" x2=\"351\" y2=\"110\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W09_arrow)\"/><line x1=\"397\" y1=\"110\" x2=\"491\" y2=\"110\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W09_arrow)\"/><line x1=\"537\" y1=\"110\" x2=\"631\" y2=\"110\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W09_arrow)\"/><path d=\"M 84 91 C 68 52, 122 52, 107 89\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W09_arrow)\"/><path d=\"M 224 91 C 208 52, 262 52, 247 89\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W09_arrow)\"/><path d=\"M 644 91 C 628 52, 682 52, 667 89\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W09_arrow)\"/><path d=\"M 367 129 C 325 200, 180 200, 109 131\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W09_arrow)\"/><path d=\"M 509 130 C 450 290, 130 290, 97 135\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W09_arrow)\"/><line x1=\"37\" y1=\"110\" x2=\"71\" y2=\"110\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W09_arrow)\"/><text x=\"165\" y=\"102\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"305\" y=\"102\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"445\" y=\"102\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"585\" y=\"102\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"95\" y=\"55\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"235\" y=\"55\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"655\" y=\"55\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a, b</text><text x=\"245\" y=\"176\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"300\" y=\"274\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><circle cx=\"95\" cy=\"110\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"95\" y=\"116\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">s</text><circle cx=\"235\" cy=\"110\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"235\" y=\"116\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"375\" cy=\"110\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"375\" y=\"116\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">q</text><circle cx=\"515\" cy=\"110\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"515\" y=\"116\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">r</text><circle cx=\"655\" cy=\"110\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"655\" cy=\"110\" r=\"17\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"655\" y=\"116\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">t</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "sound",
+          "labelLatex": "Every word that is accepted by $B$ contains $abaa$ as a substring.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "repair",
+          "labelLatex": "If the $b$-arrow from $r$ is redirected to $q$, then the resulting DFA is correct for the task.",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "always_rejects",
+          "labelLatex": "$B$ rejects every word that contains $ababaa$ as a substring.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "length_five",
+          "labelLatex": "$B$ gives the right result for every word of length at most $5$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "loop_p",
+          "labelLatex": "The $a$-arrow from $p$ to $p$ is also a mistake: it should go to $s$.",
+          "isCorrect": false,
+          "weight": -5
+        }
+      ],
+      "solutionLatex": "The states should remember how much of $abaa$ has just been read: nothing in $s$, then $a$ in $p$, $ab$ in $q$, $aba$ in $r$, and in $t$ the whole of $abaa$ has already occurred. When the next character does not continue the pattern, the DFA must fall back to the state for the longest end of the word that is still a beginning of $abaa$. In $r$, reading $b$ gives $\\ldots abab$, which ends with $ab$, so the right state is $q$ and not $s$. This is the only mistake: in $p$, reading $a$ gives $\\ldots aa$, which ends with $a$, so $p$ is right, and in $q$, reading $b$ gives $\\ldots abb$, so $s$ is right. The mistake makes $B$ forget some progress, so it never accepts a wrong word, but it rejects some words that it should accept. The shortest one is $ababaa$, with computation $s,p,q,r,s,p,p$. If the pattern occurs again later, as in $ababaabaa$, then $B$ still accepts.",
+      "optionFeedback": {
+        "sound": "True. The state $t$ can only be reached by $s\\xrightarrow{a}p\\xrightarrow{b}q\\xrightarrow{a}r\\xrightarrow{a}t$, possibly with extra $a$’s read in $p$. So the last four characters read before entering $t$ are $abaa$.",
+        "always_rejects": "False. For example, $ababaabaa$ contains $ababaa$, but $B$ accepts it: $s,p,q,r,s,p,p,q,r,t$.",
+        "repair": "True. After reading $abab$, the last two characters $ab$ may be the beginning of a new $abaa$, and $q$ is the state that remembers $ab$.",
+        "loop_p": "False. After $aa$, the last $a$ may be the beginning of $abaa$, so $B$ has to stay in $p$. With the arrow going to $s$, the word $aabaa$ would be rejected.",
+        "length_five": "True. An error needs $aba$, then $b$, then $aa$ without a new $ab$ in between, that is, at least the six characters of $ababaa$."
+      },
+      "commonTraps": [
+        "Falling back to the initial state every time the pattern is broken.",
+        "Concluding that a word is rejected because one occurrence of the pattern is missed. A later occurrence may still be found.",
+        "Testing $B$ only on short words, where the mistake does not show."
+      ]
+    },
+    {
+      "slotId": "mock_06_W10",
+      "week": "Week 10",
+      "topic": "automaton to expression",
+      "marks": 10,
+      "promptLatex": "Consider the NFA $A$ over the alphabet $\\{x,y\\}$ given by the following state transition diagram. Select all regular expressions below that represent the language of $A$.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 300\" role=\"img\" aria-labelledby=\"mock_06_W10_title mock_06_W10_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_06_W10_title\">State transition diagram of the NFA A</title><desc id=\"mock_06_W10_desc\">NFA with three states. Initial state s, only favourable state q. Arrows: s to p on x, p to s on y, s to q on y, loop at q on x, epsilon-jump from q to s.</desc><defs><marker id=\"mock_06_W10_arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#111827\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"420\" height=\"300\" fill=\"#ffffff\"/><line x1=\"130.9\" y1=\"103\" x2=\"287.1\" y2=\"103\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W10_arrow)\"/><line x1=\"289.1\" y1=\"117\" x2=\"132.9\" y2=\"117\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W10_arrow)\"/><line x1=\"117\" y1=\"130.9\" x2=\"117\" y2=\"217.1\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W10_arrow)\"/><line x1=\"103\" y1=\"219.1\" x2=\"103\" y2=\"132.9\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W10_arrow)\"/><path d=\"M 299 91 C 283 52, 337 52, 322 89\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W10_arrow)\"/><line x1=\"52\" y1=\"110\" x2=\"86\" y2=\"110\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_06_W10_arrow)\"/><text x=\"210\" y=\"97\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">y</text><text x=\"210\" y=\"137\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">ε</text><text x=\"129\" y=\"181\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"91\" y=\"181\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">y</text><text x=\"310\" y=\"55\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">x</text><circle cx=\"110\" cy=\"110\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"110\" y=\"116\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">s</text><circle cx=\"110\" cy=\"240\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"110\" y=\"246\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"310\" cy=\"110\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"310\" cy=\"110\" r=\"17\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"310\" y=\"116\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">q</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "once",
+          "labelLatex": "$(xy)^*yx^*$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "free_tail",
+          "labelLatex": "$(xy)^*y(x\\cup y)^*$",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "choice_star",
+          "labelLatex": "$(xy\\cup yx^*)^*$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "any_y",
+          "labelLatex": "$(x\\cup y)^*y(x\\cup y)^*$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "repeated",
+          "labelLatex": "$(xy)^*yx^*(yx^*)^*$",
+          "isCorrect": true,
+          "weight": 5
+        }
+      ],
+      "solutionLatex": "Going around between $s$ and $p$ reads $(xy)^*$. Then the $y$-arrow leads to the favourable state $q$. In $q$ the character $x$ can be read by the loop, and $y$ can be read by jumping to $s$ and then using the $y$-arrow. So once $q$ is reached, every continuation can be read such that $A$ ends in $q$. This gives $(xy)^*y(x\\cup y)^*$. Every word over $\\{x,y\\}$ can be written as some $x$’s followed by blocks that consist of one $y$ and some $x$’s, so $(x\\cup y)^*$ and $x^*(yx^*)^*$ represent the same language. Therefore $(xy)^*yx^*(yx^*)^*$ is also right. The other three fail: $yy$ is accepted by $A$ but does not follow $(xy)^*yx^*$, while $\\varepsilon$ and $xy$ are not accepted by $A$, but $\\varepsilon$ follows $(xy\\cup yx^*)^*$ and $xy$ follows $(x\\cup y)^*y(x\\cup y)^*$.",
+      "optionFeedback": {
+        "once": "False. $A$ accepts $yy$, using the $\\varepsilon$-jump from $q$ to $s$ between the two characters, but $yy$ does not follow this pattern.",
+        "free_tail": "True. After reaching $q$, every $x$ can be read by the loop, and every $y$ by the jump to $s$ and the arrow back to $q$. So any word may follow.",
+        "choice_star": "False. The empty word $\\varepsilon$ follows this pattern, but it is not accepted by $A$, because $s$ is not favourable.",
+        "any_y": "False. For example, $xy$ follows this pattern, but the only computation of $A$ on $xy$ ends in $s$.",
+        "repeated": "True. $(xy)^*yx^*$ describes the first way to $q$ and the loop there. Each $yx^*$ then describes a jump back to $s$, the arrow to $q$ and the loop again."
+      },
+      "commonTraps": [
+        "Ignoring the $\\varepsilon$-jump from $q$ to $s$.",
+        "Allowing $\\varepsilon$ although the initial state is not favourable.",
+        "Checking only that all words of $L(A)$ follow the pattern, and not that every word following the pattern is in $L(A)$."
+      ]
+    },
+    {
+      "slotId": "mock_06_W01",
+      "week": "Week 1",
+      "topic": "Product differences",
+      "marks": 10,
+      "promptLatex": "Let $$A=\\{a,b,c\\},\\qquad B=\\{b,c,d\\},\\qquad D=(A\\times B)-(B\\times A).$$ Select all true statements about $D$.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "corner",
+          "labelLatex": "$D=(A-B)\\times(B-A)$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "power",
+          "labelLatex": "$\\{(a,c),(b,d)\\}\\in P(D)$",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "five",
+          "labelLatex": "$D$ has exactly $5$ elements.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "set_pair",
+          "labelLatex": "$\\{a,d\\}\\in D$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "union",
+          "labelLatex": "$D=\\bigl((A-B)\\times B\\bigr)\\cup\\bigl(A\\times(B-A)\\bigr)$",
+          "isCorrect": true,
+          "weight": 4
+        }
+      ],
+      "solutionLatex": "A pair $(x,y)\\in A\\times B$ is also in $B\\times A$ if $x\\in B$ and $y\\in A$, that is, if both $x$ and $y$ are in $A\\cap B=\\{b,c\\}$. So we have to remove $(b,b),(b,c),(c,b),(c,c)$ from the $9$ pairs in $A\\times B$: $$D=\\{(a,b),(a,c),(a,d),(b,d),(c,d)\\}.$$ A pair of $A\\times B$ stays in $D$ if its first element is not in $B$ or its second element is not in $A$. The first condition gives $(A-B)\\times B=\\{(a,b),(a,c),(a,d)\\}$, the second gives $A\\times(B-A)=\\{(a,d),(b,d),(c,d)\\}$, and $D$ is their union. If both conditions are required, only $(a,d)$ is left.",
+      "optionFeedback": {
+        "corner": "False. $(A-B)\\times(B-A)=\\{(a,d)\\}$, but, for example, $(a,b)$ is also in $D$.",
+        "power": "True. Both $(a,c)$ and $(b,d)$ are in $D$, so the set consisting of them is a subset of $D$.",
+        "five": "True. $A\\times B$ has $9$ elements, and $4$ of them, the pairs built from $b$ and $c$ only, are also in $B\\times A$.",
+        "set_pair": "False. The elements of $D$ are ordered pairs. The pair $(a,d)$ is in $D$, but the set $\\{a,d\\}$ is not.",
+        "union": "True. The first part is $\\{(a,b),(a,c),(a,d)\\}$ and the second is $\\{(a,d),(b,d),(c,d)\\}$. Together they give $D$."
+      },
+      "commonTraps": [
+        "Requiring both $x\\notin B$ and $y\\notin A$. One of these is enough for $(x,y)\\notin B\\times A$.",
+        "Confusing the ordered pair $(a,d)$ with the set $\\{a,d\\}$.",
+        "Confusing membership in $P(D)$ with membership in $D$."
+      ]
+    },
+    {
+      "slotId": "mock_06_W02",
+      "week": "Week 2",
+      "topic": "equivalence completions",
+      "marks": 10,
+      "promptLatex": "Take the following relation $R$ on the set $\\{1,2,3,4,5\\}$: $$R=\\{(1,1),(1,3),(2,2),(4,2),(5,3)\\}.$$ Select all true statements below.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "loops_reverses",
+          "labelLatex": "If we add to $R$ all missing pairs $(x,x)$ and the reverse of every pair in $R$, then we obtain an equivalence relation.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "forced",
+          "labelLatex": "Every equivalence relation on $\\{1,2,3,4,5\\}$ that contains $R$ also contains $(5,1)$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "forty_five",
+          "labelLatex": "Every equivalence relation on $\\{1,2,3,4,5\\}$ that contains $R$ also contains $(4,5)$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "eight",
+          "labelLatex": "The least number of ordered pairs that must be added to $R$ to obtain an equivalence relation is $8$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "two",
+          "labelLatex": "There are exactly two equivalence relations on $\\{1,2,3,4,5\\}$ that contain $R$.",
+          "isCorrect": true,
+          "weight": 4
+        }
+      ],
+      "solutionLatex": "Let $E$ be an equivalence relation containing $R$. By reflexivity, symmetry and transitivity, the pairs $(1,3)$ and $(5,3)$ force all $9$ pairs built from $1,3,5$ to be in $E$. Similarly, $(4,2)$ forces all $4$ pairs built from $2,4$. These $9+4=13$ pairs already form an equivalence relation, so $13-5=8$ is the least number of pairs to be added. If $E$ contains any further pair, then it relates some element of $\\{1,3,5\\}$ to some element of $\\{2,4\\}$. By symmetry and transitivity all five elements are then related to each other, so $E$ consists of all $25$ pairs. So there are exactly two such equivalence relations. Adding only loops and reverses gives $11$ pairs, and $(1,5)$ and $(5,1)$ are still missing.",
+      "optionFeedback": {
+        "forced": "True. By symmetry it contains $(3,1)$, and then $(5,3)$ and $(3,1)$ give $(5,1)$ by transitivity.",
+        "loops_reverses": "False. The result contains $(1,3)$ and $(3,5)$ but not $(1,5)$, so it is not transitive.",
+        "eight": "True. The least equivalence relation containing $R$ relates $1,3,5$ to each other and $2,4$ to each other. It has $9+4=13$ pairs, and $5$ of them are already in $R$.",
+        "forty_five": "False. The least one, with $13$ pairs, relates $4$ only to $2$ and to itself.",
+        "two": "True. The elements $1,3,5$ must be related to each other, and so must $2,4$. Either no pair between these two groups is added, or all elements become related."
+      },
+      "commonTraps": [
+        "Stopping after adding loops and reverses. New two-step chains such as $(1,3),(3,5)$ appear.",
+        "Giving $13$ as the number of pairs to be added. This is the total number, and $5$ of the pairs are already in $R$.",
+        "Assuming that only the least equivalence relation contains $R$."
+      ]
+    },
+    {
+      "slotId": "mock_06_W03",
+      "week": "Week 3",
+      "topic": "recursive value trace",
+      "marks": 10,
+      "promptLatex": "Let the function $f:\\mathbf{N}\\to\\mathbf{N}$ be defined by recursion as follows: $f(0)=5$ and, for every $n\\in\\mathbf{N}$, $$f(n+1)=\\begin{cases}\\frac{f(n)}2,&\\text{if }f(n)\\text{ is even,}\\\\f(n)+3,&\\text{if }f(n)\\text{ is odd.}\\end{cases}$$ Select all true statements about $f$.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "period",
+          "labelLatex": "$f(n+3)=f(n)$ for every $n\\in\\mathbf{N}$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "hundred",
+          "labelLatex": "$f(100)=1$",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "range",
+          "labelLatex": "The range of $f$ is $\\{1,2,4,5,8\\}$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "parity",
+          "labelLatex": "For every $n\\in\\mathbf{N}$, if $f(n)$ is even then $f(n+1)$ is odd.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "eight_once",
+          "labelLatex": "There is exactly one $n\\in\\mathbf{N}$ with $f(n)=8$.",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "Compute the first few values: $$\\begin{array}{c|cccccccc}n&0&1&2&3&4&5&6&7\\\\\\hline f(n)&5&8&4&2&1&4&2&1\\end{array}$$ Each value determines the next one. As $f(5)=4=f(2)$, the values $4,2,1$ repeat from $n=2$ on. So the range is $\\{1,2,4,5,8\\}$, and each of $5$ and $8$ is obtained only once. We have $f(n)=1$ for $n=4,7,10,\\ldots$. As $100=4+3\\cdot32$, we obtain $f(100)=1$. The equation $f(n+3)=f(n)$ holds for $n\\ge2$, but not for $n=0$ and $n=1$.",
+      "optionFeedback": {
+        "period": "False. It holds for all $n\\ge2$, but $f(3)=2$ and $f(0)=5$.",
+        "hundred": "True. From $n=2$ on, the values $4,2,1$ repeat. The value is $1$ for $n=4,7,10,\\ldots$, that is, whenever $n\\ge4$ has remainder $1$ after division by $3$. The number $100$ is like this.",
+        "range": "True. The values are $5,8$ and then $4,2,1$ repeated forever.",
+        "parity": "False. For example, $f(1)=8$ and $f(2)=4$.",
+        "eight_once": "True. $f(1)=8$, and from $n=2$ on only the values $4,2,1$ occur."
+      },
+      "commonTraps": [
+        "Deciding by the parity of $n$ instead of the parity of $f(n)$.",
+        "Assuming that the repetition starts at $n=0$.",
+        "Being off by one when finding the position of $100$ in the repeating part."
+      ]
+    }
+  ]
+}

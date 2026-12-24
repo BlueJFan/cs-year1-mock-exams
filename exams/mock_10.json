@@ -1,0 +1,711 @@
+{
+  "examId": "mock_10",
+  "title": "Foundations of Computing: Mock Exam 10",
+  "subtitle": "Full-module practice paper covering Weeks 1–11 and Reading Week",
+  "totalMarks": 100,
+  "questionCount": 10,
+  "pages": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  ],
+  "weeksCovered": [
+    "Week 1",
+    "Week 2",
+    "Week 3",
+    "Week 4",
+    "Week 5",
+    "Week 6",
+    "Week 7",
+    "Week 8",
+    "Week 9",
+    "Week 10",
+    "Week 11",
+    "Reading Week"
+  ],
+  "timeLimitMinutes": 120,
+  "questions": [
+    {
+      "slotId": "mock_10_W05",
+      "week": "Week 5",
+      "topic": "complementary repeated failure",
+      "marks": 10,
+      "promptLatex": "Each time we send a message over an unreliable radio link, it is received with probability $\\frac{1}{3}$, independently of the other sendings. We send the same message several times. Select all true statements below.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "three_sends",
+          "labelLatex": "If we send the message three times, then it is received at least once with probability $\\frac{19}{27}$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "double_six",
+          "labelLatex": "The probability of receiving it at least once in six sendings is twice the probability of receiving it at least once in three sendings.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "least_number",
+          "labelLatex": "The least number of sendings such that the message is received at least once with probability greater than $\\frac{4}{5}$ is $4$.",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "first_given_two",
+          "labelLatex": "If we send the message twice and it is received at least once, then the conditional probability that the first sending was received is $\\frac{3}{5}$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "after_failures",
+          "labelLatex": "If the first three sendings were not received, then the conditional probability that the fourth one is received is greater than $\\frac{1}{3}$.",
+          "isCorrect": false,
+          "weight": -10
+        }
+      ],
+      "solutionLatex": "It is easier to compute the probability of the complement, that is, that all sendings fail. A single sending fails with probability $1-\\frac{1}{3}=\\frac{2}{3}$. By independence, $n$ sendings all fail with probability $\\left(\\frac{2}{3}\\right)^n$, so $$p(\\text{received at least once in }n\\text{ sendings})=1-\\left(\\frac{2}{3}\\right)^n.$$ $$\\begin{array}{c|cccc}n&1&2&3&4\\\\\\hline1-\\left(\\frac{2}{3}\\right)^n&\\frac{1}{3}&\\frac{5}{9}&\\frac{19}{27}&\\frac{65}{81}\\end{array}$$ As $\\frac{19}{27}\\approx0.704$ and $\\frac{65}{81}\\approx0.802$, four sendings are needed to exceed $\\frac{4}{5}$. For two sendings, let $F$ be the event that the first one is received, and $E$ the event that at least one is received. Then $E\\cap F=F$, and so $p(F\\mid E)=\\frac{p(F)}{p(E)}=\\frac{1/3}{5/9}=\\frac{3}{5}$.",
+      "optionFeedback": {
+        "three_sends": "True. It is never received with probability $\\left(\\frac{2}{3}\\right)^3=\\frac{8}{27}$, so it is received at least once with probability $1-\\frac{8}{27}=\\frac{19}{27}$.",
+        "double_six": "False. Twice $\\frac{19}{27}$ is greater than $1$, so it cannot be a probability. The correct value for six sendings is $1-\\left(\\frac{2}{3}\\right)^6=\\frac{665}{729}$.",
+        "least_number": "True. For three sendings we have $\\frac{19}{27}\\approx0.70$. For four sendings we have $1-\\left(\\frac{2}{3}\\right)^4=\\frac{65}{81}\\approx0.802$, which is greater than $0.8$.",
+        "first_given_two": "True. The probability of receiving it at least once in two sendings is $1-\\frac{4}{9}=\\frac{5}{9}$. If the first sending is received, this event holds. So the conditional probability is $\\frac{1/3}{5/9}=\\frac{3}{5}$.",
+        "after_failures": "False. The sendings are independent, so the earlier failures do not change the probability. It is still $\\frac{1}{3}$."
+      },
+      "commonTraps": [
+        "Adding the probabilities of success, as in $\\frac{1}{3}+\\frac{1}{3}+\\frac{1}{3}=1$. The events overlap.",
+        "Subtracting $\\left(\\frac{1}{3}\\right)^n$ from $1$. This is the complement of ‘always received’, and not of ‘never received’.",
+        "Believing that a success becomes more likely after several failures."
+      ]
+    },
+    {
+      "slotId": "mock_10_W06",
+      "week": "Week 6",
+      "topic": "Explicit isomorphism maps",
+      "marks": 10,
+      "promptLatex": "Consider the following two graphs $G$ and $H$. Which of the functions $f$ given by the tables below are isomorphisms between $G$ and $H$? Select all of them.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 290\" role=\"img\" aria-labelledby=\"mock_10_W06_title mock_10_W06_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_10_W06_title\">Graphs G and H</title><desc id=\"mock_10_W06_desc\">Two undirected graphs with six vertices and seven edges each. G has edges u1u2, u1u4, u2u3, u3u4, u2u4, u1u5, u5u6. H has edges v1v4, v3v4, v1v6, v3v6, v1v3, v2v4, v2v5.</desc><rect x=\"0\" y=\"0\" width=\"720\" height=\"290\" fill=\"#ffffff\"/><line x1=\"180\" y1=\"130\" x2=\"250\" y2=\"60\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"180\" y1=\"130\" x2=\"250\" y2=\"200\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"250\" y1=\"60\" x2=\"320\" y2=\"130\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"320\" y1=\"130\" x2=\"250\" y2=\"200\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"250\" y1=\"60\" x2=\"250\" y2=\"200\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"180\" y1=\"130\" x2=\"110\" y2=\"130\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"110\" y1=\"130\" x2=\"40\" y2=\"130\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"450\" y1=\"70\" x2=\"620\" y2=\"215\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"680\" y1=\"130\" x2=\"620\" y2=\"215\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"450\" y1=\"70\" x2=\"415\" y2=\"120\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"680\" y1=\"130\" x2=\"415\" y2=\"120\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"450\" y1=\"70\" x2=\"680\" y2=\"130\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"600\" y1=\"50\" x2=\"620\" y2=\"215\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"600\" y1=\"50\" x2=\"480\" y2=\"215\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"130\" r=\"5.5\" fill=\"#111827\"/><text x=\"40\" y=\"116\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">u<tspan font-size=\"14\" font-style=\"normal\" dy=\"4\">6</tspan></text><circle cx=\"110\" cy=\"130\" r=\"5.5\" fill=\"#111827\"/><text x=\"110\" y=\"116\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">u<tspan font-size=\"14\" font-style=\"normal\" dy=\"4\">5</tspan></text><circle cx=\"180\" cy=\"130\" r=\"5.5\" fill=\"#111827\"/><text x=\"170\" y=\"116\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">u<tspan font-size=\"14\" font-style=\"normal\" dy=\"4\">1</tspan></text><circle cx=\"250\" cy=\"60\" r=\"5.5\" fill=\"#111827\"/><text x=\"250\" y=\"46\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">u<tspan font-size=\"14\" font-style=\"normal\" dy=\"4\">2</tspan></text><circle cx=\"250\" cy=\"200\" r=\"5.5\" fill=\"#111827\"/><text x=\"250\" y=\"226\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">u<tspan font-size=\"14\" font-style=\"normal\" dy=\"4\">4</tspan></text><circle cx=\"320\" cy=\"130\" r=\"5.5\" fill=\"#111827\"/><text x=\"338\" y=\"135\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">u<tspan font-size=\"14\" font-style=\"normal\" dy=\"4\">3</tspan></text><circle cx=\"450\" cy=\"70\" r=\"5.5\" fill=\"#111827\"/><text x=\"436\" y=\"60\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">v<tspan font-size=\"14\" font-style=\"normal\" dy=\"4\">1</tspan></text><circle cx=\"600\" cy=\"50\" r=\"5.5\" fill=\"#111827\"/><text x=\"600\" y=\"36\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">v<tspan font-size=\"14\" font-style=\"normal\" dy=\"4\">2</tspan></text><circle cx=\"680\" cy=\"130\" r=\"5.5\" fill=\"#111827\"/><text x=\"698\" y=\"135\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">v<tspan font-size=\"14\" font-style=\"normal\" dy=\"4\">3</tspan></text><circle cx=\"620\" cy=\"215\" r=\"5.5\" fill=\"#111827\"/><text x=\"632\" y=\"241\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">v<tspan font-size=\"14\" font-style=\"normal\" dy=\"4\">4</tspan></text><circle cx=\"480\" cy=\"215\" r=\"5.5\" fill=\"#111827\"/><text x=\"474\" y=\"241\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">v<tspan font-size=\"14\" font-style=\"normal\" dy=\"4\">5</tspan></text><circle cx=\"415\" cy=\"120\" r=\"5.5\" fill=\"#111827\"/><text x=\"397\" y=\"125\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">v<tspan font-size=\"14\" font-style=\"normal\" dy=\"4\">6</tspan></text><text x=\"180\" y=\"270\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">G</text><text x=\"550\" y=\"270\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">H</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "direct",
+          "labelLatex": "$\\begin{array}{c|cccccc}x&u_1&u_2&u_3&u_4&u_5&u_6\\\\\\hline f(x)&v_4&v_1&v_6&v_3&v_2&v_5\\end{array}$",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "swap_deg2",
+          "labelLatex": "$\\begin{array}{c|cccccc}x&u_1&u_2&u_3&u_4&u_5&u_6\\\\\\hline f(x)&v_4&v_1&v_2&v_3&v_6&v_5\\end{array}$",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "mirror",
+          "labelLatex": "$\\begin{array}{c|cccccc}x&u_1&u_2&u_3&u_4&u_5&u_6\\\\\\hline f(x)&v_4&v_3&v_6&v_1&v_2&v_5\\end{array}$",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "swap_deg3",
+          "labelLatex": "$\\begin{array}{c|cccccc}x&u_1&u_2&u_3&u_4&u_5&u_6\\\\\\hline f(x)&v_1&v_4&v_6&v_3&v_2&v_5\\end{array}$",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "tail_reversed",
+          "labelLatex": "$\\begin{array}{c|cccccc}x&u_1&u_2&u_3&u_4&u_5&u_6\\\\\\hline f(x)&v_4&v_1&v_6&v_3&v_5&v_2\\end{array}$",
+          "isCorrect": false,
+          "weight": -10
+        }
+      ],
+      "solutionLatex": "An isomorphism is a bijection that takes edges to edges and non-edges to non-edges. As both graphs have seven edges, it is enough to check that each of the seven edges of $G$ is taken to an edge of $H$. Degrees help to find the candidates. In $G$, only $u_6$ has degree $1$, and its only neighbour is $u_5$. In $H$, only $v_5$ has degree $1$, and its only neighbour is $v_2$. So $f(u_6)=v_5$ and $f(u_5)=v_2$. The other neighbour of $u_5$ is $u_1$, and the other neighbour of $v_2$ is $v_4$, so $f(u_1)=v_4$. The remaining vertex of degree $2$ is $u_3$ in $G$ and $v_6$ in $H$, so $f(u_3)=v_6$. Finally, $u_2$ and $u_4$ are adjacent to each other and to both $u_1$ and $u_3$. In the same way, $v_1$ and $v_3$ are adjacent to each other and to both $v_4$ and $v_6$. So $u_2,u_4$ can be taken to $v_1,v_3$ in any order. This gives exactly two isomorphisms, and both are listed.",
+      "optionFeedback": {
+        "direct": "This is an isomorphism. The edges $u_1u_2,u_1u_4,u_2u_3,u_3u_4,u_2u_4,u_1u_5,u_5u_6$ are taken to $v_4v_1,v_4v_3,v_1v_6,v_6v_3,v_1v_3,v_4v_2,v_2v_5$, and these are exactly the seven edges of $H$.",
+        "swap_deg2": "Not an isomorphism. All degrees are preserved, but the edge $u_2u_3$ of $G$ is taken to $v_1v_2$, which is not an edge of $H$.",
+        "mirror": "This is an isomorphism. The edges $u_1u_2,u_1u_4,u_2u_3,u_3u_4,u_2u_4,u_1u_5,u_5u_6$ are taken to $v_4v_3,v_4v_1,v_3v_6,v_6v_1,v_3v_1,v_4v_2,v_2v_5$, and these are exactly the seven edges of $H$.",
+        "swap_deg3": "Not an isomorphism. All degrees are preserved, but the edge $u_1u_5$ of $G$ is taken to $v_1v_2$, which is not an edge of $H$.",
+        "tail_reversed": "Not an isomorphism. The edge $u_1u_5$ of $G$ is taken to $v_4v_5$, which is not an edge of $H$. Also, $\\text{degree}(u_6)=1$, but $\\text{degree}(v_2)=2$."
+      },
+      "commonTraps": [
+        "Checking only that the degrees are preserved. This is necessary, but it is not enough.",
+        "Stopping after one isomorphism has been found. There can be several between the same two graphs.",
+        "Comparing the positions of the vertices in the two drawings. Only the edges matter."
+      ]
+    },
+    {
+      "slotId": "mock_10_W07",
+      "week": "Week 7",
+      "topic": "postorder gaps",
+      "marks": 10,
+      "promptLatex": "The diagram below shows an ordered rooted tree $T$ with ten vertices, but the labels of the vertices are missing. The preorder traversal of $T$ is $$k,\\;d,\\;m,\\;a,\\;t,\\;e,\\;h,\\;n,\\;c,\\;u.$$ Fill in the missing entries in the postorder traversal of $T$. (Enter one vertex label in each empty cell.)",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 290\" role=\"img\" aria-labelledby=\"mock_10_W07_title mock_10_W07_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_10_W07_title\">Shape of the ordered rooted tree T</title><desc id=\"mock_10_W07_desc\">Ordered rooted tree with ten unlabelled vertices. The root has three children. The first child has two children: the left one is a leaf, and the right one has two children, which are leaves. The second child of the root is a leaf. The third child of the root has two children, which are leaves.</desc><rect x=\"0\" y=\"0\" width=\"560\" height=\"290\" fill=\"#ffffff\"/><line x1=\"280\" y1=\"35\" x2=\"130\" y2=\"105\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"280\" y1=\"35\" x2=\"280\" y2=\"105\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"280\" y1=\"35\" x2=\"430\" y2=\"105\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"130\" y1=\"105\" x2=\"70\" y2=\"180\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"130\" y1=\"105\" x2=\"190\" y2=\"180\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"190\" y1=\"180\" x2=\"150\" y2=\"255\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"190\" y1=\"180\" x2=\"230\" y2=\"255\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"430\" y1=\"105\" x2=\"380\" y2=\"180\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"430\" y1=\"105\" x2=\"480\" y2=\"180\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"280\" cy=\"35\" r=\"5.5\" fill=\"#111827\"/><circle cx=\"130\" cy=\"105\" r=\"5.5\" fill=\"#111827\"/><circle cx=\"70\" cy=\"180\" r=\"5.5\" fill=\"#111827\"/><circle cx=\"190\" cy=\"180\" r=\"5.5\" fill=\"#111827\"/><circle cx=\"150\" cy=\"255\" r=\"5.5\" fill=\"#111827\"/><circle cx=\"230\" cy=\"255\" r=\"5.5\" fill=\"#111827\"/><circle cx=\"280\" cy=\"105\" r=\"5.5\" fill=\"#111827\"/><circle cx=\"430\" cy=\"105\" r=\"5.5\" fill=\"#111827\"/><circle cx=\"380\" cy=\"180\" r=\"5.5\" fill=\"#111827\"/><circle cx=\"480\" cy=\"180\" r=\"5.5\" fill=\"#111827\"/></svg>",
+      "inputType": "short_answer_table",
+      "header": [
+        "Position",
+        "Preorder",
+        "Postorder"
+      ],
+      "rows": [
+        [
+          {
+            "fixedLatex": "$1$"
+          },
+          {
+            "fixedLatex": "$k$"
+          },
+          {
+            "blankId": "post_1"
+          }
+        ],
+        [
+          {
+            "fixedLatex": "$2$"
+          },
+          {
+            "fixedLatex": "$d$"
+          },
+          {
+            "blankId": "post_2"
+          }
+        ],
+        [
+          {
+            "fixedLatex": "$3$"
+          },
+          {
+            "fixedLatex": "$m$"
+          },
+          {
+            "fixedLatex": "$e$"
+          }
+        ],
+        [
+          {
+            "fixedLatex": "$4$"
+          },
+          {
+            "fixedLatex": "$a$"
+          },
+          {
+            "blankId": "post_4"
+          }
+        ],
+        [
+          {
+            "fixedLatex": "$5$"
+          },
+          {
+            "fixedLatex": "$t$"
+          },
+          {
+            "blankId": "post_5"
+          }
+        ],
+        [
+          {
+            "fixedLatex": "$6$"
+          },
+          {
+            "fixedLatex": "$e$"
+          },
+          {
+            "blankId": "post_6"
+          }
+        ],
+        [
+          {
+            "fixedLatex": "$7$"
+          },
+          {
+            "fixedLatex": "$h$"
+          },
+          {
+            "blankId": "post_7"
+          }
+        ],
+        [
+          {
+            "fixedLatex": "$8$"
+          },
+          {
+            "fixedLatex": "$n$"
+          },
+          {
+            "fixedLatex": "$u$"
+          }
+        ],
+        [
+          {
+            "fixedLatex": "$9$"
+          },
+          {
+            "fixedLatex": "$c$"
+          },
+          {
+            "blankId": "post_9"
+          }
+        ],
+        [
+          {
+            "fixedLatex": "$10$"
+          },
+          {
+            "fixedLatex": "$u$"
+          },
+          {
+            "blankId": "post_10"
+          }
+        ]
+      ],
+      "blanks": [
+        {
+          "id": "post_1",
+          "acceptedAnswers": [
+            "m"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "post_2",
+          "acceptedAnswers": [
+            "t"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "post_4",
+          "acceptedAnswers": [
+            "a"
+          ],
+          "marks": 2
+        },
+        {
+          "id": "post_5",
+          "acceptedAnswers": [
+            "d"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "post_6",
+          "acceptedAnswers": [
+            "h"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "post_7",
+          "acceptedAnswers": [
+            "c"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "post_9",
+          "acceptedAnswers": [
+            "n"
+          ],
+          "marks": 2
+        },
+        {
+          "id": "post_10",
+          "acceptedAnswers": [
+            "k"
+          ],
+          "marks": 1
+        }
+      ],
+      "normalization": {
+        "caseSensitive": false,
+        "whitespace": "trim"
+      },
+      "solutionLatex": "First use the preorder traversal to find the labels. Preorder visits the root first and then the subtrees from left to right. So the root is $k$, its first child is $d$, and the next vertices belong to the subtree of $d$. This subtree has five vertices, so they are $d,m,a,t,e$: the left child of $d$ is the leaf $m$, the right child of $d$ is $a$, and the children of $a$ are $t$ and $e$. The second child of the root is $h$. The third child of the root is $n$, and its children are $c$ and $u$. Now read the postorder traversal, where every vertex is visited after the subtrees of its children: $$\\underbrace{m,t,e,a,d}_{\\text{subtree of }d}\\qquad\\underbrace{h}_{\\text{subtree of }h}\\qquad\\underbrace{c,u,n}_{\\text{subtree of }n}\\qquad k.$$",
+      "optionFeedback": {
+        "post_1": "We start in the subtree of $d$. The first child of $d$ is the leaf $m$, so $m$ is visited first.",
+        "post_2": "After $m$ comes the subtree of $a$. Its first child is the leaf $t$.",
+        "post_4": "Both children $t$ and $e$ of $a$ have been visited, so now it is the turn of $a$ itself.",
+        "post_5": "The subtrees of both children $m$ and $a$ of $d$ are finished, so $d$ is visited now.",
+        "post_6": "The second child of the root is the leaf $h$. It comes after the whole subtree of $d$.",
+        "post_7": "The third child of the root is $n$. Before $n$ we must visit its children, first $c$.",
+        "post_9": "Both children $c$ and $u$ of $n$ have been visited, so now it is the turn of $n$.",
+        "post_10": "The root $k$ is always the last one in a postorder traversal."
+      },
+      "commonTraps": [
+        "Writing the labels on the tree level by level. The given listing is a preorder traversal, so the whole subtree of $d$ comes before $h$.",
+        "Reversing the preorder traversal. Both traversals go through the subtrees from left to right.",
+        "Visiting $a$ before its children $t$ and $e$."
+      ]
+    },
+    {
+      "slotId": "mock_10_W08",
+      "week": "Week 8",
+      "topic": "distinguishing continuations",
+      "marks": 10,
+      "promptLatex": "Consider the following DFA $A$ with input alphabet $\\{a,b\\}$. It has four states, $s,p,q$ and $r$, its initial state is $s$, its favourable states are $p$ and $r$, and its transition function is described by the table $$\\begin{array}{c|cc}&a&b\\\\\\hline s&p&r\\\\p&p&q\\\\q&r&s\\\\r&s&r\\end{array}$$ We say that a word $w$ distinguishes $ab$ from $ba$ if $A$ accepts exactly one of the words $abw$ and $baw$. Select all words $w$ below that distinguish $ab$ from $ba$.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "eps",
+          "labelLatex": "$\\varepsilon$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "w_b",
+          "labelLatex": "$b$",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "w_a",
+          "labelLatex": "$a$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "w_ab",
+          "labelLatex": "$ab$",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "w_bb",
+          "labelLatex": "$bb$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "w_aa",
+          "labelLatex": "$aa$",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "First find the states after $ab$ and $ba$: $$s\\xrightarrow{a}p\\xrightarrow{b}q\\qquad\\text{and}\\qquad s\\xrightarrow{b}r\\xrightarrow{a}s.$$ So the computation on $abw$ continues from $q$, and the computation on $baw$ continues from $s$. For each $w$, compare the two final states. $$\\begin{array}{c|cc|c}w&\\text{from }q&\\text{from }s&\\text{exactly one favourable?}\\\\\\hline\\varepsilon&q&s&\\text{no, neither}\\\\a&r&p&\\text{no, both}\\\\b&s&r&\\text{yes}\\\\aa&s&p&\\text{yes}\\\\ab&r&q&\\text{yes}\\\\bb&r&r&\\text{no, both}\\end{array}$$",
+      "optionFeedback": {
+        "eps": "Does not distinguish them. The computation on $ab$ ends in $q$ and the computation on $ba$ ends in $s$. These are different states, but neither of them is favourable, so both words are rejected.",
+        "w_b": "Distinguishes them. From $q$ we go to $s$, which is not favourable. From $s$ we go to $r$, which is favourable. So $abb$ is rejected and $bab$ is accepted.",
+        "w_a": "Does not distinguish them. From $q$ we go to $r$ and from $s$ we go to $p$. Both are favourable, so both $aba$ and $baa$ are accepted.",
+        "w_ab": "Distinguishes them. From $q$ we go to $r$ and then to $r$, which is favourable. From $s$ we go to $p$ and then to $q$, which is not favourable. So $abab$ is accepted and $baab$ is rejected.",
+        "w_bb": "Does not distinguish them. From $q$ we go to $s$ and then to $r$. From $s$ we go to $r$ and then to $r$. So both $abbb$ and $babb$ are accepted.",
+        "w_aa": "Distinguishes them. From $q$ we go to $r$ and then to $s$, which is not favourable. From $s$ we go to $p$ and then to $p$, which is favourable. So $abaa$ is rejected and $baaa$ is accepted."
+      },
+      "commonTraps": [
+        "Concluding that $w$ distinguishes the two words whenever the final states are different. What matters is whether exactly one of the two final states is favourable.",
+        "Starting the computation on $w$ from the initial state $s$ in both cases.",
+        "Selecting a word $w$ because both $abw$ and $baw$ are accepted."
+      ]
+    },
+    {
+      "slotId": "mock_10_W09",
+      "week": "Week 9",
+      "topic": "simultaneous detector memory",
+      "marks": 10,
+      "promptLatex": "Consider the DFA $A$ with input alphabet $\\{a,b\\}$ that is given by the following state transition diagram. Select all true statements below.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 370\" role=\"img\" aria-labelledby=\"mock_10_W09_title mock_10_W09_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_10_W09_title\">State transition diagram of the DFA A</title><desc id=\"mock_10_W09_desc\">DFA with six states. Initial state s, only favourable state r. Upper row s, p, q, lower row t, u, r. Arrows: s to t on a, s to p on b, p to t on a, p to q on b, q to r on a, q to q on b, t to s on a, t to u on b, u to s on a, u to r on b, r to q on a, r to r on b.</desc><defs><marker id=\"mock_10_W09_arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#111827\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"560\" height=\"370\" fill=\"#ffffff\"/><line x1=\"32\" y1=\"110\" x2=\"66\" y2=\"110\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_10_W09_arrow)\"/><line x1=\"97\" y1=\"130.9\" x2=\"97\" y2=\"247.1\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_10_W09_arrow)\"/><line x1=\"83\" y1=\"249.1\" x2=\"83\" y2=\"132.9\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_10_W09_arrow)\"/><line x1=\"477\" y1=\"130.9\" x2=\"477\" y2=\"247.1\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_10_W09_arrow)\"/><line x1=\"463\" y1=\"249.1\" x2=\"463\" y2=\"132.9\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_10_W09_arrow)\"/><line x1=\"112\" y1=\"110\" x2=\"256\" y2=\"110\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_10_W09_arrow)\"/><line x1=\"302\" y1=\"110\" x2=\"446\" y2=\"110\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_10_W09_arrow)\"/><line x1=\"112\" y1=\"270\" x2=\"256\" y2=\"270\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_10_W09_arrow)\"/><line x1=\"302\" y1=\"270\" x2=\"446\" y2=\"270\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_10_W09_arrow)\"/><line x1=\"263.2\" y1=\"124.2\" x2=\"108.4\" y2=\"254.5\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_10_W09_arrow)\"/><line x1=\"263.2\" y1=\"255.8\" x2=\"108.4\" y2=\"125.5\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_10_W09_arrow)\"/><path d=\"M 459 91 C 443 52, 497 52, 482 89\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_10_W09_arrow)\"/><path d=\"M 459 289 C 443 328, 497 328, 482 291\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_10_W09_arrow)\"/><circle cx=\"90\" cy=\"110\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"90\" y=\"116\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">s</text><circle cx=\"280\" cy=\"110\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"280\" y=\"116\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"470\" cy=\"110\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"470\" y=\"116\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">q</text><circle cx=\"90\" cy=\"270\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"90\" y=\"276\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">t</text><circle cx=\"280\" cy=\"270\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"280\" y=\"276\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">u</text><circle cx=\"470\" cy=\"270\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"470\" cy=\"270\" r=\"17\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"470\" y=\"276\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">r</text><text x=\"110\" y=\"194.5\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"70\" y=\"196.5\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"490\" y=\"194.5\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"450\" y=\"196.5\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"184\" y=\"102.5\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"374\" y=\"102.5\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"184\" y=\"288.5\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"374\" y=\"288.5\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"216.1\" y=\"152.3\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"216.1\" y=\"238.7\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"470\" y=\"55\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"470\" y=\"336\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "both",
+          "labelLatex": "The language of $A$ consists of all words over $\\{a,b\\}$ that contain an odd number of $a$’s and also contain $bb$ as a substring.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "redirect",
+          "labelLatex": "If we redirect the $a$-arrow from $p$ so that it goes to $u$ and not to $t$, then the language does not change.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "or_version",
+          "labelLatex": "If we change the favourable states of $A$ to $t,u,q$ and $r$, then its language consists of all words over $\\{a,b\\}$ that contain an odd number of $a$’s or contain $bb$ as a substring.",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "trace",
+          "labelLatex": "The computation of $A$ on the word $abbab$ ends in $r$.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "only_bb",
+          "labelLatex": "If we change the favourable states of $A$ to $q$ and $r$, then its language consists of all words over $\\{a,b\\}$ that contain $bb$ as a substring.",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "The states remember two things at the same time. The row gives the parity of the number of $a$’s: even in the upper row $s,p,q$ and odd in the lower row $t,u,r$. Every $a$-arrow changes the row, and no $b$-arrow does. The column gives the progress with $bb$. $$\\begin{array}{c|ccc}&\\text{last character not }b&\\text{exactly one }b\\text{ at the end}&bb\\text{ has occurred}\\\\\\hline\\text{even}&s&p&q\\\\\\text{odd}&t&u&r\\end{array}$$ In the first two columns $bb$ has not occurred yet, and $s$ also describes that nothing has been read. Reading $a$ in the second column leads back to the first column, as a new $bb$ must start from the beginning. The third column is never left. With this memory, we can recognise different languages by choosing the favourable states: $r$ for ‘odd and $bb$’, $q,r$ for ‘$bb$’, and $t,u,q,r$ for ‘odd or $bb$’.",
+      "optionFeedback": {
+        "both": "True. In the lower row the number of $a$’s read so far is odd. In the right column $bb$ has already occurred. The favourable state $r$ is in the lower row and in the right column.",
+        "redirect": "False. In $u$ the last character should be $b$. After the change, $bab$ would be accepted by the computation $s,p,u,r$, although $bab$ does not contain $bb$.",
+        "or_version": "True. The states $t,u,r$ are those with an odd number of $a$’s, and the states $q,r$ are those where $bb$ has already occurred. A word satisfies at least one of the conditions exactly when it ends up in one of $t,u,q,r$.",
+        "trace": "False. The computation is $s,t,u,r,q,q$, so it ends in $q$. The word contains $bb$, but it has two $a$’s, which is an even number.",
+        "only_bb": "True. In $q$ and $r$ the substring $bb$ has already occurred, and we can never leave these two states. In the other four states $bb$ has not occurred yet."
+      },
+      "commonTraps": [
+        "Keeping the progress with $bb$ after reading $a$. After $ba$ we need two new $b$’s.",
+        "Forgetting that the parity can still change after $bb$ has occurred.",
+        "Reading ‘or’ as ‘either, but not both’. The state $r$ must be favourable in the ‘or’ version as well."
+      ]
+    },
+    {
+      "slotId": "mock_10_W10",
+      "week": "Week 10",
+      "topic": "nonregular example recognition",
+      "marks": 10,
+      "promptLatex": "Which of the following languages over the alphabet $\\{a,b\\}$ are regular? Select all of them.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "shifted",
+          "labelLatex": "$\\{a^nb^{n+2}\\mid n\\in\\mathbf{N}\\}$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "free_powers",
+          "labelLatex": "$\\{a^nb^m\\mid n,m\\in\\mathbf{N}\\}$",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "bounded",
+          "labelLatex": "$\\{a^nb^n\\mid n\\in\\mathbf{N}\\text{ and }n\\le100\\}$",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "large",
+          "labelLatex": "$\\{a^nb^n\\mid n\\in\\mathbf{N}\\text{ and }n>100\\}$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "repeated_block",
+          "labelLatex": "$\\{(ab)^n\\mid n\\in\\mathbf{N}\\}$",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "A language is regular if it is represented by some regular expression, or equivalently, if it is the language of some finite automaton. We have $$\\{a^nb^m\\mid n,m\\in\\mathbf{N}\\}=\\text{Language\\_of}(a^*b^*)\\qquad\\text{and}\\qquad\\{(ab)^n\\mid n\\in\\mathbf{N}\\}=\\text{Language\\_of}((ab)^*).$$ Every finite language is regular, because we can connect its words by $\\cup$. So the language with $n\\le100$ is regular. The other two languages behave like the lecture example $\\{a^nb^n\\mid n\\in\\mathbf{N}\\}$. While reading the $a$’s, an automaton would have to store how many there were, in order to know how many $b$’s must follow. This number has no upper bound, but an automaton has only a fixed finite number of states. Adding two more $b$’s, or leaving out the first $101$ words, does not change this.",
+      "optionFeedback": {
+        "shifted": "Not regular. An automaton would have to remember the number of $a$’s in order to compare it with the number of $b$’s. This number can be arbitrarily large, but there are only finitely many states.",
+        "free_powers": "Regular. It is represented by the regular expression $a^*b^*$. The numbers $n$ and $m$ need not be equal, so nothing has to be compared.",
+        "bounded": "Regular. This language is finite, as it has only $101$ words. We can list these words and connect them by $\\cup$ to obtain a (very long) regular expression.",
+        "large": "Not regular. Only finitely many words are missing from $\\{a^nb^n\\mid n\\in\\mathbf{N}\\}$. An automaton would still have to compare arbitrarily large numbers of $a$’s and $b$’s.",
+        "repeated_block": "Regular. It is represented by the regular expression $(ab)^*$. Although every word contains the same number of $a$’s and $b$’s, an automaton only has to check that they alternate."
+      },
+      "commonTraps": [
+        "Deciding by the shape $a^nb^n$ alone. With an upper bound on $n$, the language is finite and so it is regular.",
+        "Reading $\\{a^nb^m\\mid n,m\\in\\mathbf{N}\\}$ as if $n=m$ were required.",
+        "Thinking that a language is not regular whenever its words contain equal numbers of $a$’s and $b$’s."
+      ]
+    },
+    {
+      "slotId": "mock_10_W01",
+      "week": "Week 1",
+      "topic": "Set-builder boundaries",
+      "marks": 10,
+      "promptLatex": "Let $$\\begin{aligned}S&=\\{x^2\\mid x\\in\\mathbf{Z}\\text{ and }{-3}\\le x<3\\},\\\\T&=\\{x\\in\\mathbf{N}\\mid x^2<9\\},\\\\U&=\\{x\\in\\mathbf{N}^+\\mid x^2\\le9\\}.\\end{aligned}$$ Select all true statements below.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "s_four",
+          "labelLatex": "$S$ has exactly four elements.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "t_integers",
+          "labelLatex": "$T=\\{x\\in\\mathbf{Z}\\mid x^2<9\\}$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "nine_missing",
+          "labelLatex": "$9\\notin S$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "intersection",
+          "labelLatex": "$S\\cap U=\\{1\\}$",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "t_equals_u",
+          "labelLatex": "$T=U$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "union",
+          "labelLatex": "$T\\cup U=\\{x\\in\\mathbf{N}\\mid x<4\\}$",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "List the elements of the three sets, and check the boundaries carefully. In $S$, the condition is about $x$, but the elements are the squares $x^2$. The value $x=-3$ is allowed and $x=3$ is not, so $$S=\\{(-3)^2,(-2)^2,(-1)^2,0^2,1^2,2^2\\}=\\{0,1,4,9\\}.$$ In $T$, the elements are natural numbers, $0$ is allowed, and $3$ is not because of the strict inequality. So $T=\\{0,1,2\\}$. In $U$, $0$ is not allowed because $0\\notin\\mathbf{N}^+$, and $3$ is allowed because of $\\le$. So $U=\\{1,2,3\\}$. Now all statements can be checked directly.",
+      "optionFeedback": {
+        "s_four": "True. The six values $-3,-2,-1,0,1,2$ of $x$ give the squares $9,4,1,0,1,4$. A set ignores repetitions, so $S=\\{0,1,4,9\\}$.",
+        "t_integers": "False. The set on the right-hand side also contains $-2$ and $-1$, but these are not in $\\mathbf{N}$.",
+        "nine_missing": "False. $x=3$ is not allowed, but $x=-3$ is, and $(-3)^2=9$.",
+        "intersection": "True. $S=\\{0,1,4,9\\}$ and $U=\\{1,2,3\\}$, so their only common element is $1$.",
+        "t_equals_u": "False. $0\\in T$ but $0\\notin\\mathbf{N}^+$, and $3\\in U$ but $3^2<9$ does not hold.",
+        "union": "True. $T\\cup U=\\{0,1,2\\}\\cup\\{1,2,3\\}=\\{0,1,2,3\\}$."
+      },
+      "commonTraps": [
+        "Treating $S$ as a set of values of $x$. Its elements are the squares.",
+        "Mixing up $<$ and $\\le$ at the ends of the range.",
+        "Forgetting that $0\\in\\mathbf{N}$ but $0\\notin\\mathbf{N}^+$."
+      ]
+    },
+    {
+      "slotId": "mock_10_W02",
+      "week": "Week 2",
+      "topic": "tuple reversal",
+      "marks": 10,
+      "promptLatex": "Let $A$ be the set of all $3$-tuples whose elements are from $\\{0,1\\}$. The reversal of a tuple $(x,y,z)$ is the tuple $(z,y,x)$. Take the following relation $R$ on $A$: $$R=\\{(t,u)\\in A\\times A\\mid u\\text{ is the reversal of }t\\}.$$ Select all true statements below.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "irreflexive",
+          "labelLatex": "$R$ is irreflexive.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "symmetric",
+          "labelLatex": "$R$ is symmetric.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "four_loops",
+          "labelLatex": "There are exactly four tuples $t\\in A$ such that $(t,t)\\in R$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "transitive",
+          "labelLatex": "$R$ is transitive.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "equivalence",
+          "labelLatex": "$R\\cup\\{(t,t)\\mid t\\in A\\}$ is an equivalence relation.",
+          "isCorrect": true,
+          "weight": 4
+        }
+      ],
+      "solutionLatex": "The set $A$ has $2^3=8$ elements. Four of them are equal to their own reversal: $(0,0,0),(0,1,0),(1,0,1),(1,1,1)$. The other four form two pairs that are reversals of each other: $(0,0,1)$ with $(1,0,0)$, and $(0,1,1)$ with $(1,1,0)$. So $R$ has some loops but not all of them. This means that $R$ is neither reflexive nor irreflexive. It is symmetric, because reversing twice gives back the original tuple. It is not transitive: from $(0,0,1)$ we can go to $(1,0,0)$ and back, but there is no loop at $(0,0,1)$. If we add all missing loops, the elements of $A$ are divided into groups: four groups with one element, and two groups with two elements. Two tuples are related exactly when they are in the same group, so we obtain an equivalence relation.",
+      "optionFeedback": {
+        "irreflexive": "False. For example, the reversal of $(0,1,0)$ is $(0,1,0)$ itself, so the pair consisting of $(0,1,0)$ twice is in $R$.",
+        "symmetric": "True. If $u$ is the reversal of $t$, then $t$ is the reversal of $u$.",
+        "four_loops": "True. A tuple $(x,y,z)$ is its own reversal exactly when $x=z$. There are $2$ choices for $x=z$ and $2$ choices for $y$. The tuples are $(0,0,0),(0,1,0),(1,0,1),(1,1,1)$.",
+        "transitive": "False. Take $t=(0,0,1)$ and $u=(1,0,0)$. Then $(t,u)\\in R$ and $(u,t)\\in R$, but $(t,t)\\notin R$, as $t$ is not its own reversal.",
+        "equivalence": "True. Now $t$ and $u$ are related exactly when $u=t$ or $u$ is the reversal of $t$. This is reflexive and symmetric. It is transitive as well, because reversing a tuple twice gives back the original tuple."
+      },
+      "commonTraps": [
+        "Thinking that ‘irreflexive’ means the same as ‘not reflexive’.",
+        "Checking transitivity only for three different elements. The chain from $t$ to $u$ and back to $t$ must be checked as well.",
+        "Ignoring the order in a tuple. $(0,0,1)$ and $(1,0,0)$ are different elements of $A$."
+      ]
+    },
+    {
+      "slotId": "mock_10_W03",
+      "week": "Week 3",
+      "topic": "ceiling versus negative floor",
+      "marks": 10,
+      "promptLatex": "Let $f$ and $g$ be the $\\mathbf{R}\\to\\mathbf{Z}$ functions defined by $$f(x)=\\lceil x\\rceil\\qquad\\text{and}\\qquad g(x)=-\\lfloor x\\rfloor.$$ Select all true statements below.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "plus_one",
+          "labelLatex": "$f(x)=\\lfloor x\\rfloor+1$ for every $x\\in\\mathbf{R}$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "reflection",
+          "labelLatex": "$f(x)=g(-x)$ for every $x\\in\\mathbf{R}$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "values",
+          "labelLatex": "$f(-\\frac{5}{2})=-2$ and $g(-\\frac{5}{2})=3$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "odd",
+          "labelLatex": "$f(-x)=-f(x)$ for every $x\\in\\mathbf{R}$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "sum_range",
+          "labelLatex": "The range of the $\\mathbf{R}\\to\\mathbf{Z}$ function $h(x)=f(x)+g(x)$ is $\\{0,1\\}$.",
+          "isCorrect": true,
+          "weight": 4
+        }
+      ],
+      "solutionLatex": "The floor $\\lfloor x\\rfloor$ is the greatest integer that is at most $x$, and the ceiling $\\lceil x\\rceil$ is the least integer that is at least $x$. Always consider two cases. If $x$ is an integer, then $\\lfloor x\\rfloor=\\lceil x\\rceil=x$. If $x$ is not an integer, then $x$ is strictly between the neighbouring integers $\\lfloor x\\rfloor$ and $\\lceil x\\rceil$, so $\\lceil x\\rceil=\\lfloor x\\rfloor+1$. Hence $h(x)=\\lceil x\\rceil-\\lfloor x\\rfloor$ is $0$ in the first case and $1$ in the second one. Changing the sign of a number reflects the number line about $0$. This takes the nearest integer below $-x$ to the nearest integer above $x$. So $$\\lceil x\\rceil=-\\lfloor-x\\rfloor=g(-x).$$ But $f(-x)$ and $-f(x)$ can be different, because rounding up is replaced by rounding down when the number line is reflected.",
+      "optionFeedback": {
+        "plus_one": "False. This holds if $x$ is not an integer. But, say, $\\lceil2\\rceil=2$ and $\\lfloor2\\rfloor+1=3$.",
+        "reflection": "True. If $n=\\lfloor-x\\rfloor$, then $n\\le-x<n+1$, and so $-n-1<x\\le-n$. This means that $\\lceil x\\rceil=-n=-\\lfloor-x\\rfloor=g(-x)$.",
+        "values": "True. The least integer that is at least $-2.5$ is $-2$. The greatest integer that is at most $-2.5$ is $-3$, and so $g(-2.5)=-(-3)=3$.",
+        "odd": "False. For $x=\\frac{1}{2}$ we have $f(-\\frac{1}{2})=0$, but $-f(\\frac{1}{2})=-1$.",
+        "sum_range": "True. $h(x)=\\lceil x\\rceil-\\lfloor x\\rfloor$. This is $0$ if $x$ is an integer, and $1$ otherwise. Both values are attained."
+      },
+      "commonTraps": [
+        "Rounding a negative number towards $0$. We have $\\lfloor-2.5\\rfloor=-3$ and not $-2$.",
+        "Testing a statement about all real numbers only with numbers that are not integers.",
+        "Mixing up $-\\lfloor x\\rfloor$ and $\\lfloor-x\\rfloor$."
+      ]
+    },
+    {
+      "slotId": "mock_10_W04",
+      "week": "Week 4",
+      "topic": "passwords missing exactly one symbol",
+      "marks": 10,
+      "promptLatex": "A password is a string of length $4$, each character of which is from the set $\\{a,b,c,d\\}$ of letters. How many possible passwords are there such that exactly one of these four letters does not occur in the password?",
+      "diagramSvg": null,
+      "inputType": "numeric",
+      "correctInteger": 144,
+      "tolerance": 0,
+      "formatHint": "Enter a whole number, using digits only.",
+      "solutionLatex": "The missing letter can be chosen in $4$ ways. Suppose that it is $d$. Then we have to count the strings of length $4$ that use all three of the letters $a,b,c$. There are only $4$ characters, so exactly one of the three letters occurs twice and the other two occur once. There are $3$ ways to choose the letter that occurs twice, $\\binom{4}{2}=6$ ways to choose its two positions, and $2$ ways to put the other two letters in the remaining two positions. So there are $3\\cdot6\\cdot2=36$ such strings. By the product rule, the number of passwords is $$4\\cdot36=144.$$ As a check, we can count the strings that use all of $a,b,c$ by inclusion-exclusion as well: $3^4-3\\cdot2^4+3\\cdot1^4=81-48+3=36$.",
+      "optionFeedback": {
+        "answer": "The answer is $144=4\\cdot36$. If you obtained $324=4\\cdot3^4$, you allowed further letters to be missing, and counted some passwords several times. If you obtained $132$, you forgot to add back the strings with only one letter in the inclusion-exclusion. If you obtained $36$, you forgot to choose the missing letter."
+      },
+      "commonTraps": [
+        "Reading ‘exactly one letter does not occur’ as ‘at least one letter does not occur’.",
+        "Computing $4\\cdot3^4$. A password such as $aabb$ misses two letters, so it must not be counted at all.",
+        "Forgetting that the letter that occurs twice can be any of the three letters used."
+      ]
+    }
+  ]
+}

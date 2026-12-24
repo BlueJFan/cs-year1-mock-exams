@@ -1,0 +1,547 @@
+{
+  "examId": "mock_02",
+  "title": "Foundations of Computing: Mock Exam 02",
+  "subtitle": "Full-module practice paper covering Weeks 1–11 and Reading Week",
+  "totalMarks": 100,
+  "questionCount": 10,
+  "pages": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  ],
+  "weeksCovered": [
+    "Week 1",
+    "Week 2",
+    "Week 3",
+    "Week 4",
+    "Week 5",
+    "Week 6",
+    "Week 7",
+    "Week 8",
+    "Week 9",
+    "Week 10",
+    "Week 11",
+    "Reading Week"
+  ],
+  "timeLimitMinutes": 120,
+  "questions": [
+    {
+      "slotId": "mock_02_W08",
+      "week": "Week 8",
+      "topic": "digit remainder traces",
+      "marks": 10,
+      "promptLatex": "Consider the DFA $A$ with input alphabet $\\{1,2,5\\}$ that is given by the following state transition diagram. Select all true statements about $A$.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 390\" role=\"img\" aria-labelledby=\"mock_02_W08_title mock_02_W08_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_02_W08_title\">State transition diagram of the DFA A</title><desc id=\"mock_02_W08_desc\">DFA with four states drawn as a square: s top left, p top right, q bottom right, r bottom left. Initial state s, only favourable state r. On 1 and on 5: s to p, p to q, q to r, r to s. On 2: s to q, q to s, p to r, r to p.</desc><defs><marker id=\"mock_02_W08_arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#111827\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"470\" height=\"390\" fill=\"#ffffff\"/><line x1=\"138\" y1=\"75\" x2=\"350\" y2=\"75\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_02_W08_arrow)\"/><text x=\"244\" y=\"65\" font-size=\"20\" text-anchor=\"middle\">1, 5</text><line x1=\"375\" y1=\"98\" x2=\"375\" y2=\"290\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_02_W08_arrow)\"/><text x=\"399\" y=\"200\" font-size=\"20\" text-anchor=\"middle\">1, 5</text><line x1=\"352\" y1=\"315\" x2=\"140\" y2=\"315\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_02_W08_arrow)\"/><text x=\"246\" y=\"339\" font-size=\"20\" text-anchor=\"middle\">1, 5</text><line x1=\"115\" y1=\"292\" x2=\"115\" y2=\"100\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_02_W08_arrow)\"/><text x=\"91\" y=\"202\" font-size=\"20\" text-anchor=\"middle\">1, 5</text><line x1=\"135.4\" y1=\"85.7\" x2=\"361.3\" y2=\"294.2\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_02_W08_arrow)\"/><text x=\"194.6\" y=\"127.2\" font-size=\"20\" text-anchor=\"middle\">2</text><line x1=\"354.6\" y1=\"304.3\" x2=\"128.7\" y2=\"95.8\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_02_W08_arrow)\"/><text x=\"295.4\" y=\"274.8\" font-size=\"20\" text-anchor=\"middle\">2</text><line x1=\"362.8\" y1=\"94.5\" x2=\"136.9\" y2=\"303\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_02_W08_arrow)\"/><text x=\"322.6\" y=\"156.6\" font-size=\"20\" text-anchor=\"middle\">2</text><line x1=\"127.2\" y1=\"295.5\" x2=\"353.1\" y2=\"87\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_02_W08_arrow)\"/><text x=\"167.4\" y=\"245.4\" font-size=\"20\" text-anchor=\"middle\">2</text><circle cx=\"115\" cy=\"75\" r=\"23\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"56\" y1=\"75\" x2=\"90\" y2=\"75\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_02_W08_arrow)\"/><text x=\"115\" y=\"81\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">s</text><circle cx=\"375\" cy=\"75\" r=\"23\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"375\" y=\"81\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"375\" cy=\"315\" r=\"23\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"375\" y=\"321\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">q</text><circle cx=\"115\" cy=\"315\" r=\"23\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"115\" cy=\"315\" r=\"18\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"115\" y=\"321\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">r</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "trace",
+          "labelLatex": "The computation of $A$ on the input word $25512$ ends in the state $q$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "digit_sum",
+          "labelLatex": "$L(A)$ consists of all words over $\\{1,2,5\\}$ such that the sum of their digits gives remainder $3$ when divided by $4$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "concatenation",
+          "labelLatex": "If $A$ accepts both $u$ and $v$, then $A$ rejects the word $uv$.",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "decimal",
+          "labelLatex": "$L(A)$ consists of all words over $\\{1,2,5\\}$ that, when read as a decimal number, give remainder $3$ when divided by $4$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "rearrange",
+          "labelLatex": "If $A$ accepts a word $w$, then $A$ accepts every word that can be obtained by rearranging the symbols of $w$.",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "Number the states $s,p,q,r$ by $0,1,2,3$. An arrow labelled by $1,5$ always goes to the next state, and from $r$ back to $s$. An arrow labelled by $2$ always goes two states further. As $1$ and $5$ both give remainder $1$ when divided by $4$, the number of the current state is always the remainder of the sum of the digits read so far when divided by $4$. The only favourable state is $r$, so $A$ accepts a word exactly when its digit sum gives remainder $3$. For $25512$ the computation is $$s\\xrightarrow{2}q\\xrightarrow{5}r\\xrightarrow{5}s\\xrightarrow{1}p\\xrightarrow{2}r,$$ in accordance with $2+5+5+1+2=15=3\\cdot4+3$. The order of the digits does not matter. If $u$ and $v$ are both accepted, then the digit sum of $uv$ gives the same remainder as $3+3=6$, that is, $2$, so $uv$ is rejected. The value of the word as a decimal number is something else: $21$ has digit sum $3$ and is accepted, but $21=5\\cdot4+1$.",
+      "optionFeedback": {
+        "trace": "False. The states passed are $s,q,r,s,p,r$, so the computation ends in $r$. In particular, $A$ accepts $25512$.",
+        "digit_sum": "True. The states $s,p,q,r$ record the remainders $0,1,2,3$ of the sum of the digits read so far. Reading $1$ or $5$ increases the remainder by $1$, and reading $2$ increases it by $2$, where after $3$ we start again from $0$.",
+        "concatenation": "True. The digit sums of $u$ and $v$ both give remainder $3$. So the digit sum of $uv$ gives the same remainder as $3+3=6$, which is $2$. Thus the computation on $uv$ ends in $q$.",
+        "decimal": "False. The word $21$ is accepted, with computation $s,q,r$. But the number $21=5\\cdot4+1$ gives remainder $1$.",
+        "rearrange": "True. Acceptance depends only on the sum of the digits, and rearranging the digits does not change their sum."
+      },
+      "commonTraps": [
+        "Confusing the sum of the digits of a word with the number that the word denotes.",
+        "Thinking that the symbol $5$ must move the automaton five states along. It does, but five steps around four states is the same as one step.",
+        "Assuming that a language described by a remainder is closed under concatenation. Here the remainders are added, and $3+3$ gives remainder $2$."
+      ]
+    },
+    {
+      "slotId": "mock_02_W09",
+      "week": "Week 9",
+      "topic": "jump-closure start",
+      "marks": 10,
+      "promptLatex": "Transform, using the subset construction, the following nondeterministic finite automaton $A$ into an equivalent deterministic finite automaton $D$. Select all true statements about $D$.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 330\" role=\"img\" aria-labelledby=\"mock_02_W09_title mock_02_W09_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_02_W09_title\">State transition diagram of the NFA A</title><desc id=\"mock_02_W09_desc\">NFA with states s, p, q in the top row from left to right and r below, between s and p. Initial state s, only favourable state p. Arrows: epsilon-jump s to p, epsilon-jump p to q, a-arrow from q back to s, b-loop at q, a-arrow s to r, one arrow r to p labelled a, b.</desc><defs><marker id=\"mock_02_W09_arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#111827\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"540\" height=\"330\" fill=\"#ffffff\"/><line x1=\"123\" y1=\"150\" x2=\"245\" y2=\"150\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_02_W09_arrow)\"/><text x=\"184\" y=\"144\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">ε</text><line x1=\"293\" y1=\"150\" x2=\"415\" y2=\"150\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_02_W09_arrow)\"/><text x=\"354\" y=\"144\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">ε</text><line x1=\"112.9\" y1=\"169\" x2=\"170.9\" y2=\"254.3\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_02_W09_arrow)\"/><text x=\"128.7\" y=\"226.7\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">a</text><line x1=\"197.9\" y1=\"256\" x2=\"255.9\" y2=\"170.7\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_02_W09_arrow)\"/><text x=\"246.8\" y=\"232.8\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">a, b</text><path d=\"M 427 131 C 370 40, 170 40, 114 130\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_02_W09_arrow)\"/><text x=\"270\" y=\"54\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">a</text><path d=\"M 460.3 139.2 C 491.2 110, 491.2 190, 462.5 161\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_02_W09_arrow)\"/><text x=\"501\" y=\"156\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">b</text><circle cx=\"100\" cy=\"150\" r=\"23\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"41\" y1=\"150\" x2=\"75\" y2=\"150\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_02_W09_arrow)\"/><text x=\"100\" y=\"156\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">s</text><circle cx=\"270\" cy=\"150\" r=\"23\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"270\" cy=\"150\" r=\"18\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"270\" y=\"156\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"440\" cy=\"150\" r=\"23\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"440\" y=\"156\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">q</text><circle cx=\"185\" cy=\"275\" r=\"23\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"185\" y=\"281\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">r</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "start",
+          "labelLatex": "The initial state of $D$ is $\\{s,p,q\\}$, and it is a favourable state of $D$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "one_jump",
+          "labelLatex": "The $a$-arrow from the state $\\{q\\}$ of $D$ goes to $\\{s,p\\}$.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "four_states",
+          "labelLatex": "Exactly four states of $D$ can be reached from its initial state (counting the initial state itself).",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "not_favourable",
+          "labelLatex": "The state $\\{p,q\\}$ of $D$ is not favourable, because $q$ is not favourable in $A$.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "pq_arrow",
+          "labelLatex": "The $a$-arrow from the state $\\{p,q\\}$ of $D$ goes to $\\{s,p,q\\}$.",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "The initial state of $D$ contains $s$ and all states that are reachable from $s$ by one or more $\\varepsilon$-jumps, so it is $\\{s,p,q\\}$. Then for each new state and each symbol, collect all states that are reachable by an arrow with this symbol, possibly followed by $\\varepsilon$-jumps. For example, from $\\{s,p,q\\}$ by $a$ we reach $r$ (from $s$) and $s$ (from $q$), and then $p$ and $q$ by jumps from $s$. This gives $$\\begin{array}{c|cc}&a&b\\\\\\hline\\{s,p,q\\}&\\{s,p,q,r\\}&\\{q\\}\\\\\\{s,p,q,r\\}&\\{s,p,q,r\\}&\\{p,q\\}\\\\\\{q\\}&\\{s,p,q\\}&\\{q\\}\\\\\\{p,q\\}&\\{s,p,q\\}&\\{q\\}\\end{array}$$ No other subsets appear, so exactly four states are reachable. The favourable ones are those that contain $p$, namely $\\{s,p,q\\}$, $\\{s,p,q,r\\}$ and $\\{p,q\\}$.",
+      "optionFeedback": {
+        "start": "True. From $s$ we can jump to $p$, and then from $p$ to $q$. The set $\\{s,p,q\\}$ contains $p$, which is favourable in $A$.",
+        "one_jump": "False. The $a$-arrow of $A$ from $q$ goes to $s$, and from $s$ both $p$ and $q$ are reachable by $\\varepsilon$-jumps. So the $a$-arrow from $\\{q\\}$ goes to $\\{s,p,q\\}$.",
+        "four_states": "True. These are $\\{s,p,q\\}$, $\\{s,p,q,r\\}$, $\\{q\\}$ and $\\{p,q\\}$.",
+        "not_favourable": "False. A subset is favourable if it contains at least one favourable state of $A$. As $p\\in\\{p,q\\}$, this state is favourable.",
+        "pq_arrow": "True. There is no $a$-arrow from $p$ in $A$. From $q$ we reach $s$ by an $a$-arrow, and then $p$ and $q$ by $\\varepsilon$-jumps."
+      },
+      "commonTraps": [
+        "Stopping after one $\\varepsilon$-jump. All states reachable by several consecutive jumps must be included as well.",
+        "Forgetting the $\\varepsilon$-jumps after an arrow. Whenever $s$ is reached, $p$ and $q$ are reached too.",
+        "Requiring all members of a subset to be favourable. One favourable member is enough."
+      ]
+    },
+    {
+      "slotId": "mock_02_W10",
+      "week": "Week 10",
+      "topic": "forbidden substring expressions",
+      "marks": 10,
+      "promptLatex": "Let $L$ be the language that consists of all words over the alphabet $\\{a,b,c\\}$ that do not contain $ab$ as a substring. Select all regular expressions below that represent $L$.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "single_a",
+          "labelLatex": "$(b\\cup c\\cup ac)^*a^*$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "split_at_c",
+          "labelLatex": "$b^*a^*(cb^*a^*)^*$",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "no_tail",
+          "labelLatex": "$(b^*a^*c)^*$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "a_then_c",
+          "labelLatex": "$(a^*c\\cup b)^*a^*$",
+          "isCorrect": true,
+          "weight": 5
+        }
+      ],
+      "solutionLatex": "In a word in $L$, no $a$ is directly followed by $b$. So every block of $a$’s is either followed by $c$ or stands at the end of the word. Therefore we can cut the word into pieces of the form $b$ and $a^*c$, followed by some final $a$’s. This gives $(a^*c\\cup b)^*a^*$, and in the other direction no word following this pattern contains $ab$. Another way is to cut the word at each $c$. In each of the pieces only $a$’s and $b$’s occur and no $b$ comes after an $a$, so each piece follows the pattern $b^*a^*$. This gives $b^*a^*(cb^*a^*)^*$. For each of the other two expressions a single word shows that it does not represent $L$: $$aac\\in L\\text{ does not follow }(b\\cup c\\cup ac)^*a^*,$$ $$b\\in L\\text{ does not follow }(b^*a^*c)^*.$$",
+      "optionFeedback": {
+        "single_a": "Wrong. The word $aac$ is in $L$, but it does not follow this pattern: here only one $a$ can come directly before a $c$.",
+        "split_at_c": "Correct. Between two consecutive $c$’s, before the first $c$ and after the last one, a word in $L$ can only have some $b$’s followed by some $a$’s.",
+        "no_tail": "Wrong. Every nonempty word following this pattern ends with $c$. So, say, the word $b$ is in $L$ but does not follow the pattern.",
+        "a_then_c": "Correct. In a word in $L$, each block of $a$’s is either directly before a $c$ or at the end of the word. The part $a^*c$ takes care of the first kind and the final $a^*$ of the second."
+      },
+      "commonTraps": [
+        "Checking only that all words following the pattern avoid $ab$. The expression must also give every word that avoids $ab$.",
+        "Forgetting words with several $a$’s before a $c$, or words that do not contain $c$ at all.",
+        "Overlooking that a word in $L$ may end with $a$ or $b$, and need not end with $c$."
+      ]
+    },
+    {
+      "slotId": "mock_02_W01",
+      "week": "Week 1",
+      "topic": "Bounded recursion",
+      "marks": 10,
+      "promptLatex": "The set $S$ is defined by recursion as follows. Basis step: $1\\in S$. Recursive step: If $x\\in S$ and $x<10$, then $2x\\in S$ and $x+3\\in S$. Select all true statements about $S$.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "no_multiple",
+          "labelLatex": "No element of $S$ is divisible by $3$.",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "set_builder",
+          "labelLatex": "$S=\\{x\\in\\mathbf{N}\\mid x\\le16\\text{ and }x\\text{ is not divisible by }3\\}$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "doubling",
+          "labelLatex": "If $x\\in S$ then $2x\\in S$.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "top_part",
+          "labelLatex": "$S-\\{x\\in\\mathbf{N}\\mid x<10\\}=\\{10,11,14,16\\}$",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "new_bound",
+          "labelLatex": "If we replace $x<10$ by $x\\le10$ in the recursive step, then the resulting set has exactly one more element than $S$.",
+          "isCorrect": false,
+          "weight": -5
+        }
+      ],
+      "solutionLatex": "Apply the recursive step to each element below $10$, one by one: $$\\begin{array}{c|cccccc}x&1&2&4&5&7&8\\\\\\hline2x&2&4&8&10&14&16\\\\x+3&4&5&7&8&10&11\\end{array}$$ The elements $10,11,14$ and $16$ are not smaller than $10$, so we cannot continue from them. Therefore $$S=\\{1,2,4,5,7,8,10,11,14,16\\}.$$ None of these is divisible by $3$. The number $13$ is missing, although it is smaller than $16$ and not divisible by $3$. With $x\\le10$ in the recursive step, we could also use $10$ and would obtain both $2\\cdot10=20$ and $10+3=13$. We could not continue from these, so there would be two new elements.",
+      "optionFeedback": {
+        "no_multiple": "True. The number $1$ is not divisible by $3$, and if $x$ is not divisible by $3$ then neither $2x$ nor $x+3$ is.",
+        "set_builder": "False. The number $13$ is in the set on the right, but $13\\notin S$. We could only obtain it as $10+3$, but the recursive step cannot be applied to $10$.",
+        "doubling": "False. For example, $10\\in S$ but $20\\notin S$. The recursive step can only be applied when $x<10$.",
+        "top_part": "True. We obtain $10=2\\cdot5$, $11=8+3$, $14=2\\cdot7$ and $16=2\\cdot8$, and nothing else that is at least $10$.",
+        "new_bound": "False. The recursive step can then be applied to $10$ as well, and this gives two new elements, $20$ and $13$."
+      },
+      "commonTraps": [
+        "Applying the bound to the new element. The condition $x<10$ is about the old element $x$, so elements larger than $10$ do appear.",
+        "Guessing a pattern from the first few elements, and so missing that $13\\notin S$.",
+        "Using only one of the two rules $2x$ and $x+3$ for some elements."
+      ]
+    },
+    {
+      "slotId": "mock_02_W02",
+      "week": "Week 2",
+      "topic": "first invalid Warshall round",
+      "marks": 10,
+      "promptLatex": "Take the relation $R=\\{(a,b),(b,c),(c,a),(c,d)\\}$ on the set $\\{a,b,c,d\\}$. A student uses Warshall’s algorithm to compute the transitive closure $R^*$ of $R$, listing the elements as $a,b,c,d$. The student writes down the matrix $M_0$ of $R$, and then the matrices $M_1,M_2,M_3,M_4$ after rounds $1,2,3,4$: $$M_0=\\begin{bmatrix}0&1&0&0\\\\0&0&1&0\\\\1&0&0&1\\\\0&0&0&0\\end{bmatrix},\\quad M_1=\\begin{bmatrix}0&1&0&0\\\\0&0&1&0\\\\1&1&0&1\\\\0&0&0&0\\end{bmatrix},\\quad M_2=\\begin{bmatrix}0&1&1&1\\\\0&0&1&0\\\\1&1&1&1\\\\0&0&0&0\\end{bmatrix}$$ $$M_3=\\begin{bmatrix}1&1&1&1\\\\1&1&1&1\\\\1&1&1&1\\\\0&0&0&0\\end{bmatrix},\\quad M_4=\\begin{bmatrix}1&1&1&1\\\\1&1&1&1\\\\1&1&1&1\\\\0&0&0&0\\end{bmatrix}$$ Select all true statements below.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "first_m1",
+          "labelLatex": "$M_1$ is the first incorrect matrix: its entry in row $c$, column $b$ should be $0$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "first_m2_cc",
+          "labelLatex": "$M_2$ is the first incorrect matrix: its entry in row $c$, column $c$ should be $0$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "first_m2_ad",
+          "labelLatex": "$M_2$ is the first incorrect matrix: its entry in row $a$, column $d$ should be $0$.",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "final_correct",
+          "labelLatex": "Although not all of the matrices are correct, $M_4$ is the matrix of $R^*$.",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "diagonal",
+          "labelLatex": "$M_3$ has an incorrect entry in row $a$, column $a$, because $R$ is irreflexive.",
+          "isCorrect": false,
+          "weight": -10
+        }
+      ],
+      "solutionLatex": "In round $k$ we keep all ones, and add a $1$ in row $x$, column $y$ if the matrix before the round has a $1$ both for $(x,z)$ and for $(z,y)$, where $z$ is the $k$th element of the list. Round $1$, through $a$: from $(c,a)$ and $(a,b)$ we obtain $(c,b)$. So $M_1$ is correct. Round $2$, through $b$: from $(a,b)$ and $(b,c)$ we obtain $(a,c)$, and from $(c,b)$ and $(b,c)$ we obtain $(c,c)$. So the correct matrix after round $2$ is $$\\begin{bmatrix}0&1&1&0\\\\0&0&1&0\\\\1&1&1&1\\\\0&0&0&0\\end{bmatrix}$$ The student’s $M_2$ also has a $1$ for $(a,d)$. This pair comes from $(a,c)$ and $(c,d)$, that is, by going through $c$, which is not allowed before round $3$. Round $3$, through $c$: now row $c$ is $1,1,1,1$, and both $a$ and $b$ have a $1$ in column $c$. So rows $a$ and $b$ become $1,1,1,1$ as well. This is the student’s $M_3$. Round $4$, through $d$: row $d$ contains only zeros, so nothing changes. Thus $M_4$ is the matrix of $R^*$, in spite of the mistake in round $2$.",
+      "optionFeedback": {
+        "first_m1": "False. In round $1$ we may go through $a$. As $(c,a)$ and $(a,b)$ are both in $R$, the entry in row $c$, column $b$ must become $1$.",
+        "first_m2_cc": "False. This entry is correct. In $M_1$ there is a $1$ for both $(c,b)$ and $(b,c)$, so in round $2$ we obtain $(c,c)$ by going through $b$.",
+        "first_m2_ad": "True. To connect $a$ to $d$ we must go through $c$, and $c$ is only used in round $3$. Going through $b$ does not help, as $M_1$ has a $0$ for $(b,d)$.",
+        "final_correct": "True. The pair $(a,d)$ is added too early, but it does belong to $R^*$. The correct computation has the same $M_3$ and $M_4$.",
+        "diagonal": "False. We have $(a,c)$ and $(c,a)$ in round $3$, so $(a,a)$ is added. The transitive closure of an irreflexive relation need not be irreflexive."
+      },
+      "commonTraps": [
+        "Using a pair that was added in the current round together with an element whose turn comes later.",
+        "Judging the whole computation by its last matrix. A wrong intermediate matrix can still lead to the right result.",
+        "Thinking that ones on the diagonal are never added by the algorithm."
+      ]
+    },
+    {
+      "slotId": "mock_02_W03",
+      "week": "Week 3",
+      "topic": "floor after scaling",
+      "marks": 10,
+      "promptLatex": "Take the following $\\mathbf{Z}\\to\\mathbf{Z}$ functions: $$f(n)=\\left\\lfloor\\frac{3n}{2}\\right\\rfloor,\\qquad g(n)=\\left\\lfloor\\frac{2n}{3}\\right\\rfloor.$$ Select all true statements below.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "f_one_to_one",
+          "labelLatex": "$f$ is one-to-one.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "f_onto",
+          "labelLatex": "$f$ is onto.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "composition",
+          "labelLatex": "$(g\\circ f)(n)=\\begin{cases}n,&\\text{if }n\\text{ is even,}\\\\n-1,&\\text{if }n\\text{ is odd.}\\end{cases}$",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "odd_symmetry",
+          "labelLatex": "$f(-n)=-f(n)$ for every $n\\in\\mathbf{Z}$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "g_onto",
+          "labelLatex": "$g$ is onto.",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "For $f$, consider even and odd inputs separately: $$f(2k)=3k,\\qquad f(2k+1)=\\left\\lfloor3k+\\tfrac{3}{2}\\right\\rfloor=3k+1.$$ So the values of $f$ are the integers $3k$ and $3k+1$, each obtained exactly once. Thus $f$ is one-to-one, but $2$, for example, is not in its range. For $g$, consider the remainder of the input when divided by $3$: $$g(3k)=2k,\\qquad g(3k+1)=\\left\\lfloor2k+\\tfrac{2}{3}\\right\\rfloor=2k,\\qquad g(3k+2)=\\left\\lfloor2k+\\tfrac{4}{3}\\right\\rfloor=2k+1.$$ So $g$ is onto. For the composition, $(g\\circ f)(2k)=g(3k)=2k$ and $(g\\circ f)(2k+1)=g(3k+1)=2k$. Finally, the floor of a negative number that is not an integer goes away from $0$: $f(-1)=\\lfloor-1.5\\rfloor=-2\\ne-1=-f(1)$.",
+      "optionFeedback": {
+        "f_one_to_one": "True. If $n$ grows by $1$ then $\\frac{3n}{2}$ grows by $\\frac{3}{2}>1$, so its floor grows by at least $1$. Thus different inputs give different values.",
+        "f_onto": "False. The value $2$ is never obtained: $f(1)=\\lfloor1.5\\rfloor=1$ and $f(2)=3$, and $f$ is increasing.",
+        "composition": "True. For $n=2k$ we have $f(n)=3k$ and $g(3k)=2k=n$. For $n=2k+1$ we have $f(n)=3k+1$ and $g(3k+1)=\\lfloor2k+\\frac{2}{3}\\rfloor=2k=n-1$.",
+        "odd_symmetry": "False. For $n=1$ we have $f(-1)=\\lfloor-1.5\\rfloor=-2$, but $-f(1)=-1$.",
+        "g_onto": "True. For every integer $k$ we have $g(3k)=2k$ and $g(3k+2)=\\lfloor2k+\\frac{4}{3}\\rfloor=2k+1$, so all even and all odd integers are obtained."
+      },
+      "commonTraps": [
+        "Cancelling $\\frac{2}{3}\\cdot\\frac{3}{2}=1$ and concluding that $(g\\circ f)(n)=n$. The floor is applied before the second scaling.",
+        "Rounding $-1.5$ to $-1$. The floor of $x$ is the largest integer that is not larger than $x$.",
+        "Confusing the range of $f$ with its codomain $\\mathbf{Z}$."
+      ]
+    },
+    {
+      "slotId": "mock_02_W04",
+      "week": "Week 4",
+      "topic": "capped multiset",
+      "marks": 10,
+      "promptLatex": "A gift box contains exactly $8$ candles. Each candle is red, blue, green or white, and there are plenty of candles of each colour. Candles of the same colour look exactly the same, and their order in the box does not matter. How many different gift boxes are possible that contain at most three red candles and at most two blue candles?",
+      "diagramSvg": null,
+      "inputType": "numeric",
+      "correctInteger": 78,
+      "tolerance": 0,
+      "formatHint": "Enter a whole number, using digits only.",
+      "solutionLatex": "Choosing $8$ candles of $4$ colours is an unordered selection with repetition, so without the two restrictions there are $$\\binom{8+4-1}{8}=\\binom{11}{3}=165$$ gift boxes. Count the ‘bad’ ones. If there are at least four red candles, put four red ones in the box first and choose the other $4$ freely, in $\\binom{4+4-1}{4}=\\binom{7}{3}=35$ ways. If there are at least three blue candles, put three blue ones in first and choose the other $5$ freely, in $\\binom{5+4-1}{5}=\\binom{8}{3}=56$ ways. If both happen, then only $1$ candle is left to choose, in $4$ ways. By inclusion-exclusion there are $35+56-4=87$ bad gift boxes, and so $165-87=78$ good ones. Check by cases: if there are $r$ red and $b$ blue candles, then the other $8-r-b$ candles are green or white, which gives $9-r-b$ possibilities. For $b=0,1,2$ and $r=0,1,2,3$ we obtain $$(9+8+7+6)+(8+7+6+5)+(7+6+5+4)=30+26+22=78.$$",
+      "optionFeedback": {
+        "answer": "The answer is $78=165-(35+56-4)$. If you obtained $74$, you subtracted twice the gift boxes that have both too many red and too many blue candles. If you obtained $165$, you did not use the restrictions."
+      },
+      "commonTraps": [
+        "Subtracting $35$ and $56$ from $165$ without adding back the $4$ gift boxes that break both restrictions, which gives $74$.",
+        "Counting ordered sequences of candles, for example starting from $4^8$.",
+        "Reserving three red candles for the bad case. ‘At most three’ fails when there are at least four."
+      ]
+    },
+    {
+      "slotId": "mock_02_W05",
+      "week": "Week 5",
+      "topic": "birthday collision",
+      "marks": 10,
+      "promptLatex": "Three people are chosen subsequently at random. Each of them was born on one of the seven days of the week, and all $7\\cdot7\\cdot7$ possible outcomes are equally likely. Let $E$ be the event that at least two of the three people were born on the same day of the week. Let $F$ be the event that the first and the second person were born on the same day of the week, and let $H$ be the event that the second and the third person were. Select all true statements below.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "conditional",
+          "labelLatex": "$p(F\\mid E)=\\frac{7}{19}$",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "sum_of_pairs",
+          "labelLatex": "$p(E)=\\frac{3}{7}$",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "independent",
+          "labelLatex": "$F$ and $H$ are independent.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "one_third",
+          "labelLatex": "$p(F\\mid E)=\\frac{1}{3}$",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "collision",
+          "labelLatex": "$p(E)=\\frac{19}{49}$",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "The sample space consists of $7\\cdot7\\cdot7=343$ equally likely outcomes. The event $\\overline{E}$ means that the three days are all different. This can happen in $7\\cdot6\\cdot5$ ways, so $$p(E)=1-p(\\overline{E})=1-\\frac{7\\cdot6\\cdot5}{7\\cdot7\\cdot7}=1-\\frac{30}{49}=\\frac{19}{49}.$$ For $F$, the days of the first and the third person can be chosen freely, and then the day of the second is given. So $p(F)=\\frac{49}{343}=\\frac{1}{7}$, and similarly $p(H)=\\frac{1}{7}$. As $F\\subseteq E$, we have $$p(F\\mid E)=\\frac{p(F\\cap E)}{p(E)}=\\frac{p(F)}{p(E)}=\\frac{\\frac{7}{49}}{\\frac{19}{49}}=\\frac{7}{19}.$$ Finally, $F\\cap H$ contains the $7$ outcomes where all three days are the same, so $p(F\\cap H)=\\frac{7}{343}=\\frac{1}{49}=p(F)\\cdot p(H)$. Therefore $F$ and $H$ are independent.",
+      "optionFeedback": {
+        "conditional": "True. If $F$ happens then $E$ happens, so $p(F\\cap E)=p(F)=\\frac{1}{7}$. Thus $p(F\\mid E)=\\frac{1}{7}:\\frac{19}{49}=\\frac{7}{19}$.",
+        "sum_of_pairs": "False. This adds up $\\frac{1}{7}$ for each of the three pairs of people. But these three events are not disjoint, as all three people may have the same day.",
+        "independent": "True. $F\\cap H$ means that all three were born on the same day, so $p(F\\cap H)=\\frac{7}{343}=\\frac{1}{49}=\\frac{1}{7}\\cdot\\frac{1}{7}=p(F)\\cdot p(H)$.",
+        "one_third": "False. This would hold if exactly one of the three pairs of people always had a common day when $E$ happens. But all three pairs have a common day when all three people do.",
+        "collision": "True. $p(\\overline{E})=\\frac{7\\cdot6\\cdot5}{7\\cdot7\\cdot7}=\\frac{30}{49}$, and so $p(E)=1-\\frac{30}{49}=\\frac{19}{49}$."
+      },
+      "commonTraps": [
+        "Adding the probabilities of events that are not disjoint.",
+        "Thinking that $F$ and $H$ cannot be independent because the second person occurs in both. We must compare $p(F\\cap H)$ with $p(F)\\cdot p(H)$.",
+        "Taking $p(F\\mid E)=\\frac{1}{3}$ ‘by symmetry’, although several pairs can have a common day at the same time."
+      ]
+    },
+    {
+      "slotId": "mock_02_W06",
+      "week": "Week 6",
+      "topic": "Degree-matched impostors",
+      "marks": 10,
+      "promptLatex": "Consider the following two graphs $G$ and $H$. (Crossings of edges are not vertices.) Select all true statements about $G$ and $H$.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 370\" role=\"img\" aria-labelledby=\"mock_02_W06_title mock_02_W06_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_02_W06_title\">The graphs G and H</title><desc id=\"mock_02_W06_desc\">Two undirected simple graphs with seven vertices each, placed clockwise on a circle. G has vertices u1 to u7 and edges u1u2, u2u3, u3u4, u4u5, u5u6, u6u7, u1u7, u2u7, u1u4. H has vertices v1 to v7 and edges v1v2, v2v3, v3v4, v4v5, v5v6, v6v7, v2v6, v1v3, v4v7. Crossings are not vertices.</desc><rect x=\"0\" y=\"0\" width=\"720\" height=\"370\" fill=\"#ffffff\"/><line x1=\"180\" y1=\"50\" x2=\"273.8\" y2=\"95.2\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"273.8\" y1=\"95.2\" x2=\"297\" y2=\"196.7\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"297\" y1=\"196.7\" x2=\"232.1\" y2=\"278.1\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"232.1\" y1=\"278.1\" x2=\"127.9\" y2=\"278.1\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"127.9\" y1=\"278.1\" x2=\"63\" y2=\"196.7\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"63\" y1=\"196.7\" x2=\"86.2\" y2=\"95.2\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"180\" y1=\"50\" x2=\"86.2\" y2=\"95.2\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"273.8\" y1=\"95.2\" x2=\"86.2\" y2=\"95.2\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"180\" y1=\"50\" x2=\"232.1\" y2=\"278.1\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"50\" r=\"5.5\" fill=\"#111827\"/><text x=\"180\" y=\"33\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">u<tspan font-size=\"14\" font-style=\"normal\" dy=\"5\">1</tspan></text><circle cx=\"273.8\" cy=\"95.2\" r=\"5.5\" fill=\"#111827\"/><text x=\"291\" y=\"86.5\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">u<tspan font-size=\"14\" font-style=\"normal\" dy=\"5\">2</tspan></text><circle cx=\"297\" cy=\"196.7\" r=\"5.5\" fill=\"#111827\"/><text x=\"318.4\" y=\"206.6\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">u<tspan font-size=\"14\" font-style=\"normal\" dy=\"5\">3</tspan></text><circle cx=\"232.1\" cy=\"278.1\" r=\"5.5\" fill=\"#111827\"/><text x=\"241.6\" y=\"302.9\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">u<tspan font-size=\"14\" font-style=\"normal\" dy=\"5\">4</tspan></text><circle cx=\"127.9\" cy=\"278.1\" r=\"5.5\" fill=\"#111827\"/><text x=\"118.4\" y=\"302.9\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">u<tspan font-size=\"14\" font-style=\"normal\" dy=\"5\">5</tspan></text><circle cx=\"63\" cy=\"196.7\" r=\"5.5\" fill=\"#111827\"/><text x=\"41.6\" y=\"206.6\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">u<tspan font-size=\"14\" font-style=\"normal\" dy=\"5\">6</tspan></text><circle cx=\"86.2\" cy=\"95.2\" r=\"5.5\" fill=\"#111827\"/><text x=\"69\" y=\"86.5\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">u<tspan font-size=\"14\" font-style=\"normal\" dy=\"5\">7</tspan></text><text x=\"180\" y=\"352\" font-size=\"22\" text-anchor=\"middle\" font-style=\"italic\">G</text><line x1=\"540\" y1=\"50\" x2=\"633.8\" y2=\"95.2\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"633.8\" y1=\"95.2\" x2=\"657\" y2=\"196.7\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"657\" y1=\"196.7\" x2=\"592.1\" y2=\"278.1\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"592.1\" y1=\"278.1\" x2=\"487.9\" y2=\"278.1\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"487.9\" y1=\"278.1\" x2=\"423\" y2=\"196.7\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"423\" y1=\"196.7\" x2=\"446.2\" y2=\"95.2\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"633.8\" y1=\"95.2\" x2=\"423\" y2=\"196.7\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"540\" y1=\"50\" x2=\"657\" y2=\"196.7\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"592.1\" y1=\"278.1\" x2=\"446.2\" y2=\"95.2\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"540\" cy=\"50\" r=\"5.5\" fill=\"#111827\"/><text x=\"540\" y=\"33\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">v<tspan font-size=\"14\" font-style=\"normal\" dy=\"5\">1</tspan></text><circle cx=\"633.8\" cy=\"95.2\" r=\"5.5\" fill=\"#111827\"/><text x=\"651\" y=\"86.5\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">v<tspan font-size=\"14\" font-style=\"normal\" dy=\"5\">2</tspan></text><circle cx=\"657\" cy=\"196.7\" r=\"5.5\" fill=\"#111827\"/><text x=\"678.4\" y=\"206.6\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">v<tspan font-size=\"14\" font-style=\"normal\" dy=\"5\">3</tspan></text><circle cx=\"592.1\" cy=\"278.1\" r=\"5.5\" fill=\"#111827\"/><text x=\"601.6\" y=\"302.9\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">v<tspan font-size=\"14\" font-style=\"normal\" dy=\"5\">4</tspan></text><circle cx=\"487.9\" cy=\"278.1\" r=\"5.5\" fill=\"#111827\"/><text x=\"478.4\" y=\"302.9\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">v<tspan font-size=\"14\" font-style=\"normal\" dy=\"5\">5</tspan></text><circle cx=\"423\" cy=\"196.7\" r=\"5.5\" fill=\"#111827\"/><text x=\"401.6\" y=\"206.6\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">v<tspan font-size=\"14\" font-style=\"normal\" dy=\"5\">6</tspan></text><circle cx=\"446.2\" cy=\"95.2\" r=\"5.5\" fill=\"#111827\"/><text x=\"429\" y=\"86.5\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">v<tspan font-size=\"14\" font-style=\"normal\" dy=\"5\">7</tspan></text><text x=\"540\" y=\"352\" font-size=\"22\" text-anchor=\"middle\" font-style=\"italic\">H</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "same_degrees",
+          "labelLatex": "$G$ and $H$ are isomorphic because they both have four vertices of degree $3$ and three vertices of degree $2$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "adjacent_twos",
+          "labelLatex": "$G$ and $H$ are not isomorphic because the property “having two adjacent vertices of degree $2$” is an invariant, $G$ has this property, and $H$ does not.",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "four_cycle",
+          "labelLatex": "$G$ and $H$ are not isomorphic because the property “containing a simple cycle of length $4$” is an invariant, $G$ has this property, and $H$ does not.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "triangle_threes",
+          "labelLatex": "$G$ and $H$ are not isomorphic because the property “containing a $K_3$ whose vertices all have degree $3$” is an invariant, $G$ has this property, and $H$ does not.",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "bijection",
+          "labelLatex": "$G$ and $H$ are isomorphic because the function $f$ defined by taking $f(u_i)=v_i$, for $i=1,\\ldots,7$, is a bijection between their vertices.",
+          "isCorrect": false,
+          "weight": -10
+        }
+      ],
+      "solutionLatex": "First, compute the degrees. In $G$ the vertices $u_1,u_2,u_4,u_7$ have degree $3$ and $u_3,u_5,u_6$ have degree $2$. In $H$ the vertices $v_2,v_3,v_4,v_6$ have degree $3$ and $v_1,v_5,v_7$ have degree $2$. So the degrees do not distinguish the two graphs, and we need to look at how these vertices are connected. An isomorphism preserves both adjacency and degrees. In $G$ the vertices $u_5,u_6$ of degree $2$ are adjacent. In $H$ the vertex $v_1$ is adjacent to $v_2,v_3$ only, $v_5$ to $v_4,v_6$ only, and $v_7$ to $v_4,v_6$ only, so no two vertices of degree $2$ are adjacent. Therefore $G$ and $H$ are not isomorphic. Another way to see this is to compare the triangles: each graph contains exactly one $K_3$, with vertices $u_1,u_2,u_7$ in $G$ and $v_1,v_2,v_3$ in $H$. All vertices of the first have degree $3$, but $v_1$ has degree $2$. On the other hand, simple cycles of length $4$ do not help, as both graphs contain one: $(u_1,u_2,u_3,u_4,u_1)$ and $(v_4,v_5,v_6,v_7,v_4)$.",
+      "optionFeedback": {
+        "same_degrees": "False. Isomorphic graphs must have the same number of vertices of each degree, but this alone does not make two graphs isomorphic. Here $G$ and $H$ are not isomorphic.",
+        "adjacent_twos": "True. In $G$ the vertices $u_5$ and $u_6$ have degree $2$ and are adjacent. In $H$ the vertices of degree $2$ are $v_1,v_5,v_7$, and no two of these are adjacent.",
+        "four_cycle": "False. Both graphs have this property: $(u_1,u_2,u_3,u_4,u_1)$ is such a cycle in $G$, and $(v_4,v_5,v_6,v_7,v_4)$ is such a cycle in $H$.",
+        "triangle_threes": "True. In $G$ the vertices $u_1,u_2,u_7$ form a $K_3$ and all have degree $3$. The only $K_3$ in $H$ has the vertices $v_1,v_2,v_3$, and the degree of $v_1$ is $2$.",
+        "bijection": "False. An isomorphism must also take edges to edges and non-edges to non-edges. For example, $u_1$ and $u_7$ are adjacent in $G$, but $v_1$ and $v_7$ are not adjacent in $H$."
+      },
+      "commonTraps": [
+        "Concluding that two graphs are isomorphic because their vertices have the same degrees.",
+        "Accepting a reason because its conclusion is right. The two graphs are not isomorphic, but the stated property must really distinguish them.",
+        "Overlooking a cycle because some of its edges are drawn as crossing lines."
+      ]
+    },
+    {
+      "slotId": "mock_02_W07",
+      "week": "Week 7",
+      "topic": "full binary leaf feasibility",
+      "marks": 10,
+      "promptLatex": "Select all true statements below about full binary trees.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "even_vertices",
+          "labelLatex": "There exists a full binary tree having exactly $24$ vertices.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "internal",
+          "labelLatex": "Every full binary tree having $12$ leaves has exactly $11$ internal vertices.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "min_leaves",
+          "labelLatex": "Every full binary tree of height $4$ has at least $8$ leaves.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "thin",
+          "labelLatex": "There exists a full binary tree of height $6$ having exactly $7$ leaves.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "single_deepest",
+          "labelLatex": "There exists a full binary tree of height $4$ having exactly one leaf at level $4$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "balanced",
+          "labelLatex": "Every balanced full binary tree having $12$ leaves has height $4$.",
+          "isCorrect": true,
+          "weight": 4
+        }
+      ],
+      "solutionLatex": "If a full binary tree has $n$ internal vertices, then it has $2n+1$ vertices altogether, and so $(2n+1)-n=n+1$ leaves. Therefore the number of vertices is always odd, so it cannot be $24$, and $12$ leaves always come with $11$ internal vertices. For height $6$ and $7$ leaves, start with the root and always give two children to just one of the vertices at the greatest level. After $6$ such steps there are $6$ internal vertices, $7$ leaves, and the height is $6$. For any full binary tree, the vertices at the greatest level come in pairs of siblings, so there cannot be just one of them, unless the tree consists of its root only. Finally, suppose that a full binary tree of height $h$ is balanced. Then all leaves are at level $h$ or $h-1$, so all $2^{h-1}$ possible vertices at level $h-1$ are present, and at least one of them has two children. So the number of leaves is at least $2^{h-1}+1$ and at most $2^h$. For $h=3$ this gives $5$ to $8$ leaves, for $h=4$ it gives $9$ to $16$, and for $h=5$ it gives $17$ to $32$. Only $h=4$ allows $12$ leaves.",
+      "optionFeedback": {
+        "even_vertices": "False. A full binary tree with $n$ internal vertices has $2n+1$ vertices, and this is always an odd number.",
+        "internal": "True. With $n$ internal vertices there are $2n+1$ vertices altogether, so $n+1$ of them are leaves. From $n+1=12$ we obtain $n=11$.",
+        "min_leaves": "False. Not all levels above the last one need to be full. If there is only one internal vertex at each of the levels $0,1,2,3$, then the tree has height $4$ and only $5$ leaves.",
+        "thin": "True. Take a tree where at each of the levels $0,\\ldots,5$ there is exactly one internal vertex. It has one leaf at each of the levels $1,\\ldots,5$ and two leaves at level $6$.",
+        "single_deepest": "False. The parent of a vertex at level $4$ is an internal vertex, so it has two children. Both of these are at level $4$, and as the height is $4$, both are leaves.",
+        "balanced": "True. A balanced full binary tree of height $h$ has more than $2^{h-1}$ and at most $2^h$ leaves. As $8<12\\le16$, we obtain $h=4$."
+      },
+      "commonTraps": [
+        "Confusing full with balanced. In a full binary tree the leaves can be at many different levels.",
+        "Using only the upper bound $2^h$ for the number of leaves. This does not exclude trees with great height.",
+        "Forgetting that in a full binary tree a vertex cannot have exactly one child."
+      ]
+    }
+  ]
+}

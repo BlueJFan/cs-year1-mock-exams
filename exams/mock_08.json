@@ -1,0 +1,547 @@
+{
+  "examId": "mock_08",
+  "title": "Foundations of Computing: Mock Exam 08",
+  "subtitle": "Full-module practice paper covering Weeks 1–11 and Reading Week",
+  "totalMarks": 100,
+  "questionCount": 10,
+  "pages": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  ],
+  "weeksCovered": [
+    "Week 1",
+    "Week 2",
+    "Week 3",
+    "Week 4",
+    "Week 5",
+    "Week 6",
+    "Week 7",
+    "Week 8",
+    "Week 9",
+    "Week 10",
+    "Week 11",
+    "Reading Week"
+  ],
+  "timeLimitMinutes": 120,
+  "questions": [
+    {
+      "slotId": "mock_08_W02",
+      "week": "Week 2",
+      "topic": "cycle-induced closure",
+      "marks": 10,
+      "promptLatex": "Let $A=\\{a,b,c,d,e,f\\}$, and take the relation $R$ on $A$ that is given by the following directed graph. Let $R^*$ be the transitive closure of $R$. Select all true statements below.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 270\" role=\"img\" aria-labelledby=\"mock_08_W02_title mock_08_W02_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_08_W02_title\">Directed graph of the relation R</title><desc id=\"mock_08_W02_desc\">Directed graph with six vertices a, b, c, d, e, f and six arrows: a to b, b to c, c to d, d to a, e to b, c to f.</desc><defs><marker id=\"mock_08_W02_arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#111827\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"520\" height=\"270\" fill=\"#ffffff\"/><line x1=\"190\" y1=\"68\" x2=\"190\" y2=\"190\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W02_arrow)\"/><line x1=\"198\" y1=\"200\" x2=\"320\" y2=\"200\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W02_arrow)\"/><line x1=\"330\" y1=\"192\" x2=\"330\" y2=\"70\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W02_arrow)\"/><line x1=\"322\" y1=\"60\" x2=\"200\" y2=\"60\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W02_arrow)\"/><line x1=\"78\" y1=\"200\" x2=\"180\" y2=\"200\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W02_arrow)\"/><line x1=\"338\" y1=\"200\" x2=\"440\" y2=\"200\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W02_arrow)\"/><circle cx=\"190\" cy=\"60\" r=\"5.5\" fill=\"#111827\"/><text x=\"190\" y=\"46\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">a</text><circle cx=\"190\" cy=\"200\" r=\"5.5\" fill=\"#111827\"/><text x=\"190\" y=\"228\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">b</text><circle cx=\"330\" cy=\"200\" r=\"5.5\" fill=\"#111827\"/><text x=\"330\" y=\"228\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">c</text><circle cx=\"330\" cy=\"60\" r=\"5.5\" fill=\"#111827\"/><text x=\"330\" y=\"46\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">d</text><circle cx=\"70\" cy=\"200\" r=\"5.5\" fill=\"#111827\"/><text x=\"70\" y=\"228\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">e</text><circle cx=\"450\" cy=\"200\" r=\"5.5\" fill=\"#111827\"/><text x=\"450\" y=\"228\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">f</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "antisymmetric",
+          "labelLatex": "$R^*$ is antisymmetric.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "four_loops",
+          "labelLatex": "$(x,x)\\in R^*$ holds for exactly four elements $x$ of $A$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "count",
+          "labelLatex": "$R^*$ has exactly $25$ elements.",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "delete_da",
+          "labelLatex": "If we delete $(d,a)$ from $R$, then the transitive closure of the remaining relation does not contain $(e,f)$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "add_fe",
+          "labelLatex": "If we add $(f,e)$ to $R$, then the transitive closure of the new relation is $A\\times A$.",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "A pair $(x,y)$ belongs to $R^*$ exactly when we can go from $x$ to $y$ along one or more arrows. The arrows between $a,b,c,d$ form a cycle, so from each of these four vertices we can reach all four, including itself. This gives $4\\cdot4=16$ pairs. From $e$ we can enter the cycle at $b$, and from the cycle we can leave to $f$ at $c$. So $$R^*=(C\\times C)\\cup(\\{e\\}\\times C)\\cup(C\\times\\{f\\})\\cup\\{(e,f)\\},\\qquad\\text{where }C=\\{a,b,c,d\\}.$$ These four sets are pairwise disjoint, and $16+4+4+1=25$. Transitive closure does not add loops automatically: $(e,e)$ and $(f,f)$ are missing. If we add $(f,e)$, then every element can be reached from every element, and so all $36$ pairs of $A\\times A$ are obtained.",
+      "optionFeedback": {
+        "antisymmetric": "False. $R$ itself is antisymmetric, but the cycle destroys this property in the closure. For example, both $(a,b)$ and $(b,a)$ are in $R^*$, the second because of the path from $b$ through $c$ and $d$ to $a$.",
+        "four_loops": "True. From each of $a,b,c,d$ we can follow the cycle and return. There is no way back to $e$, as no arrow ends in $e$, and no way to leave $f$. So $(e,e)$ and $(f,f)$ are not in $R^*$.",
+        "count": "True. There are $4\\cdot4=16$ pairs within the cycle, $4$ pairs from $e$ to the cycle, $4$ pairs from the cycle to $f$, and the pair $(e,f)$.",
+        "delete_da": "False. The path from $e$ through $b$ and $c$ to $f$ does not use the arrow from $d$ to $a$. So $(e,f)$ still belongs to the transitive closure.",
+        "add_fe": "True. With the arrow from $f$ to $e$ we can go from every element to every element: $e$ leads into the cycle, the cycle leads to $f$, and $f$ leads back to $e$."
+      },
+      "commonTraps": [
+        "Adding $(e,e)$ and $(f,f)$ to $R^*$. The transitive closure need not be reflexive.",
+        "Forgetting the pairs $(a,a),(b,b),(c,c),(d,d)$, which are obtained by going round the cycle once.",
+        "Assuming that $R^*$ inherits antisymmetry from $R$."
+      ]
+    },
+    {
+      "slotId": "mock_08_W03",
+      "week": "Week 3",
+      "topic": "totality on naturals",
+      "marks": 10,
+      "promptLatex": "Remember that $0\\in\\mathbf{N}$. Which of the following relations are $\\mathbf{N}\\to\\mathbf{N}$ functions? Select all of them.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "quadratic",
+          "labelLatex": "$\\{(x,y)\\in\\mathbf{N}\\times\\mathbf{N}\\mid y=x^2-2x\\}$",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "half",
+          "labelLatex": "$\\{(x,y)\\in\\mathbf{N}\\times\\mathbf{N}\\mid 2y\\le x<2y+2\\}$",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "half_inverse",
+          "labelLatex": "$\\{(x,y)\\in\\mathbf{N}\\times\\mathbf{N}\\mid x=\\lfloor\\frac{y}{2}\\rfloor\\}$",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "parity",
+          "labelLatex": "$\\{(x,y)\\in\\mathbf{N}\\times\\mathbf{N}\\mid x+y\\text{ is even and }y\\le1\\}$",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "root",
+          "labelLatex": "$\\{(x,y)\\in\\mathbf{N}\\times\\mathbf{N}\\mid y^2=x\\}$",
+          "isCorrect": false,
+          "weight": -10
+        }
+      ],
+      "solutionLatex": "A relation is an $\\mathbf{N}\\to\\mathbf{N}$ function if for every $x\\in\\mathbf{N}$ there is exactly one $y\\in\\mathbf{N}$ such that $(x,y)$ is in the relation. So there are two things to check: that there is at least one $y$ for every $x$, and that there is never more than one. The condition $2y\\le x<2y+2$ describes $y=\\lfloor\\frac{x}{2}\\rfloor$, which is always a unique natural number. The condition ‘$x+y$ is even and $y\\le1$’ forces $y=0$ for even $x$ and $y=1$ for odd $x$. The relation given by $y=x^2-2x$ assigns nothing to $1$, the one given by $y^2=x$ assigns nothing to $2$, and the one given by $x=\\lfloor\\frac{y}{2}\\rfloor$ assigns two values to every $x$.",
+      "optionFeedback": {
+        "quadratic": "Not a function on $\\mathbf{N}$. For $x=1$ we would need $y=1-2=-1$, which is not in $\\mathbf{N}$. So nothing is assigned to $1$. All other inputs are fine.",
+        "half": "This is a function. The condition says that $y\\le\\frac{x}{2}<y+1$, and so $y=\\lfloor\\frac{x}{2}\\rfloor$. There is exactly one such $y\\in\\mathbf{N}$ for every $x\\in\\mathbf{N}$.",
+        "half_inverse": "Not a function. Both $(0,0)$ and $(0,1)$ are in this relation, as $\\lfloor\\frac{0}{2}\\rfloor=\\lfloor\\frac{1}{2}\\rfloor=0$. In fact, every $x$ is paired with both $2x$ and $2x+1$.",
+        "parity": "This is a function. If $x$ is even then $y$ must be $0$, and if $x$ is odd then $y$ must be $1$. So there is exactly one $y$ for every $x$.",
+        "root": "Not a function on $\\mathbf{N}$. There is no $y\\in\\mathbf{N}$ with $y^2=2$, so nothing is assigned to $2$."
+      },
+      "commonTraps": [
+        "Trying only large values of $x$. The formula $x^2-2x$ fails at the single input $1$.",
+        "Checking that no $x$ has two values, but not that every $x$ has a value.",
+        "Mixing up the roles of $x$ and $y$: the input is the first member of each pair."
+      ]
+    },
+    {
+      "slotId": "mock_08_W04",
+      "week": "Week 4",
+      "topic": "Pascal decompositions",
+      "marks": 10,
+      "promptLatex": "Four of nine volunteers are to be selected (the order of selection does not matter). Select all expressions below whose value is the number of possible selections.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "mirror_step",
+          "labelLatex": "$\\binom{8}{4}+\\binom{8}{5}$",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "same_twice",
+          "labelLatex": "$\\binom{8}{3}+\\binom{8}{5}$",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "two_steps",
+          "labelLatex": "$\\binom{7}{2}+2\\cdot\\binom{7}{3}+\\binom{7}{4}$",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "no_double",
+          "labelLatex": "$\\binom{7}{2}+\\binom{7}{3}+\\binom{7}{4}$",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "backwards",
+          "labelLatex": "$\\binom{10}{4}-\\binom{9}{3}$",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "The number of selections is $\\binom{9}{4}=\\frac{9\\cdot8\\cdot7\\cdot6}{1\\cdot2\\cdot3\\cdot4}=126$. By Pascal’s identity, $$\\binom{9}{4}=\\binom{8}{3}+\\binom{8}{4}.$$ As $\\binom{8}{3}=\\binom{8}{5}$ by symmetry, the expression $\\binom{8}{4}+\\binom{8}{5}$ is correct. Using Pascal’s identity once more for both terms, $$\\binom{9}{4}=\\left(\\binom{7}{2}+\\binom{7}{3}\\right)+\\left(\\binom{7}{3}+\\binom{7}{4}\\right)=\\binom{7}{2}+2\\cdot\\binom{7}{3}+\\binom{7}{4}.$$ Finally, $\\binom{10}{4}=\\binom{9}{3}+\\binom{9}{4}$ gives $\\binom{9}{4}=\\binom{10}{4}-\\binom{9}{3}=210-84$. The other two expressions have the values $112$ and $91$.",
+      "optionFeedback": {
+        "mirror_step": "Correct. By symmetry $\\binom{8}{5}=\\binom{8}{3}$, so this is $\\binom{8}{4}+\\binom{8}{3}=70+56=126$, which is $\\binom{9}{4}$ by Pascal’s identity.",
+        "same_twice": "Wrong. As $\\binom{8}{5}=\\binom{8}{3}=56$, this is $112$. The term $\\binom{8}{4}$ is missing.",
+        "two_steps": "Correct. Fix two of the volunteers. Selections with both of them number $\\binom{7}{2}=21$, selections with exactly one of them $2\\cdot\\binom{7}{3}=70$, and selections with neither $\\binom{7}{4}=35$. Together, $21+70+35=126$.",
+        "no_double": "Wrong. This is $21+35+35=91$. When exactly one of two fixed volunteers is selected, there are two possibilities for this one, so $\\binom{7}{3}$ is needed twice.",
+        "backwards": "Correct. By Pascal’s identity $\\binom{10}{4}=\\binom{9}{3}+\\binom{9}{4}$, and so the difference is $\\binom{9}{4}$. Indeed, $210-84=126$."
+      },
+      "commonTraps": [
+        "Replacing $\\binom{8}{4}$ by $\\binom{8}{5}$. Symmetry gives $\\binom{8}{5}=\\binom{8}{3}$.",
+        "Forgetting that the middle term occurs twice when Pascal’s identity is applied twice.",
+        "Rejecting an expression because it contains a difference. Compute its value."
+      ]
+    },
+    {
+      "slotId": "mock_08_W05",
+      "week": "Week 5",
+      "topic": "independent weighted trials",
+      "marks": 10,
+      "promptLatex": "A basketball player scores with each free throw with probability $\\frac{3}{4}$, independently of the other throws. The player takes three free throws. Let $E$ be the event that the player scores with exactly two of them, and let $F$ be the event that the player scores with the first one. Select all true statements below.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "one_order",
+          "labelLatex": "$p(E)=\\frac{9}{64}$",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "equally_likely",
+          "labelLatex": "Scoring exactly two times and scoring exactly three times are equally likely.",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "conditional",
+          "labelLatex": "$p(F\\mid E)=\\frac{2}{3}$",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "independent",
+          "labelLatex": "$E$ and $F$ are independent.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "at_least_two",
+          "labelLatex": "The probability of scoring at least two times is $\\frac{27}{32}$.",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "Write $S$ for a score and $M$ for a miss. As the throws are independent, the probability of an outcome is the product of the probabilities of its three throws. The event $E$ consists of the outcomes $SSM$, $SMS$ and $MSS$, each having probability $\\frac{3}{4}\\cdot\\frac{3}{4}\\cdot\\frac{1}{4}=\\frac{9}{64}$. So $p(E)=\\frac{27}{64}$. The only outcome with three scores is $SSS$, with probability $\\frac{27}{64}$. Therefore, the probability of at least two scores is $\\frac{27}{64}+\\frac{27}{64}=\\frac{27}{32}$. Next, $E\\cap F$ consists of $SSM$ and $SMS$, and so $$p(F\\mid E)=\\frac{p(E\\cap F)}{p(E)}=\\frac{18/64}{27/64}=\\frac{2}{3}\\ne\\frac{3}{4}=p(F).$$ So $E$ and $F$ are not independent.",
+      "optionFeedback": {
+        "one_order": "False. $\\frac{3}{4}\\cdot\\frac{3}{4}\\cdot\\frac{1}{4}=\\frac{9}{64}$ is the probability of one particular order, say, score, score, miss. The miss can be at any of three places, so $p(E)=3\\cdot\\frac{9}{64}=\\frac{27}{64}$.",
+        "equally_likely": "True. $p(E)=3\\cdot\\frac{9}{64}=\\frac{27}{64}$, and the probability of scoring three times is $\\left(\\frac{3}{4}\\right)^3=\\frac{27}{64}$ as well.",
+        "conditional": "True. The three outcomes in $E$ have the same probability $\\frac{9}{64}$, and in two of them the first throw is a score. So $p(F\\mid E)=\\frac{18/64}{27/64}=\\frac{2}{3}$.",
+        "independent": "False. $p(F\\mid E)=\\frac{2}{3}$ is different from $p(F)=\\frac{3}{4}$. The throws are independent of each other, but $E$ depends on all three throws.",
+        "at_least_two": "True. This is $\\frac{27}{64}+\\frac{27}{64}=\\frac{54}{64}=\\frac{27}{32}$."
+      },
+      "commonTraps": [
+        "Treating the eight outcomes as equally likely.",
+        "Forgetting to multiply by the number of possible places of the miss.",
+        "Concluding from the independence of the throws that any two events about them are independent."
+      ]
+    },
+    {
+      "slotId": "mock_08_W06",
+      "week": "Week 6",
+      "topic": "Directed loop incidence",
+      "marks": 10,
+      "promptLatex": "Consider the following directed graph $G$ with vertices $a,b,c,d$ and $e$. Select all true statements about $G$.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 340\" role=\"img\" aria-labelledby=\"mock_08_W06_title mock_08_W06_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_08_W06_title\">Directed graph G</title><desc id=\"mock_08_W06_desc\">Directed graph with five vertices a, b, c, d, e and nine arrows: a to b, b to a, a to e, b to c, c to c (a loop), c to d, d to b, d to d (a loop), e to d.</desc><defs><marker id=\"mock_08_W06_arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#111827\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"520\" height=\"340\" fill=\"#ffffff\"/><line x1=\"95.8\" y1=\"84.5\" x2=\"252.2\" y2=\"84.5\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W06_arrow)\"/><line x1=\"254.2\" y1=\"95.5\" x2=\"97.8\" y2=\"95.5\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W06_arrow)\"/><line x1=\"90\" y1=\"98\" x2=\"90\" y2=\"230\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W06_arrow)\"/><line x1=\"268\" y1=\"90\" x2=\"420\" y2=\"90\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W06_arrow)\"/><line x1=\"426.1\" y1=\"97\" x2=\"349.9\" y2=\"231.3\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W06_arrow)\"/><line x1=\"341.1\" y1=\"233\" x2=\"264.9\" y2=\"98.7\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W06_arrow)\"/><line x1=\"98\" y1=\"240\" x2=\"335\" y2=\"240\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W06_arrow)\"/><path d=\"M 425 82 C 402 38, 458 38, 436 81\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W06_arrow)\"/><path d=\"M 340 248 C 317 292, 373 292, 351 249\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W06_arrow)\"/><circle cx=\"90\" cy=\"90\" r=\"5.5\" fill=\"#111827\"/><text x=\"72\" y=\"96\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">a</text><circle cx=\"260\" cy=\"90\" r=\"5.5\" fill=\"#111827\"/><text x=\"260\" y=\"74\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">b</text><circle cx=\"430\" cy=\"90\" r=\"5.5\" fill=\"#111827\"/><text x=\"450\" y=\"96\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">c</text><circle cx=\"345\" cy=\"240\" r=\"5.5\" fill=\"#111827\"/><text x=\"367\" y=\"246\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">d</text><circle cx=\"90\" cy=\"240\" r=\"5.5\" fill=\"#111827\"/><text x=\"72\" y=\"246\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">e</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "degrees_d",
+          "labelLatex": "$\\text{in-degree}(d)=3$ and $\\text{out-degree}(d)=2$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "sum_eleven",
+          "labelLatex": "The sum of the out-degrees of all vertices is $11$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "undirected",
+          "labelLatex": "If we replace every directed edge of $G$ by an undirected edge, then in the resulting multigraph $\\text{degree}(v)=\\text{in-degree}(v)+\\text{out-degree}(v)$ for every vertex $v$, where the in-degrees and out-degrees are taken in $G$.",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "delete_one",
+          "labelLatex": "We can delete a single edge from $G$ such that afterwards $\\text{in-degree}(v)=\\text{out-degree}(v)$ for every vertex $v$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "add_da",
+          "labelLatex": "If we add an edge from $d$ to $a$, then afterwards $\\text{in-degree}(v)=\\text{out-degree}(v)$ for every vertex $v$.",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "Count the edges ending and starting at each vertex. A loop is counted once in each row. $$\\begin{array}{c|ccccc|c}&a&b&c&d&e&\\text{sum}\\\\\\hline\\text{in-degree}&1&2&2&3&1&9\\\\\\text{out-degree}&2&2&2&2&1&9\\end{array}$$ Both sums are equal to the number of edges of $G$, that is, $9$. The in-degree and out-degree differ only at $a$ and $d$: one incoming edge is missing at $a$ and one outgoing edge is missing at $d$. So adding an edge from $d$ to $a$ makes them equal everywhere. Deleting an edge from $a$ to $d$ would have the same effect, but there is no such edge. If we forget the directions, then every edge that is not a loop contributes $1$ to the degrees of its two ends, and a loop contributes $2$ to the degree of its vertex. So $\\text{degree}(v)$ is always the sum of the two numbers in the column of $v$.",
+      "optionFeedback": {
+        "degrees_d": "True. The edges ending in $d$ come from $c$, from $e$ and from $d$ itself. The edges starting in $d$ go to $b$ and to $d$ itself. The loop contributes $1$ to both numbers.",
+        "sum_eleven": "False. This sum is the number of edges, which is $9$. A loop contributes only $1$ to the out-degree of its vertex. You obtain $11$ if you count both loops twice.",
+        "undirected": "True. An edge between two different vertices contributes $1$ to the degree at each end, just as before. A loop contributes $2$ to the degree in the multigraph, and it contributed $1+1$ in $G$.",
+        "delete_one": "False. Only $a$ and $d$ have different in-degree and out-degree. Deleting one edge could repair both only if this edge went from $a$ to $d$, but there is no such edge in $G$.",
+        "add_da": "True. The new edge changes $\\text{out-degree}(d)$ from $2$ to $3$ and $\\text{in-degree}(a)$ from $1$ to $2$. The other vertices were already balanced."
+      },
+      "commonTraps": [
+        "Counting a loop twice in the in-degree or in the out-degree. It contributes $1$ to each.",
+        "Leaving out the loops completely.",
+        "Overlooking that there are two different edges between $a$ and $b$, one in each direction."
+      ]
+    },
+    {
+      "slotId": "mock_08_W07",
+      "week": "Week 7",
+      "topic": "failed BST comparisons",
+      "marks": 10,
+      "promptLatex": "Consider the following binary search tree $T$ for numbers with their usual order. Suppose that we are given an integer $x$ such that $1\\le x\\le100$ and $x$ is not in $T$. For how many such integers $x$ do we need exactly $3$ comparisons to find out that $x$ is not in $T$ (and so to add it to $T$)?",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 320\" role=\"img\" aria-labelledby=\"mock_08_W07_title mock_08_W07_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_08_W07_title\">Binary search tree T</title><desc id=\"mock_08_W07_desc\">Binary search tree with root 50. 50 has left child 24 and right child 78. 24 has left child 13 and right child 35. 78 has left child 64 and no right child. 13 has no left child and right child 18. 35 has left child 29 and no right child. 64 has no left child and right child 71. 18, 29 and 71 are leaves.</desc><rect x=\"0\" y=\"0\" width=\"600\" height=\"320\" fill=\"#ffffff\"/><line x1=\"300\" y1=\"40\" x2=\"160\" y2=\"115\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"300\" y1=\"40\" x2=\"440\" y2=\"115\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"160\" y1=\"115\" x2=\"90\" y2=\"195\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"160\" y1=\"115\" x2=\"230\" y2=\"195\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"440\" y1=\"115\" x2=\"370\" y2=\"195\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"90\" y1=\"195\" x2=\"130\" y2=\"275\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"230\" y1=\"195\" x2=\"190\" y2=\"275\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"370\" y1=\"195\" x2=\"410\" y2=\"275\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"40\" r=\"5.5\" fill=\"#111827\"/><text x=\"300\" y=\"26\" font-size=\"20\" text-anchor=\"middle\">50</text><circle cx=\"160\" cy=\"115\" r=\"5.5\" fill=\"#111827\"/><text x=\"138\" y=\"121\" font-size=\"20\" text-anchor=\"middle\">24</text><circle cx=\"440\" cy=\"115\" r=\"5.5\" fill=\"#111827\"/><text x=\"462\" y=\"121\" font-size=\"20\" text-anchor=\"middle\">78</text><circle cx=\"90\" cy=\"195\" r=\"5.5\" fill=\"#111827\"/><text x=\"68\" y=\"201\" font-size=\"20\" text-anchor=\"middle\">13</text><circle cx=\"230\" cy=\"195\" r=\"5.5\" fill=\"#111827\"/><text x=\"252\" y=\"201\" font-size=\"20\" text-anchor=\"middle\">35</text><circle cx=\"370\" cy=\"195\" r=\"5.5\" fill=\"#111827\"/><text x=\"348\" y=\"201\" font-size=\"20\" text-anchor=\"middle\">64</text><circle cx=\"130\" cy=\"275\" r=\"5.5\" fill=\"#111827\"/><text x=\"130\" y=\"302\" font-size=\"20\" text-anchor=\"middle\">18</text><circle cx=\"190\" cy=\"275\" r=\"5.5\" fill=\"#111827\"/><text x=\"190\" y=\"302\" font-size=\"20\" text-anchor=\"middle\">29</text><circle cx=\"410\" cy=\"275\" r=\"5.5\" fill=\"#111827\"/><text x=\"410\" y=\"302\" font-size=\"20\" text-anchor=\"middle\">71</text></svg>",
+      "inputType": "numeric",
+      "correctInteger": 39,
+      "tolerance": 0,
+      "formatHint": "Enter a whole number, using digits only.",
+      "solutionLatex": "We compare $x$ with the root, move to the left or to the right, and so on, until the child we need is missing. So exactly $3$ comparisons are made when the third vertex on our way, which is at level $2$, has no child in the direction needed. The vertices at level $2$ are $13$, $35$ and $64$. $$\\begin{array}{c|c|c}\\text{last comparison}&\\text{missing child}&\\text{integers }x\\\\\\hline13&\\text{left}&1,\\ldots,12\\\\35&\\text{right}&36,\\ldots,49\\\\64&\\text{left}&51,\\ldots,63\\end{array}$$ These are $12$, $14$ and $13$ integers, and $12+14+13=39$. As a check, $79,\\ldots,100$ need only $2$ comparisons, as $78$ has no right child. These are $22$ integers. The remaining integers that are not in $T$ need $4$ comparisons: $14$ to $17$, $19$ to $23$, $25$ to $28$, $30$ to $34$, $65$ to $70$ and $72$ to $77$, that is, $4+5+4+5+6+6=30$. Altogether $39+22+30=91=100-9$, as there are $9$ numbers in $T$.",
+      "optionFeedback": {
+        "answer": "The answer is $39=12+14+13$. If you obtained $42$, you also counted $13$, $35$ and $64$, but these are in $T$. If you obtained $30$, you counted the integers that need $4$ comparisons. If you obtained $61$, you also counted $79,\\ldots,100$, which need only $2$ comparisons."
+      },
+      "commonTraps": [
+        "Using the level of the last vertex as the number of comparisons. The comparison with the root also counts, so a vertex at level $2$ is reached by the third comparison.",
+        "Assuming that all integers that are not in $T$ need the same number of comparisons.",
+        "Including the ends of an interval. For example, $50$ and $64$ are in $T$, so only $51,\\ldots,63$ count."
+      ]
+    },
+    {
+      "slotId": "mock_08_W08",
+      "week": "Week 8",
+      "topic": "DFA completeness",
+      "marks": 10,
+      "promptLatex": "A student wanted to draw the state transition diagram of a DFA with input alphabet $\\{a,b\\}$, but the following diagram has some mistakes. We want to correct it without changing the four states, the initial state $s$ and the favourable states $q$ and $r$. Select all true statements below.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 330\" role=\"img\" aria-labelledby=\"mock_08_W08_title mock_08_W08_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_08_W08_title\">Diagram drawn by a student</title><desc id=\"mock_08_W08_desc\">Four states s, p, q, r. Initial state s, favourable states q and r. Eight arrows: s to s on b, s to p on a, p to s on b, p to q on a, p to r on a, q to q on a, q to r on b, r to p on a. There is no arrow labelled b from r.</desc><defs><marker id=\"mock_08_W08_arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#111827\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"540\" height=\"330\" fill=\"#ffffff\"/><line x1=\"32\" y1=\"110\" x2=\"66\" y2=\"110\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W08_arrow)\"/><line x1=\"110.9\" y1=\"103\" x2=\"247.1\" y2=\"103\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W08_arrow)\"/><line x1=\"249.1\" y1=\"117\" x2=\"112.9\" y2=\"117\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W08_arrow)\"/><line x1=\"292\" y1=\"110\" x2=\"426\" y2=\"110\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W08_arrow)\"/><line x1=\"286.7\" y1=\"124.3\" x2=\"354.2\" y2=\"236.8\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W08_arrow)\"/><line x1=\"343.3\" y1=\"245.7\" x2=\"275.8\" y2=\"133.2\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W08_arrow)\"/><line x1=\"438.7\" y1=\"128.9\" x2=\"372.3\" y2=\"239.4\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W08_arrow)\"/><path d=\"M 79 91 C 63 52, 117 52, 102 89\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W08_arrow)\"/><path d=\"M 439 91 C 423 52, 477 52, 462 89\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W08_arrow)\"/><circle cx=\"90\" cy=\"110\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"90\" y=\"116\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">s</text><circle cx=\"270\" cy=\"110\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"270\" y=\"116\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"450\" cy=\"110\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"450\" cy=\"110\" r=\"17\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"450\" y=\"116\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">q</text><circle cx=\"360\" cy=\"260\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"360\" cy=\"260\" r=\"17\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"360\" y=\"266\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">r</text><text x=\"179\" y=\"95.5\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"181\" y=\"135.5\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"359\" y=\"102.5\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"331.6\" y=\"179.4\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"298.4\" y=\"201.6\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"394.4\" y=\"183\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"90\" y=\"55\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"450\" y=\"55\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "only_adding",
+          "labelLatex": "It is not possible to obtain a DFA from the diagram by only adding arrows.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "two_favourable",
+          "labelLatex": "One of the mistakes is that there are two favourable states.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "eight_dfas",
+          "labelLatex": "By deleting one arrow and adding one arrow, we can obtain exactly eight different DFAs from the diagram.",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "incoming",
+          "labelLatex": "One of the mistakes is that two $a$-arrows end in $q$.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "ab_rejected",
+          "labelLatex": "Every DFA that we can obtain from the diagram by deleting one arrow and adding one arrow rejects the word $ab$.",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "In a DFA, for each state and each input symbol there is exactly one arrow leaving the state labelled by the symbol. Check the eight pairs. For $s$ and $q$ everything is fine. From $p$ there are two $a$-arrows, to $q$ and to $r$. From $r$ there is an $a$-arrow but no $b$-arrow. So there are two mistakes. Exactly one of the two $a$-arrows leaving $p$ must be deleted, and a $b$-arrow leaving $r$ must be added. The new arrow can go to any of $s,p,q,r$, so by the product rule there are $2\\cdot4=8$ ways to do this, and these give different DFAs. In all of them the arrows $s\\xrightarrow{a}p$ and $p\\xrightarrow{b}s$ are kept. So the computation on $ab$ ends in $s$, which is not favourable.",
+      "optionFeedback": {
+        "only_adding": "True. There are two $a$-arrows leaving $p$, one to $q$ and one to $r$. They remain there if we only add arrows, but in a DFA there is exactly one $a$-arrow leaving each state.",
+        "two_favourable": "False. A DFA can have any number of favourable states, even none. It is the initial state that must be unique.",
+        "eight_dfas": "True. We must delete one of the two $a$-arrows leaving $p$, which can be done in $2$ ways, and add a $b$-arrow leaving $r$, which can go to any of the $4$ states. So there are $2\\cdot4=8$ possibilities.",
+        "incoming": "False. The arrows ending in a state do not matter. What matters is that for each state and each symbol there is exactly one arrow leaving the state. The two $a$-arrows ending in $q$ leave different states, $p$ and $q$.",
+        "ab_rejected": "True. The computation on $ab$ is $s\\xrightarrow{a}p\\xrightarrow{b}s$. It uses only arrows that must be kept, and $s$ is not favourable."
+      },
+      "commonTraps": [
+        "Checking the arrows ending in a state in place of the arrows leaving it.",
+        "Noticing the extra $a$-arrow leaving $p$ but overlooking the missing $b$-arrow leaving $r$.",
+        "Believing that a DFA must have exactly one favourable state."
+      ]
+    },
+    {
+      "slotId": "mock_08_W09",
+      "week": "Week 9",
+      "topic": "competing accepting branches",
+      "marks": 10,
+      "promptLatex": "Consider the following NFA $A$ over the one-letter alphabet $\\{a\\}$. Select all true statements about $A$.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 330\" role=\"img\" aria-labelledby=\"mock_08_W09_title mock_08_W09_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_08_W09_title\">State transition diagram of the NFA A</title><desc id=\"mock_08_W09_desc\">NFA over the alphabet {a} with six states. Initial state s, favourable states p and r. Epsilon-jumps from s to p and from s to r. a-arrows: p to q, q to p, r to t, t to u, u to r.</desc><defs><marker id=\"mock_08_W09_arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#111827\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"560\" height=\"330\" fill=\"#ffffff\"/><line x1=\"32\" y1=\"165\" x2=\"66\" y2=\"165\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W09_arrow)\"/><line x1=\"108.8\" y1=\"153.6\" x2=\"209.5\" y2=\"92.5\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W09_arrow)\"/><line x1=\"108.8\" y1=\"176.4\" x2=\"209.5\" y2=\"237.5\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W09_arrow)\"/><line x1=\"250.9\" y1=\"73\" x2=\"377.1\" y2=\"73\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W09_arrow)\"/><line x1=\"379.1\" y1=\"87\" x2=\"252.9\" y2=\"87\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W09_arrow)\"/><line x1=\"250.7\" y1=\"242.4\" x2=\"357.5\" y2=\"203.3\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W09_arrow)\"/><line x1=\"380\" y1=\"217\" x2=\"380\" y2=\"266\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W09_arrow)\"/><line x1=\"358.7\" y1=\"284.3\" x2=\"253.2\" y2=\"256.2\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_08_W09_arrow)\"/><circle cx=\"90\" cy=\"165\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"90\" y=\"171\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">s</text><circle cx=\"230\" cy=\"80\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"80\" r=\"17\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"230\" y=\"86\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"400\" cy=\"80\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"400\" y=\"86\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">q</text><circle cx=\"230\" cy=\"250\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"250\" r=\"17\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"230\" y=\"256\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">r</text><circle cx=\"380\" cy=\"195\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"380\" y=\"201\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">t</text><circle cx=\"380\" cy=\"290\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"380\" y=\"296\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">u</text><text x=\"152.4\" y=\"117.4\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">ε</text><text x=\"152.4\" y=\"223.6\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">ε</text><text x=\"314\" y=\"65.5\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"316\" y=\"105.5\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"299.6\" y=\"216.1\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"393\" y=\"247\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"302.6\" y=\"288.3\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "aaa_rejected",
+          "labelLatex": "$A$ rejects $aaa$, because one of its computations on $aaa$ reads the whole word and ends in $q$, which is not favourable.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "two_ways",
+          "labelLatex": "There are exactly two computations of $A$ that read the whole word $aaaaaa$ and end in a favourable state.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "not_closed",
+          "labelLatex": "There are words $u$ and $v$ such that $A$ accepts both $u$ and $v$, but $A$ rejects $uv$.",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "mixed_star",
+          "labelLatex": "The language of $A$ is represented by the regular expression $(aa\\cup aaa)^*$.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "union_stars",
+          "labelLatex": "The language of $A$ is represented by the regular expression $(aa)^*\\cup(aaa)^*$.",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "The only thing $A$ can do in $s$ is to jump to $p$ or to $r$. After the first jump, it goes round the upper cycle and is in the favourable state $p$ exactly when the number of $a$’s read is divisible by $2$. After the second jump, it goes round the lower cycle and is in the favourable state $r$ exactly when the number of $a$’s read is divisible by $3$. A word is accepted if at least one computation reads the whole word and ends in a favourable state. So $$L(A)=\\{a^n\\mid n\\in\\mathbf{N}\\text{ and }n\\text{ is divisible by }2\\text{ or by }3\\},$$ which is the language of $(aa)^*\\cup(aaa)^*$. The word $a^6$ is accepted in both ways, $a^3$ only by the lower branch, and $a^5$ in neither way. So $aa$ and $aaa$ are accepted, but their concatenation $aaaaa$ is not.",
+      "optionFeedback": {
+        "aaa_rejected": "False. That computation exists, but it does no harm. The computation that jumps from $s$ to $r$ and then goes through $t$ and $u$ back to $r$ reads the whole word and ends in a favourable state. One such computation is enough.",
+        "two_ways": "True. After jumping to $p$, the automaton goes round the upper cycle three times and ends in $p$. After jumping to $r$, it goes round the lower cycle twice and ends in $r$.",
+        "not_closed": "True. Take $u=aa$ and $v=aaa$. Both are accepted, but $uv=aaaaa$ is rejected, because $5$ is divisible neither by $2$ nor by $3$.",
+        "mixed_star": "False. The word $aaaaa$ follows this pattern, as it is $aa$ followed by $aaa$. But $A$ rejects it: once $A$ has jumped into one of the two cycles, it cannot change to the other one.",
+        "union_stars": "True. The upper cycle accepts exactly the words in $(aa)^*$, and the lower cycle accepts exactly the words in $(aaa)^*$."
+      },
+      "commonTraps": [
+        "Requiring that all computations end in a favourable state. One is enough.",
+        "Reading the two branches as ‘divisible by $2$ and by $3$’, which would leave only the words $a^{6k}$.",
+        "Moving the star outside: $(R\\cup Z)^*$ allows us to mix words of $R$ and $Z$, while $R^*\\cup Z^*$ does not."
+      ]
+    },
+    {
+      "slotId": "mock_08_W10",
+      "week": "Week 10",
+      "topic": "regular witness for combined constraints",
+      "marks": 10,
+      "promptLatex": "Let $L$ be the language that consists of all words over the alphabet $\\{x,y\\}$ that start with $x$ and contain an even number of $y$’s. (Remember that $0$ is an even number.) Select all regular expressions below that represent $L$.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "adjacent_pairs",
+          "labelLatex": "$x(x\\cup yy)^*$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "block_choice",
+          "labelLatex": "$x(x\\cup yx^*y)^*$",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "late_x",
+          "labelLatex": "$x(yx^*y)^*x^*$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "ends_y",
+          "labelLatex": "$x(x^*yx^*y)^*$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "trailing_x",
+          "labelLatex": "$xx^*(yx^*yx^*)^*$",
+          "isCorrect": true,
+          "weight": 5
+        }
+      ],
+      "solutionLatex": "Every word in $L$ consists of a first $x$ followed by a word with an even number of $y$’s. In such a word, pair up the first and second $y$, the third and fourth $y$, and so on. There can be any number of $x$’s before the first $y$, between the two $y$’s of a pair, between two pairs, and after the last $y$. Both $x(x\\cup yx^*y)^*$ and $xx^*(yx^*yx^*)^*$ allow $x$’s at all these places, and both always produce an even number of $y$’s after a first $x$. In the other three expressions all words are in $L$, but some words of $L$ are missing: $$xyxy\\text{ for }x(x\\cup yy)^*,\\qquad xxyy\\text{ for }x(yx^*y)^*x^*,\\qquad xx\\text{ for }x(x^*yx^*y)^*.$$",
+      "optionFeedback": {
+        "adjacent_pairs": "Wrong. In this pattern the $y$’s come in neighbouring pairs. The word $xyxy$ is in $L$ but it does not follow this pattern.",
+        "block_choice": "Correct. After the first $x$, each block is either a single $x$ or two $y$’s with any number of $x$’s between them. Every word with an even number of $y$’s can be split into such blocks.",
+        "late_x": "Wrong. After the first $x$, this pattern allows further $x$’s only between the two $y$’s of a pair or after the last $y$. For example, $xxyy$ is in $L$ but it does not follow this pattern.",
+        "ends_y": "Wrong. Every word following this pattern, except for $x$ itself, ends with $y$. For example, $xx$ is in $L$ but it does not follow this pattern.",
+        "trailing_x": "Correct. First come one or more $x$’s. Then each block contains two $y$’s, and any number of $x$’s is allowed after each of them."
+      },
+      "commonTraps": [
+        "Checking only that all words of the pattern are in $L$. We also need that every word of $L$ follows the pattern.",
+        "Forgetting one of the places where $x$’s can occur: between the two $y$’s of a pair, between two pairs, or at the end.",
+        "Forgetting that words without any $y$, such as $x$ and $xx$, are in $L$."
+      ]
+    },
+    {
+      "slotId": "mock_08_W01",
+      "week": "Week 1",
+      "topic": "Disjointness of progressions",
+      "marks": 10,
+      "promptLatex": "Let $S=\\{6n+4\\mid n\\in\\mathbf{N}\\}$. Identify all of the sets below that are disjoint from $S$.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "fours",
+          "labelLatex": "$\\{4k+2\\mid k\\in\\mathbf{Z}\\}$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "nines",
+          "labelLatex": "$\\{9k+2\\mid k\\in\\mathbf{Z}\\}$",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "eights",
+          "labelLatex": "$\\{8k+3\\mid k\\in\\mathbf{Z}\\}$",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "fives",
+          "labelLatex": "$\\{5k+1\\mid k\\in\\mathbf{Z}\\}$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "downwards",
+          "labelLatex": "$\\{4-6n\\mid n\\in\\mathbf{N}^+\\}$",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "Listing some elements, $S=\\{4,10,16,22,28,\\ldots\\}$. To show that two sets are not disjoint, one common element is enough: $10$ is in $\\{4k+2\\mid k\\in\\mathbf{Z}\\}$ and $16$ is in $\\{5k+1\\mid k\\in\\mathbf{Z}\\}$. To show that two sets are disjoint, we need a property that separates them. All elements of $S$ are even, but $8k+3$ is always odd. All elements of $S$ have the form $3m+1$, but $9k+2=3\\cdot3k+2$ has the form $3m+2$. Finally, $\\{4-6n\\mid n\\in\\mathbf{N}^+\\}=\\{-2,-8,-14,\\ldots\\}$ consists of negative numbers, but all elements of $S$ are at least $4$. This works only because $n\\in\\mathbf{N}$ in the definition of $S$, and because $n=0$ is not allowed in $\\mathbf{N}^+$.",
+      "optionFeedback": {
+        "fours": "Not disjoint from $S$. The number $10$ belongs to both sets, as $10=6\\cdot1+4=4\\cdot2+2$.",
+        "nines": "Disjoint from $S$. The numbers $9k+2$ give remainder $2$ when divided by $3$, while the numbers $6n+4=3(2n+1)+1$ give remainder $1$.",
+        "eights": "Disjoint from $S$. Every number $8k+3$ is odd, and every number $6n+4$ is even.",
+        "fives": "Not disjoint from $S$. The number $16$ belongs to both sets, as $16=6\\cdot2+4=5\\cdot3+1$.",
+        "downwards": "Disjoint from $S$. As $n\\ge1$, this set is $\\{-2,-8,-14,\\ldots\\}$. It contains only negative numbers, while $S$ contains only positive ones."
+      },
+      "commonTraps": [
+        "Concluding that two sets are disjoint because their formulas look different, or because the first few listed elements differ.",
+        "Reading $n\\in\\mathbf{N}$ as $n\\in\\mathbf{Z}$. Then $S$ would contain $-2$ and $-8$ as well.",
+        "Allowing $n=0$ in $\\mathbf{N}^+$. Then $4$ would be a common element."
+      ]
+    }
+  ]
+}

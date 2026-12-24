@@ -1,0 +1,508 @@
+{
+  "examId": "mock_04",
+  "title": "Foundations of Computing: Mock Exam 04",
+  "subtitle": "Full-module practice paper covering Weeks 1–11 and Reading Week",
+  "totalMarks": 100,
+  "questionCount": 10,
+  "pages": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  ],
+  "weeksCovered": [
+    "Week 1",
+    "Week 2",
+    "Week 3",
+    "Week 4",
+    "Week 5",
+    "Week 6",
+    "Week 7",
+    "Week 8",
+    "Week 9",
+    "Week 10",
+    "Week 11",
+    "Reading Week"
+  ],
+  "timeLimitMinutes": 120,
+  "questions": [
+    {
+      "slotId": "mock_04_W01",
+      "week": "Week 1",
+      "topic": "Power-set intersection",
+      "marks": 10,
+      "promptLatex": "Let $$A=\\{a,b,\\{b\\}\\}\\qquad\\text{and}\\qquad B=\\{b,\\{b\\},c\\},$$ where $a$, $b$ and $c$ are three different letters. Select all true statements below.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "double_singleton",
+          "labelLatex": "$\\{\\{b\\}\\}\\in P(A)\\cap P(B)$",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "disjoint",
+          "labelLatex": "The sets $A\\cap B$ and $P(A)\\cap P(B)$ are disjoint.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "four_common",
+          "labelLatex": "$P(A)\\cap P(B)$ has exactly $4$ elements.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "singleton_subset",
+          "labelLatex": "$\\{b\\}\\subseteq P(A)\\cap P(B)$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "four_difference",
+          "labelLatex": "$P(A)-P(B)$ has exactly $4$ elements.",
+          "isCorrect": true,
+          "weight": 4
+        }
+      ],
+      "solutionLatex": "A set $X$ is in $P(A)\\cap P(B)$ when $X\\subseteq A$ and $X\\subseteq B$, that is, when $X\\subseteq A\\cap B$. Here $A\\cap B=\\{b,\\{b\\}\\}$, so $$P(A)\\cap P(B)=\\{\\emptyset,\\{b\\},\\{\\{b\\}\\},\\{b,\\{b\\}\\}\\}.$$ This set has $4$ elements, and $\\{\\{b\\}\\}$ is one of them. The set $\\{b\\}$ is an element of $A\\cap B$ and also of $P(A)\\cap P(B)$, so these two sets are not disjoint. The letter $b$ is not an element of $P(A)\\cap P(B)$, so $\\{b\\}$ is not a subset of it. Finally, $P(A)$ has $2^3=8$ elements, so $P(A)-P(B)$ has $8-4=4$ elements.",
+      "optionFeedback": {
+        "double_singleton": "True. The only element of $\\{\\{b\\}\\}$ is $\\{b\\}$, and $\\{b\\}$ is an element of both $A$ and $B$. So $\\{\\{b\\}\\}$ is a subset of both sets.",
+        "disjoint": "False. The set $\\{b\\}$ belongs to both. It is listed as an element of $A$ and of $B$, and it is also a subset of $A$ and of $B$, because $b\\in A$ and $b\\in B$.",
+        "four_common": "True. The common subsets of $A$ and $B$ are the subsets of $A\\cap B=\\{b,\\{b\\}\\}$, and a set with $2$ elements has $2^2=4$ subsets.",
+        "singleton_subset": "False. This would need $b\\in P(A)$, but the letter $b$ is not a subset of $A$. The true statement is $\\{b\\}\\in P(A)\\cap P(B)$.",
+        "four_difference": "True. $P(A)$ has $2^3=8$ elements and $4$ of them are also in $P(B)$, so $8-4=4$ remain. They are the subsets of $A$ that contain $a$."
+      },
+      "commonTraps": [
+        "Reading $\\{b\\}\\subseteq P(A)$ as $\\{b\\}\\in P(A)$. The first needs $b$ itself to be a subset of $A$.",
+        "Treating $b$ and $\\{b\\}$ as the same object, and so finding only one common element of $A$ and $B$.",
+        "Forgetting $\\emptyset$ when listing the common subsets."
+      ]
+    },
+    {
+      "slotId": "mock_04_W02",
+      "week": "Week 2",
+      "topic": "symmetric loop-free choices",
+      "marks": 10,
+      "promptLatex": "Consider the relations $R$ on the set $\\{1,2,3,4,5\\}$ that have all of the following properties: $R$ is symmetric, $R$ is irreflexive, $R$ consists of exactly eight ordered pairs, $(1,2)\\in R$ and $(4,5)\\notin R$. How many such relations are there?",
+      "diagramSvg": null,
+      "inputType": "numeric",
+      "correctInteger": 56,
+      "tolerance": 0,
+      "formatHint": "Enter a whole number, using digits only.",
+      "solutionLatex": "As $R$ is irreflexive, it contains none of the pairs $(x,x)$. As $R$ is symmetric, for $x\\ne y$ the pairs $(x,y)$ and $(y,x)$ are either both in $R$ or both not in $R$. So $R$ is determined by choosing some of the $$\\binom52=10$$ two-element subsets $\\{x,y\\}$, and each chosen subset gives two ordered pairs. Eight ordered pairs therefore mean exactly $4$ chosen subsets. The subset $\\{1,2\\}$ must be chosen and $\\{4,5\\}$ must not be chosen. So we choose the other $3$ from the remaining $10-2=8$ subsets: $$\\binom83=\\frac{8\\cdot7\\cdot6}{1\\cdot2\\cdot3}=56.$$",
+      "optionFeedback": {
+        "answer": "The answer is $\\binom83=56$. If you obtained $210$, you ignored the last two conditions. If you obtained $84$, you used that $(1,2)\\in R$ but still allowed $(4,5)$. If you obtained $70$, you chose four more subsets although $\\{1,2\\}$ is already one of the four."
+      },
+      "commonTraps": [
+        "Counting eight ordered pairs as eight independent choices. Symmetry makes them come in twos.",
+        "Forgetting that $(1,2)\\in R$ already uses up one of the four choices.",
+        "Forgetting that $(4,5)\\notin R$ also forces $(5,4)\\notin R$, which is the same choice and must not be removed twice."
+      ]
+    },
+    {
+      "slotId": "mock_04_W03",
+      "week": "Week 3",
+      "topic": "characteristic preimages",
+      "marks": 10,
+      "promptLatex": "Let $A$ be the set of all even natural numbers, and let $B$ be the set of all natural numbers that are divisible by $3$. Let $f_A:\\mathbf{N}\\to\\{0,1\\}$ and $f_B:\\mathbf{N}\\to\\{0,1\\}$ be their characteristic functions, and define the function $h:\\mathbf{N}\\to\\mathbf{Z}$ by taking, for every $n\\in\\mathbf{N}$, $$h(n)=f_A(n)-f_B(n).$$ Select all true statements below. (Complements are taken in $\\mathbf{N}$.)",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "value_one",
+          "labelLatex": "$\\{n\\in\\mathbf{N}\\mid h(n)=1\\}=A-B$",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "zero_intersection",
+          "labelLatex": "$\\{n\\in\\mathbf{N}\\mid h(n)=0\\}=A\\cap B$",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "zero_two_parts",
+          "labelLatex": "$\\{n\\in\\mathbf{N}\\mid h(n)=0\\}=(A\\cap B)\\cup\\overline{A\\cup B}$",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "range",
+          "labelLatex": "The range of $h$ is $\\{0,1\\}$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "period_six",
+          "labelLatex": "$h(n+6)=h(n)$ for every $n\\in\\mathbf{N}$.",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "There are four cases, depending on whether $n$ is in $A$ and whether it is in $B$: $$\\begin{array}{l|ccc}&f_A(n)&f_B(n)&h(n)\\\\\\hline n\\in A\\cap B&1&1&0\\\\n\\in A-B&1&0&1\\\\n\\in B-A&0&1&-1\\\\n\\in\\overline{A\\cup B}&0&0&0\\end{array}$$ All four cases occur, for example with $n=6,2,3,1$. So the value $1$ is obtained exactly on $A-B$, the value $0$ exactly on $(A\\cap B)\\cup\\overline{A\\cup B}$, and the range is $\\{-1,0,1\\}$. Since $6$ is divisible by both $2$ and $3$, the numbers $n$ and $n+6$ are always in the same case, so $h(n+6)=h(n)$.",
+      "optionFeedback": {
+        "value_one": "True. $h(n)=1$ happens only when $f_A(n)=1$ and $f_B(n)=0$, that is, when $n\\in A$ and $n\\notin B$.",
+        "zero_intersection": "False. For example, $h(1)=0-0=0$, but $1\\notin A\\cap B$. The value $0$ is also obtained outside both sets.",
+        "zero_two_parts": "True. The difference is $0$ exactly when the two values are equal. They are both $1$ on $A\\cap B$, and both $0$ outside $A\\cup B$.",
+        "range": "False. For example, $h(3)=0-1=-1$. The range is $\\{-1,0,1\\}$.",
+        "period_six": "True. Adding $6$ changes neither whether a number is even nor whether it is divisible by $3$, so both characteristic functions keep their values."
+      },
+      "commonTraps": [
+        "Thinking that difference $0$ means that both values are $1$. They can also both be $0$.",
+        "Assuming that $h$ takes only the values $0$ and $1$ because $f_A$ and $f_B$ do.",
+        "Forgetting that $0$ is even and divisible by $3$, so $0\\in A\\cap B$."
+      ]
+    },
+    {
+      "slotId": "mock_04_W04",
+      "week": "Week 4",
+      "topic": "onto job allocations",
+      "marks": 10,
+      "promptLatex": "Six different jobs are to be assigned to three people: Ana, Ben and Carl. Every job is assigned to exactly one person, every person gets at least one job, and Ana gets at most two jobs. In how many ways can this be done?",
+      "diagramSvg": null,
+      "inputType": "numeric",
+      "correctInteger": 390,
+      "tolerance": 0,
+      "formatHint": "Enter a whole number, using digits only.",
+      "solutionLatex": "Split into two disjoint cases by the number of Ana’s jobs. Case 1: Ana gets exactly one job. We can choose it in $6$ ways. The remaining $5$ jobs go to Ben and Carl. There are $2^5$ ways to do this, but the two ways where one of them gets nothing are not allowed: $$6\\cdot(2^5-2)=6\\cdot30=180.$$ Case 2: Ana gets exactly two jobs. We can choose these in $\\binom62=15$ ways, and the remaining $4$ jobs go to Ben and Carl so that both get at least one: $$15\\cdot(2^4-2)=15\\cdot14=210.$$ By the sum rule there are $180+210=390$ ways.",
+      "optionFeedback": {
+        "answer": "The answer is $390=180+210$. If you obtained $432$, you did not exclude the assignments where Ben or Carl gets no job. If you obtained $540$, you counted all assignments where everyone gets a job, without the limit on Ana. If you obtained $210$, you counted only the case when Ana gets exactly two jobs."
+      },
+      "commonTraps": [
+        "Forgetting to subtract the $2$ assignments in each case where all the remaining jobs go to the same person.",
+        "Reading “at most two” as “exactly two”. Ana may also get just one job, but not zero.",
+        "Using $5^2$ and not $2^5$: each of the $5$ jobs is assigned to one of $2$ people."
+      ]
+    },
+    {
+      "slotId": "mock_04_W05",
+      "week": "Week 5",
+      "topic": "conditional coin runs",
+      "marks": 10,
+      "promptLatex": "A fair coin is tossed five times. Let $E$ be the event that exactly three heads come up. Let $F$ be the event that there are three heads in a row somewhere in the sequence (four or five heads in a row are also allowed). Select all true statements below.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "p_f",
+          "labelLatex": "$p(F)=\\frac14$",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "reversed",
+          "labelLatex": "$p(F\\mid E)=\\frac38$",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "e_given_f",
+          "labelLatex": "$p(E\\mid F)=\\frac38$",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "independent",
+          "labelLatex": "$E$ and $F$ are independent.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "first_tail",
+          "labelLatex": "The probability of $F$ given that the first toss is a tail is $\\frac{3}{16}$.",
+          "isCorrect": true,
+          "weight": 4
+        }
+      ],
+      "solutionLatex": "There are $2^5=32$ equally likely outcomes. List the outcomes in $F$ by where the first run of three heads begins: $HHHHH,HHHHT,HHHTH,HHHTT$ (at the first toss), $THHHH,THHHT$ (at the second toss), and $HTHHH,TTHHH$ (at the third toss). So $\\lvert F\\rvert=8$ and $p(F)=\\frac{8}{32}=\\frac14$. Next, $\\lvert E\\rvert=\\binom53=10$, and $E\\cap F=\\{HHHTT,THHHT,TTHHH\\}$. Therefore $$p(E\\mid F)=\\frac{3}{8},\\qquad p(F\\mid E)=\\frac{3}{10}.$$ As $p(F\\mid E)\\ne p(F)$, the events are not independent. Finally, $16$ outcomes begin with a tail, and $3$ of them, $THHHH$, $THHHT$ and $TTHHH$, are in $F$. So this conditional probability is $\\frac{3}{16}$.",
+      "optionFeedback": {
+        "p_f": "True. $F$ consists of $8$ of the $32$ outcomes, so $p(F)=\\frac{8}{32}=\\frac14$.",
+        "reversed": "False. $E$ has $10$ outcomes, and $3$ of them are in $F$, so $p(F\\mid E)=\\frac{3}{10}$. The value $\\frac38$ is $p(E\\mid F)$.",
+        "e_given_f": "True. Of the $8$ outcomes in $F$, exactly three heads come up in $HHHTT$, $THHHT$ and $TTHHH$.",
+        "independent": "False. $p(F\\mid E)=\\frac{3}{10}$ is not equal to $p(F)=\\frac14$. Equivalently, $p(E\\cap F)=\\frac{6}{64}$, while $p(E)\\cdot p(F)=\\frac{5}{64}$.",
+        "first_tail": "True. If the first toss is a tail, there are $2^4=16$ outcomes for the other four tosses. Three heads in a row occur in $HHHH$, $HHHT$ and $THHH$ only."
+      },
+      "commonTraps": [
+        "Swapping $p(E\\mid F)$ and $p(F\\mid E)$. The denominator is the number of outcomes in the event after the bar.",
+        "Forgetting $HTHHH$ or $HHHTH$, where an extra head stands apart from the run.",
+        "Counting $HHHHT$ twice because it contains two runs of three heads."
+      ]
+    },
+    {
+      "slotId": "mock_04_W06",
+      "week": "Week 6",
+      "topic": "Route model choice",
+      "marks": 10,
+      "promptLatex": "Every day the following ferry services run between four harbours $H,K,L$ and $M$: two from $H$ to $K$, one from $K$ to $H$, one from $K$ to $L$, two from $L$ to $M$, one from $M$ to $K$, and one round trip that starts and ends at $M$. The diagram shows four graphs. Select all true statements below.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 820 560\" role=\"img\" aria-labelledby=\"mock_04_W06_title mock_04_W06_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_04_W06_title\">Four candidate models of the ferry services</title><desc id=\"mock_04_W06_desc\">Each drawing has vertices H, K, L, M. Drawing 1, undirected: single edges HK, KL, KM, LM. Drawing 2, undirected: two parallel edges HK, one edge KL, one edge KM, two parallel edges LM, one loop at M. Drawing 3, directed: H to K, K to H, K to L, M to K, L to M, loop at M. Drawing 4, directed: H to K, K to H, L to K, K to M, M to L, loop at M.</desc><defs><marker id=\"mock_04_W06_arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#111827\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"820\" height=\"560\" fill=\"#ffffff\"/><rect x=\"10\" y=\"10\" width=\"390\" height=\"265\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><line x1=\"70.0\" y1=\"150.0\" x2=\"190.0\" y2=\"150.0\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"190.0\" y1=\"150.0\" x2=\"310.0\" y2=\"75.0\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"190.0\" y1=\"150.0\" x2=\"310.0\" y2=\"215.0\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"310.0\" y1=\"75.0\" x2=\"310.0\" y2=\"215.0\" stroke=\"#111827\" stroke-width=\"2\"/><rect x=\"420\" y=\"10\" width=\"390\" height=\"265\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><path d=\"M 480.0 150.0 Q 540.0 124.0 600.0 150.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><path d=\"M 480.0 150.0 Q 540.0 176.0 600.0 150.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"600.0\" y1=\"150.0\" x2=\"720.0\" y2=\"75.0\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"600.0\" y1=\"150.0\" x2=\"720.0\" y2=\"215.0\" stroke=\"#111827\" stroke-width=\"2\"/><path d=\"M 720.0 75.0 Q 746.0 145.0 720.0 215.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><path d=\"M 720.0 75.0 Q 694.0 145.0 720.0 215.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><path d=\"M 725.0 211.0 C 768.0 181.0, 768.0 249.0, 726.0 220.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\"/><rect x=\"10\" y=\"285\" width=\"390\" height=\"265\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><path d=\"M 75.6 422.8 Q 130.0 401.0 183.5 422.4\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\" marker-end=\"url(#mock_04_W06_arrow)\"/><path d=\"M 184.4 427.2 Q 130.0 449.0 76.5 427.6\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\" marker-end=\"url(#mock_04_W06_arrow)\"/><line x1=\"195.1\" y1=\"421.8\" x2=\"304.1\" y2=\"353.7\" stroke=\"#111827\" stroke-width=\"2\" marker-end=\"url(#mock_04_W06_arrow)\"/><line x1=\"304.7\" y1=\"487.1\" x2=\"196.2\" y2=\"428.3\" stroke=\"#111827\" stroke-width=\"2\" marker-end=\"url(#mock_04_W06_arrow)\"/><line x1=\"310.0\" y1=\"356.0\" x2=\"310.0\" y2=\"483.0\" stroke=\"#111827\" stroke-width=\"2\" marker-end=\"url(#mock_04_W06_arrow)\"/><path d=\"M 315.0 486.0 C 358.0 456.0, 358.0 524.0, 316.0 495.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W06_arrow)\"/><rect x=\"420\" y=\"285\" width=\"390\" height=\"265\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><path d=\"M 485.6 422.8 Q 540.0 401.0 593.5 422.4\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\" marker-end=\"url(#mock_04_W06_arrow)\"/><path d=\"M 594.4 427.2 Q 540.0 449.0 486.5 427.6\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\" marker-end=\"url(#mock_04_W06_arrow)\"/><line x1=\"714.9\" y1=\"353.2\" x2=\"605.9\" y2=\"421.3\" stroke=\"#111827\" stroke-width=\"2\" marker-end=\"url(#mock_04_W06_arrow)\"/><line x1=\"605.3\" y1=\"427.9\" x2=\"713.8\" y2=\"486.7\" stroke=\"#111827\" stroke-width=\"2\" marker-end=\"url(#mock_04_W06_arrow)\"/><line x1=\"720.0\" y1=\"484.0\" x2=\"720.0\" y2=\"357.0\" stroke=\"#111827\" stroke-width=\"2\" marker-end=\"url(#mock_04_W06_arrow)\"/><path d=\"M 725.0 486.0 C 768.0 456.0, 768.0 524.0, 726.0 495.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W06_arrow)\"/><text x=\"24\" y=\"36\" font-size=\"17\" text-anchor=\"start\" font-weight=\"bold\">Drawing 1</text><circle cx=\"70\" cy=\"150\" r=\"5.5\" fill=\"#111827\"/><text x=\"52\" y=\"156\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">H</text><circle cx=\"190\" cy=\"150\" r=\"5.5\" fill=\"#111827\"/><text x=\"190\" y=\"182\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">K</text><circle cx=\"310\" cy=\"75\" r=\"5.5\" fill=\"#111827\"/><text x=\"328\" y=\"77\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">L</text><circle cx=\"310\" cy=\"215\" r=\"5.5\" fill=\"#111827\"/><text x=\"306\" y=\"243\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">M</text><text x=\"434\" y=\"36\" font-size=\"17\" text-anchor=\"start\" font-weight=\"bold\">Drawing 2</text><circle cx=\"480\" cy=\"150\" r=\"5.5\" fill=\"#111827\"/><text x=\"462\" y=\"156\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">H</text><circle cx=\"600\" cy=\"150\" r=\"5.5\" fill=\"#111827\"/><text x=\"600\" y=\"182\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">K</text><circle cx=\"720\" cy=\"75\" r=\"5.5\" fill=\"#111827\"/><text x=\"738\" y=\"77\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">L</text><circle cx=\"720\" cy=\"215\" r=\"5.5\" fill=\"#111827\"/><text x=\"716\" y=\"243\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">M</text><text x=\"24\" y=\"311\" font-size=\"17\" text-anchor=\"start\" font-weight=\"bold\">Drawing 3</text><circle cx=\"70\" cy=\"425\" r=\"5.5\" fill=\"#111827\"/><text x=\"52\" y=\"431\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">H</text><circle cx=\"190\" cy=\"425\" r=\"5.5\" fill=\"#111827\"/><text x=\"190\" y=\"457\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">K</text><circle cx=\"310\" cy=\"350\" r=\"5.5\" fill=\"#111827\"/><text x=\"328\" y=\"352\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">L</text><circle cx=\"310\" cy=\"490\" r=\"5.5\" fill=\"#111827\"/><text x=\"306\" y=\"518\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">M</text><text x=\"434\" y=\"311\" font-size=\"17\" text-anchor=\"start\" font-weight=\"bold\">Drawing 4</text><circle cx=\"480\" cy=\"425\" r=\"5.5\" fill=\"#111827\"/><text x=\"462\" y=\"431\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">H</text><circle cx=\"600\" cy=\"425\" r=\"5.5\" fill=\"#111827\"/><text x=\"600\" y=\"457\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">K</text><circle cx=\"720\" cy=\"350\" r=\"5.5\" fill=\"#111827\"/><text x=\"738\" y=\"352\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">L</text><circle cx=\"720\" cy=\"490\" r=\"5.5\" fill=\"#111827\"/><text x=\"716\" y=\"518\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">M</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "drawing_1",
+          "labelLatex": "Drawing $1$ is the simple graph that has an edge between two different harbours exactly when there is at least one service between them, in either direction.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "drawing_2",
+          "labelLatex": "Drawing $2$ is the multigraph that has a separate edge for each service, regardless of its direction.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "drawing_3",
+          "labelLatex": "Drawing $3$ is the directed graph that has an arrow from $x$ to $y$ exactly when at least one service starts at $x$ and ends at $y$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "drawing_4",
+          "labelLatex": "Drawing $4$ is the directed graph that has an arrow from $x$ to $y$ exactly when at least one service starts at $x$ and ends at $y$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "degree_m",
+          "labelLatex": "In the multigraph that has a separate edge for each service, regardless of its direction, the degree of $M$ is $5$.",
+          "isCorrect": true,
+          "weight": 4
+        }
+      ],
+      "solutionLatex": "Put the services in a table: $$\\begin{array}{c|cccccc}\\text{from}&H&K&K&L&M&M\\\\\\text{to}&K&H&L&M&K&M\\\\\\hline\\text{services}&2&1&1&2&1&1\\end{array}$$ For the simple graph we ignore directions, repetitions and the round trip. The edges are $HK$, $KL$, $LM$ and $KM$, as in Drawing $1$. For the multigraph we need one edge for each of the $8$ services: three between $H$ and $K$, one between $K$ and $L$, two between $L$ and $M$, one between $K$ and $M$, and a loop at $M$. Drawing $2$ has only two edges between $H$ and $K$, so it is not this multigraph. In the correct one, the degree of $M$ is $2+1+2=5$, as a loop counts twice. For the directed graph we need one arrow for each column of the table, as in Drawing $3$. In Drawing $4$ the arrows between $K$, $L$ and $M$ are reversed.",
+      "optionFeedback": {
+        "drawing_1": "True. There are services between $H$ and $K$, between $K$ and $L$, between $L$ and $M$, and between $M$ and $K$. There are none between $H$ and $L$ or between $H$ and $M$.",
+        "drawing_2": "False. There are three services between $H$ and $K$ (two in one direction and one in the other), but Drawing $2$ has only two edges there.",
+        "drawing_3": "True. The six arrows are $H$ to $K$, $K$ to $H$, $K$ to $L$, $L$ to $M$, $M$ to $K$ and the loop at $M$, one for each line of the timetable.",
+        "drawing_4": "False. For example, it has an arrow from $L$ to $K$, but the only service between these two harbours starts at $K$ and ends at $L$.",
+        "degree_m": "True. Two edges to $L$ and one edge to $K$ contribute $3$, and the loop at $M$ contributes $2$."
+      },
+      "commonTraps": [
+        "Counting two services between $H$ and $K$, by forgetting the one that goes back from $K$ to $H$.",
+        "Counting a loop only once in the degree of a vertex.",
+        "Checking only which harbours are connected in a directed graph, and not which way the arrows point."
+      ]
+    },
+    {
+      "slotId": "mock_04_W07",
+      "week": "Week 7",
+      "topic": "lexicographic insertion",
+      "marks": 10,
+      "promptLatex": "The diagram shows a binary search tree $T$ for a list of seven words and the lexicographical order. We add three more words to $T$, in this order: $$\\textit{grape},\\quad\\textit{pear},\\quad\\textit{lime}.$$ Let $T'$ be the resulting binary search tree. Select all true statements below.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 330\" role=\"img\" aria-labelledby=\"mock_04_W07_title mock_04_W07_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_04_W07_title\">Binary search tree T with seven words</title><desc id=\"mock_04_W07_desc\">Root melon. Left child of melon is cherry, right child is peach. Cherry has left child apple and right child lemon. Lemon has a left child fig and no right child. Peach has a right child plum and no left child. Apple, fig and plum are leaves.</desc><defs><marker id=\"mock_04_W07_arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#111827\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"680\" height=\"330\" fill=\"#ffffff\"/><line x1=\"340.0\" y1=\"45.0\" x2=\"190.0\" y2=\"125.0\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"340.0\" y1=\"45.0\" x2=\"490.0\" y2=\"125.0\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"190.0\" y1=\"125.0\" x2=\"100.0\" y2=\"205.0\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"190.0\" y1=\"125.0\" x2=\"280.0\" y2=\"205.0\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"280.0\" y1=\"205.0\" x2=\"200.0\" y2=\"285.0\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"490.0\" y1=\"125.0\" x2=\"580.0\" y2=\"205.0\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"340\" cy=\"45\" r=\"5.5\" fill=\"#111827\"/><text x=\"340\" y=\"31\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">melon</text><circle cx=\"190\" cy=\"125\" r=\"5.5\" fill=\"#111827\"/><text x=\"176\" y=\"125\" font-size=\"19\" text-anchor=\"end\" font-style=\"italic\">cherry</text><circle cx=\"490\" cy=\"125\" r=\"5.5\" fill=\"#111827\"/><text x=\"504\" y=\"125\" font-size=\"19\" text-anchor=\"start\" font-style=\"italic\">peach</text><circle cx=\"100\" cy=\"205\" r=\"5.5\" fill=\"#111827\"/><text x=\"100\" y=\"232\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">apple</text><circle cx=\"280\" cy=\"205\" r=\"5.5\" fill=\"#111827\"/><text x=\"294\" y=\"209\" font-size=\"19\" text-anchor=\"start\" font-style=\"italic\">lemon</text><circle cx=\"580\" cy=\"205\" r=\"5.5\" fill=\"#111827\"/><text x=\"580\" y=\"232\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">plum</text><circle cx=\"200\" cy=\"285\" r=\"5.5\" fill=\"#111827\"/><text x=\"200\" y=\"312\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">fig</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "grape_fig",
+          "labelLatex": "In $T'$, $\\textit{grape}$ is the right child of $\\textit{fig}$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "pear_peach",
+          "labelLatex": "In $T'$, $\\textit{pear}$ is the left child of $\\textit{peach}$.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "same_t",
+          "labelLatex": "Building a binary search tree for the list $\\textit{melon}$, $\\textit{peach}$, $\\textit{cherry}$, $\\textit{lemon}$, $\\textit{plum}$, $\\textit{fig}$, $\\textit{apple}$ also gives $T$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "order_matters",
+          "labelLatex": "Adding the three new words to $T$ in the order $\\textit{lime}$, $\\textit{pear}$, $\\textit{grape}$ gives a tree different from $T'$.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "height_four",
+          "labelLatex": "The height of $T'$ is $4$.",
+          "isCorrect": true,
+          "weight": 4
+        }
+      ],
+      "solutionLatex": "Compare each new word with the labels of the old vertices, starting from the root. The word $\\textit{grape}$ comes before $\\textit{melon}$, after $\\textit{cherry}$, before $\\textit{lemon}$ and after $\\textit{fig}$, so it becomes the right child of $\\textit{fig}$. The word $\\textit{pear}$ comes after $\\textit{melon}$, after $\\textit{peach}$ (as $c$ comes before $r$) and before $\\textit{plum}$, so it becomes the left child of $\\textit{plum}$. The word $\\textit{lime}$ comes before $\\textit{melon}$, after $\\textit{cherry}$ and after $\\textit{lemon}$, so it becomes the right child of $\\textit{lemon}$. The levels of the new vertices are $4$, $3$ and $3$, so the height of $T'$ is $4$. The three places do not depend on each other, so the order of these three words does not matter. For the other list, $\\textit{melon}$ becomes the root, then $\\textit{peach}$ and $\\textit{cherry}$ become its right and left child, and $\\textit{lemon}$, $\\textit{plum}$, $\\textit{fig}$ and $\\textit{apple}$ are added exactly where they are in $T$.",
+      "optionFeedback": {
+        "grape_fig": "True. $\\textit{grape}$ goes left at $\\textit{melon}$, right at $\\textit{cherry}$, left at $\\textit{lemon}$ and right at $\\textit{fig}$, which has no right child yet.",
+        "pear_peach": "False. The words $\\textit{peach}$ and $\\textit{pear}$ first differ in their fourth letters, $c$ and $r$. So $\\textit{pear}$ comes after $\\textit{peach}$ and goes to the right. It becomes the left child of $\\textit{plum}$.",
+        "same_t": "True. In this list every word comes after its parent in $T$, and each word is inserted at the same place as in $T$.",
+        "order_matters": "False. The three words are added below three different vertices, $\\textit{fig}$, $\\textit{plum}$ and $\\textit{lemon}$, so none of them affects the place of another.",
+        "height_four": "True. The path $\\textit{melon}$, $\\textit{cherry}$, $\\textit{lemon}$, $\\textit{fig}$, $\\textit{grape}$ has $4$ edges, and no vertex of $T'$ is on a greater level."
+      },
+      "commonTraps": [
+        "Comparing words by their length. Only the first position where they differ matters.",
+        "Stopping at the first vertex that is close to the new word, and not continuing until there is a free place.",
+        "Assuming that a different order of the list always gives a different tree.",
+        "Counting the vertices, and not the edges, on the longest path when finding the height."
+      ]
+    },
+    {
+      "slotId": "mock_04_W08",
+      "week": "Week 8",
+      "topic": "empty-only acceptance",
+      "marks": 10,
+      "promptLatex": "The diagram shows four DFAs, $A_1,A_2,A_3$ and $A_4$, with input alphabet $\\{a,b\\}$. Select all true statements below.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 820 520\" role=\"img\" aria-labelledby=\"mock_04_W08_title mock_04_W08_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_04_W08_title\">Four automata with states s, p and q</title><desc id=\"mock_04_W08_desc\">Initial state is s in each automaton, favourable states have double circles. A1: s to p on a and b, p loops on a and b, q to p on a, q loops on b, favourable s and q. A2: s to p on a, s to q on b, p loops on b, p to q on a, q to s on a, q loops on b, favourable s. A3: s to p on a, s to q on b, p loops on b, p to q on a, q to p on b, q loops on a, favourable s. A4: s to p on a, s to q on b, p loops on b, p to q on a, q loops on a and b, no favourable state.</desc><defs><marker id=\"mock_04_W08_arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#111827\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"820\" height=\"520\" fill=\"#ffffff\"/><rect x=\"10\" y=\"10\" width=\"390\" height=\"245\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><line x1=\"55.0\" y1=\"165.0\" x2=\"87.0\" y2=\"165.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><line x1=\"129.6\" y1=\"156.8\" x2=\"268.6\" y2=\"98.9\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><path d=\"M 309.0 80.0 C 344.0 66.0, 344.0 114.0, 311.0 101.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><line x1=\"290.0\" y1=\"188.8\" x2=\"290.0\" y2=\"113.2\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><path d=\"M 309.0 200.0 C 344.0 186.0, 344.0 234.0, 311.0 221.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><rect x=\"420\" y=\"10\" width=\"390\" height=\"245\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><line x1=\"465.0\" y1=\"165.0\" x2=\"497.0\" y2=\"165.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><line x1=\"539.6\" y1=\"156.8\" x2=\"678.6\" y2=\"98.9\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><line x1=\"541.0\" y1=\"162.0\" x2=\"681.0\" y2=\"197.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><line x1=\"679.0\" y1=\"213.0\" x2=\"539.0\" y2=\"178.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><path d=\"M 719.0 80.0 C 754.0 66.0, 754.0 114.0, 721.0 101.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><line x1=\"700.0\" y1=\"111.2\" x2=\"700.0\" y2=\"186.8\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><path d=\"M 719.0 200.0 C 754.0 186.0, 754.0 234.0, 721.0 221.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><rect x=\"10\" y=\"265\" width=\"390\" height=\"245\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><line x1=\"55.0\" y1=\"420.0\" x2=\"87.0\" y2=\"420.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><line x1=\"129.6\" y1=\"411.8\" x2=\"268.6\" y2=\"353.9\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><line x1=\"130.6\" y1=\"425.1\" x2=\"267.5\" y2=\"459.4\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><path d=\"M 309.0 335.0 C 344.0 321.0, 344.0 369.0, 311.0 356.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><line x1=\"297.0\" y1=\"364.8\" x2=\"297.0\" y2=\"443.2\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><line x1=\"283.0\" y1=\"445.2\" x2=\"283.0\" y2=\"366.8\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><path d=\"M 309.0 455.0 C 344.0 441.0, 344.0 489.0, 311.0 476.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><rect x=\"420\" y=\"265\" width=\"390\" height=\"245\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><line x1=\"465.0\" y1=\"420.0\" x2=\"497.0\" y2=\"420.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><line x1=\"539.6\" y1=\"411.8\" x2=\"678.6\" y2=\"353.9\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><line x1=\"540.6\" y1=\"425.1\" x2=\"677.5\" y2=\"459.4\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><path d=\"M 719.0 335.0 C 754.0 321.0, 754.0 369.0, 721.0 356.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><line x1=\"700.0\" y1=\"366.2\" x2=\"700.0\" y2=\"441.8\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><path d=\"M 719.0 455.0 C 754.0 441.0, 754.0 489.0, 721.0 476.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W08_arrow)\"/><text x=\"24\" y=\"36\" font-size=\"17\" text-anchor=\"start\" font-weight=\"bold\"><tspan font-style=\"italic\">A</tspan><tspan font-size=\"12\" font-style=\"italic\" dy=\"5\">1</tspan></text><text x=\"191.4\" y=\"114.4\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a, b</text><text x=\"362\" y=\"95\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a, b</text><text x=\"277\" y=\"156\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"347\" y=\"215\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><circle cx=\"110\" cy=\"165\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"165\" r=\"16\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"110\" y=\"171\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">s</text><circle cx=\"290\" cy=\"90\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"290\" y=\"96\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"290\" cy=\"210\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"290\" cy=\"210\" r=\"16\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"290\" y=\"216\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">q</text><text x=\"434\" y=\"36\" font-size=\"17\" text-anchor=\"start\" font-weight=\"bold\"><tspan font-style=\"italic\">A</tspan><tspan font-size=\"12\" font-style=\"italic\" dy=\"5\">2</tspan></text><text x=\"604.1\" y=\"120.9\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"614.1\" y=\"171.9\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"605.9\" y=\"213.1\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"757\" y=\"95\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"713\" y=\"154\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"757\" y=\"215\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><circle cx=\"520\" cy=\"165\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"520\" cy=\"165\" r=\"16\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"520\" y=\"171\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">s</text><circle cx=\"700\" cy=\"90\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"700\" y=\"96\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"700\" cy=\"210\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"700\" y=\"216\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">q</text><text x=\"24\" y=\"291\" font-size=\"17\" text-anchor=\"start\" font-weight=\"bold\"><tspan font-style=\"italic\">A</tspan><tspan font-size=\"12\" font-style=\"italic\" dy=\"5\">3</tspan></text><text x=\"194.1\" y=\"375.9\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"195.9\" y=\"459.9\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"347\" y=\"350\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"310\" y=\"409\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"270\" y=\"411\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"347\" y=\"470\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><circle cx=\"110\" cy=\"420\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"420\" r=\"16\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"110\" y=\"426\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">s</text><circle cx=\"290\" cy=\"345\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"290\" y=\"351\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"290\" cy=\"465\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"290\" y=\"471\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">q</text><text x=\"434\" y=\"291\" font-size=\"17\" text-anchor=\"start\" font-weight=\"bold\"><tspan font-style=\"italic\">A</tspan><tspan font-size=\"12\" font-style=\"italic\" dy=\"5\">4</tspan></text><text x=\"604.1\" y=\"375.9\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"605.9\" y=\"459.9\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"757\" y=\"350\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"713\" y=\"409\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"772\" y=\"470\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a, b</text><circle cx=\"520\" cy=\"420\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"520\" y=\"426\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">s</text><circle cx=\"700\" cy=\"345\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"700\" y=\"351\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"700\" cy=\"465\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"700\" y=\"471\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">q</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "a1",
+          "labelLatex": "$L(A_1)=\\{\\varepsilon\\}$",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "a2",
+          "labelLatex": "$L(A_2)=\\{\\varepsilon\\}$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "a3",
+          "labelLatex": "$L(A_3)=\\{\\varepsilon\\}$",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "a4",
+          "labelLatex": "$L(A_4)=\\{\\varepsilon\\}$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "one_state",
+          "labelLatex": "There is a DFA with input alphabet $\\{a,b\\}$ and only one state whose language is $\\{\\varepsilon\\}$.",
+          "isCorrect": false,
+          "weight": -5
+        }
+      ],
+      "solutionLatex": "A DFA accepts $\\varepsilon$ exactly when its initial state is favourable. For the language to be $\\{\\varepsilon\\}$, no nonempty word may lead from the initial state to a favourable state. In $A_1$ the first character leads to $p$, and the automaton stays in $p$. State $q$ is favourable but cannot be reached. So $L(A_1)=\\{\\varepsilon\\}$. In $A_2$ the word $ba$ leads from $s$ to $q$ and back to $s$, so $ba\\in L(A_2)$. In $A_3$ every nonempty word ends in $p$ or $q$, as no arrow enters $s$, and neither is favourable. So $L(A_3)=\\{\\varepsilon\\}$. In $A_4$ there is no favourable state, so $L(A_4)=\\emptyset$. A DFA with one state treats all words in the same way, so it cannot accept $\\varepsilon$ and reject $a$.",
+      "optionFeedback": {
+        "a1": "True. After the first character $A_1$ is in $p$ and stays there. The other favourable state $q$ can never be reached from $s$, so it does not matter.",
+        "a2": "False. $A_2$ can return to its favourable initial state. For example, it accepts $ba$, with computation $s,q,s$.",
+        "a3": "True. The word $\\varepsilon$ is accepted because $s$ is favourable. No arrow leads back to $s$, so every other word ends in $p$ or $q$ and is rejected.",
+        "a4": "False. $A_4$ has no favourable state, so it does not accept any word, not even $\\varepsilon$. Its language is $\\emptyset$, which is different from $\\{\\varepsilon\\}$.",
+        "one_state": "False. With only one state, both arrows are loops, so every word ends in the same state as $\\varepsilon$. Such a DFA accepts either all words or none."
+      },
+      "commonTraps": [
+        "Confusing $\\emptyset$, the language with no words, with $\\{\\varepsilon\\}$, the language with one word.",
+        "Rejecting $A_1$ because of its second favourable state, without checking whether that state can be reached.",
+        "Checking only words of length one. $A_2$ rejects both $a$ and $b$, but accepts $ba$."
+      ]
+    },
+    {
+      "slotId": "mock_04_W09",
+      "week": "Week 9",
+      "topic": "prefix and suffix design",
+      "marks": 10,
+      "promptLatex": "Let $L$ be the language of all words over the alphabet $\\{a,b\\}$ that have $ab$ as a prefix and $ba$ as a suffix. For example, $aba\\in L$. Select all finite automata in the diagram whose language is $L$.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 820 540\" role=\"img\" aria-labelledby=\"mock_04_W09_title mock_04_W09_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_04_W09_title\">Four candidate finite automata</title><desc id=\"mock_04_W09_desc\">Initial state is s and the only favourable state is t in each automaton. All four have s to p on a and p to q on b. Automaton 1: q loops on a and b, q to r on b, r to t on a. Automaton 2: q loops on b, q to t on a, t to q on b, t loops on a. Automaton 3: q loops on b, q to t on a, t to q on b, t to u on a, u loops on a, u to q on b. Automaton 4: q loops on a and b, q to r on b, r to t on a, and also p to r on b.</desc><defs><marker id=\"mock_04_W09_arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#111827\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"820\" height=\"540\" fill=\"#ffffff\"/><rect x=\"10\" y=\"10\" width=\"390\" height=\"255\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><line x1=\"21.0\" y1=\"105.0\" x2=\"53.0\" y2=\"105.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><line x1=\"97.2\" y1=\"105.0\" x2=\"156.8\" y2=\"105.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><line x1=\"201.2\" y1=\"105.0\" x2=\"271.8\" y2=\"105.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><path d=\"M 314.0 95.0 C 349.0 81.0, 349.0 129.0, 316.0 116.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><line x1=\"295.0\" y1=\"126.2\" x2=\"295.0\" y2=\"191.8\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><line x1=\"273.8\" y1=\"215.0\" x2=\"203.2\" y2=\"215.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><rect x=\"420\" y=\"10\" width=\"390\" height=\"255\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><line x1=\"431.0\" y1=\"105.0\" x2=\"463.0\" y2=\"105.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><line x1=\"507.2\" y1=\"105.0\" x2=\"567.0\" y2=\"105.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><line x1=\"611.0\" y1=\"105.0\" x2=\"682.0\" y2=\"105.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><path d=\"M 724.0 95.0 C 759.0 81.0, 759.0 129.0, 726.0 116.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><line x1=\"712.0\" y1=\"124.8\" x2=\"712.0\" y2=\"193.2\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><line x1=\"698.0\" y1=\"195.2\" x2=\"698.0\" y2=\"126.8\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><path d=\"M 724.0 205.0 C 759.0 191.0, 759.0 239.0, 726.0 226.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><rect x=\"10\" y=\"275\" width=\"390\" height=\"255\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><line x1=\"21.0\" y1=\"370.0\" x2=\"53.0\" y2=\"370.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><line x1=\"97.2\" y1=\"370.0\" x2=\"156.8\" y2=\"370.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><line x1=\"201.2\" y1=\"370.0\" x2=\"271.8\" y2=\"370.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><path d=\"M 314.0 360.0 C 349.0 346.0, 349.0 394.0, 316.0 381.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><line x1=\"302.0\" y1=\"389.8\" x2=\"302.0\" y2=\"458.2\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><line x1=\"288.0\" y1=\"460.2\" x2=\"288.0\" y2=\"391.8\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><line x1=\"273.8\" y1=\"480.0\" x2=\"203.2\" y2=\"480.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><path d=\"M 161.0 490.0 C 126.0 504.0, 126.0 456.0, 159.0 469.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><line x1=\"195.3\" y1=\"465.3\" x2=\"278.2\" y2=\"386.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><rect x=\"420\" y=\"275\" width=\"390\" height=\"255\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><line x1=\"431.0\" y1=\"370.0\" x2=\"463.0\" y2=\"370.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><line x1=\"507.2\" y1=\"370.0\" x2=\"567.0\" y2=\"370.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><line x1=\"611.0\" y1=\"370.0\" x2=\"682.0\" y2=\"370.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><path d=\"M 724.0 360.0 C 759.0 346.0, 759.0 394.0, 726.0 381.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><line x1=\"705.0\" y1=\"391.2\" x2=\"705.0\" y2=\"456.8\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><line x1=\"684.0\" y1=\"480.0\" x2=\"613.0\" y2=\"480.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><line x1=\"605.3\" y1=\"384.7\" x2=\"688.2\" y2=\"464.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W09_arrow)\"/><text x=\"24\" y=\"36\" font-size=\"17\" text-anchor=\"start\" font-weight=\"bold\">Automaton 1</text><text x=\"127\" y=\"97\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"236.5\" y=\"97\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"367\" y=\"110\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a, b</text><text x=\"308\" y=\"164\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"238.5\" y=\"207\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><circle cx=\"295\" cy=\"215\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"295\" y=\"221\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">r</text><circle cx=\"180\" cy=\"215\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"215\" r=\"16\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"180\" y=\"221\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">t</text><circle cx=\"76\" cy=\"105\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"76\" y=\"111\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">s</text><circle cx=\"180\" cy=\"105\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"180\" y=\"111\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"295\" cy=\"105\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"295\" y=\"111\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">q</text><text x=\"434\" y=\"36\" font-size=\"17\" text-anchor=\"start\" font-weight=\"bold\">Automaton 2</text><text x=\"537.1\" y=\"97\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"646.5\" y=\"97\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"762\" y=\"110\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"725\" y=\"164\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"685\" y=\"166\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"762\" y=\"220\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><circle cx=\"705\" cy=\"215\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"705\" cy=\"215\" r=\"16\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"705\" y=\"221\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">t</text><circle cx=\"486\" cy=\"105\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"486\" y=\"111\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">s</text><circle cx=\"590\" cy=\"105\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"590\" y=\"111\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"705\" cy=\"105\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"705\" y=\"111\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">q</text><text x=\"24\" y=\"301\" font-size=\"17\" text-anchor=\"start\" font-weight=\"bold\">Automaton 3</text><text x=\"127\" y=\"362\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"236.5\" y=\"362\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"352\" y=\"375\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"315\" y=\"429\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"275\" y=\"431\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"238.5\" y=\"472\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"123\" y=\"485\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"227.8\" y=\"421.3\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><circle cx=\"180\" cy=\"480\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"180\" y=\"486\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">u</text><circle cx=\"295\" cy=\"480\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"480\" r=\"16\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"295\" y=\"486\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">t</text><circle cx=\"76\" cy=\"370\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"76\" y=\"376\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">s</text><circle cx=\"180\" cy=\"370\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"180\" y=\"376\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"295\" cy=\"370\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"295\" y=\"376\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">q</text><text x=\"434\" y=\"301\" font-size=\"17\" text-anchor=\"start\" font-weight=\"bold\">Automaton 4</text><text x=\"537.1\" y=\"362\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"646.5\" y=\"362\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"777\" y=\"375\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a, b</text><text x=\"718\" y=\"429\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"648.5\" y=\"472\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"637.8\" y=\"438.7\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><circle cx=\"705\" cy=\"480\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"705\" y=\"486\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">r</text><circle cx=\"590\" cy=\"480\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"590\" cy=\"480\" r=\"16\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"590\" y=\"486\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">t</text><circle cx=\"486\" cy=\"370\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"486\" y=\"376\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">s</text><circle cx=\"590\" cy=\"370\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"590\" y=\"376\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"705\" cy=\"370\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"705\" y=\"376\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">q</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "automaton_1",
+          "labelLatex": "Automaton $1$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "automaton_2",
+          "labelLatex": "Automaton $2$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "automaton_3",
+          "labelLatex": "Automaton $3$",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "automaton_4",
+          "labelLatex": "Automaton $4$",
+          "isCorrect": true,
+          "weight": 5
+        }
+      ],
+      "solutionLatex": "The prefix $ab$ and the suffix $ba$ may overlap: in $aba$ they share the middle $b$. So $L$ consists of $aba$ and of all words $ab\\,w\\,ba$, where $w$ is any word over $\\{a,b\\}$. Automaton $1$ accepts exactly the words $ab\\,w\\,ba$, so it misses $aba$. Automaton $4$ is the same with an additional $b$-arrow from $p$ to $r$. This adds only the word $aba$, so its language is $L$. Automaton $3$ remembers the end of the word after reading $ab$: it is in $q$ if the last character is $b$, in $t$ if the last two are $ba$, and in $u$ if the last two are $aa$. Only $t$ is favourable, so its language is $L$. In Automaton $2$ reading another $a$ in $t$ does not leave $t$, so it accepts $abaa$, which is not in $L$.",
+      "optionFeedback": {
+        "automaton_1": "False. It rejects $aba$, as every accepted word must have at least two more characters after the prefix $ab$.",
+        "automaton_2": "False. It accepts $abaa$, with computation $s,p,q,t,t$, but $abaa$ does not have $ba$ as a suffix.",
+        "automaton_3": "True. After the prefix $ab$, state $q$ means that the last character is $b$, state $t$ means that the word ends with $ba$, and state $u$ means that it ends with $aa$.",
+        "automaton_4": "True. The extra choice at $p$, going directly to $r$ on $b$, covers $aba$, where the prefix and the suffix share the character $b$. The path through $q$ covers all longer words of $L$."
+      },
+      "commonTraps": [
+        "Assuming that the prefix and the suffix cannot overlap, and so missing the word $aba$.",
+        "Forgetting that $ba$ must be at the very end. Reading one more $a$ destroys this suffix.",
+        "Rejecting an automaton because it can get stuck or because it has a choice. It is enough that some computation accepts each word of $L$, and that none accepts any other word."
+      ]
+    },
+    {
+      "slotId": "mock_04_W10",
+      "week": "Week 10",
+      "topic": "star return jumps",
+      "marks": 10,
+      "promptLatex": "Let $R=b^*a(\\varepsilon\\cup b)$. The diagram shows an automaton $A_R$ with $L(A_R)=\\text{Language\\_of}(R)$. A student applied the step of Thompson’s construction for $R^*$ to $A_R$ and obtained the automaton $B$, but made a mistake. Select all true statements below.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 420\" role=\"img\" aria-labelledby=\"mock_04_W10_title mock_04_W10_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_04_W10_title\">Automaton A_R and the automaton B</title><desc id=\"mock_04_W10_desc\">Favourable states have double circles. A_R: initial state p, loop at p on b, p to q on a, q to r on b, favourable q and r. B: new initial state s, epsilon-jump s to p, loop at p on b, p to q on a, q to r on b, epsilon-jump q to s, the only favourable state is s.</desc><defs><marker id=\"mock_04_W10_arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#111827\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"620\" height=\"420\" fill=\"#ffffff\"/><rect x=\"10\" y=\"10\" width=\"600\" height=\"160\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><rect x=\"10\" y=\"185\" width=\"600\" height=\"225\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><path d=\"M 240.0 91.0 C 226.0 56.0, 274.0 56.0, 261.0 89.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W10_arrow)\"/><line x1=\"271.2\" y1=\"110.0\" x2=\"366.8\" y2=\"110.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W10_arrow)\"/><line x1=\"411.2\" y1=\"110.0\" x2=\"506.8\" y2=\"110.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W10_arrow)\"/><line x1=\"195.0\" y1=\"110.0\" x2=\"227.0\" y2=\"110.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W10_arrow)\"/><path d=\"M 240.0 276.0 C 226.0 241.0, 274.0 241.0, 261.0 274.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W10_arrow)\"/><line x1=\"271.2\" y1=\"295.0\" x2=\"366.8\" y2=\"295.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W10_arrow)\"/><line x1=\"411.2\" y1=\"295.0\" x2=\"506.8\" y2=\"295.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W10_arrow)\"/><line x1=\"55.0\" y1=\"295.0\" x2=\"87.0\" y2=\"295.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W10_arrow)\"/><line x1=\"131.2\" y1=\"295.0\" x2=\"226.8\" y2=\"295.0\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W10_arrow)\"/><path d=\"M 382.0 315.0 Q 250.0 420.0 120.0 316.0\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_04_W10_arrow)\"/><text x=\"24\" y=\"36\" font-size=\"17\" text-anchor=\"start\" font-weight=\"bold\"><tspan font-style=\"italic\">A</tspan><tspan font-size=\"12\" font-style=\"italic\" dy=\"5\">R</tspan></text><text x=\"24\" y=\"211\" font-size=\"17\" text-anchor=\"start\" font-weight=\"bold\">B</text><text x=\"250\" y=\"54\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"319\" y=\"102\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"459\" y=\"102\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><circle cx=\"250\" cy=\"110\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"250\" y=\"116\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"390\" cy=\"110\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"390\" cy=\"110\" r=\"16\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"390\" y=\"116\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">q</text><circle cx=\"530\" cy=\"110\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"530\" cy=\"110\" r=\"16\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"530\" y=\"116\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">r</text><text x=\"250\" y=\"239\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"319\" y=\"287\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"459\" y=\"287\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"179\" y=\"287\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">ε</text><text x=\"250\" y=\"387\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">ε</text><circle cx=\"110\" cy=\"295\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"295\" r=\"16\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"110\" y=\"301\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">s</text><circle cx=\"250\" cy=\"295\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"250\" y=\"301\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"390\" cy=\"295\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"390\" y=\"301\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">q</text><circle cx=\"530\" cy=\"295\" r=\"21\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"530\" y=\"301\" font-size=\"18\" text-anchor=\"middle\" font-style=\"italic\">r</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "three_jumps",
+          "labelLatex": "The correct result of this step has exactly three $\\varepsilon$-jumps.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "keep_favourable",
+          "labelLatex": "In the correct result of this step, $q$ and $r$ are still favourable.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "add_r_s",
+          "labelLatex": "If we add an $\\varepsilon$-jump from $r$ to $s$ to $B$ and change nothing else, then we obtain the correct result.",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "contains_r",
+          "labelLatex": "$B$ accepts every word in $\\text{Language\\_of}(R)$.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "language_b",
+          "labelLatex": "$L(B)=\\text{Language\\_of}((b^*a)^*)$",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "In the step for $R^*$ we create a new state $s$, make it both initial and favourable, and connect it with an $\\varepsilon$-jump to the initial state $p$ of $A_R$. The favourable states $q$ and $r$ of $A_R$ are no longer favourable, but each of them is connected with an $\\varepsilon$-jump to $s$. So the correct result has $1+2=3$ jumps, and the only mistake in $B$ is that the jump from $r$ to $s$ is missing. In $B$ the automaton gets stuck in $r$, and $r$ is not favourable. So $r$ is useless, and every accepted word is built from rounds $s,p,\\ldots,p,q,s$ that read a word of the form $b^na$. This gives $L(B)=\\text{Language\\_of}((b^*a)^*)$. For example, $ab$ is in $\\text{Language\\_of}(R)$ but not in $L(B)$.",
+      "optionFeedback": {
+        "three_jumps": "True. There is one jump from the new state $s$ to $p$, and one jump back to $s$ from each of the two states $q$ and $r$ that are favourable in $A_R$.",
+        "keep_favourable": "False. The favourable states of $A_R$ are no longer favourable in the result. The new state $s$ is the only favourable state.",
+        "add_r_s": "True. The new state, the jump from $s$ to $p$, the jump from $q$ to $s$ and the favourable states are all right in $B$. Only the jump from $r$ is missing.",
+        "contains_r": "False. The word $ab$ is in $\\text{Language\\_of}(R)$, but $B$ rejects it: after $ab$ it is either in $r$, where it is not favourable, or in $p$, after jumping back and reading $b$ there.",
+        "language_b": "True. No accepting computation of $B$ can enter $r$, as there is no way out of it. Each round from $s$ back to $s$ reads some $b$’s and then one $a$."
+      },
+      "commonTraps": [
+        "Adding a return jump from only one favourable state. Every favourable state of $A_R$ needs its own.",
+        "Leaving the old favourable states favourable. Only the new state is favourable.",
+        "Thinking that $B$ accepts $ab$ because $A_R$ does. In $B$ state $r$ is not favourable."
+      ]
+    }
+  ]
+}

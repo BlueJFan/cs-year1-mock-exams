@@ -1,0 +1,678 @@
+{
+  "examId": "mock_07",
+  "title": "Foundations of Computing: Mock Exam 07",
+  "subtitle": "Full-module practice paper covering Weeks 1–11 and Reading Week",
+  "totalMarks": 100,
+  "questionCount": 10,
+  "pages": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  ],
+  "weeksCovered": [
+    "Week 1",
+    "Week 2",
+    "Week 3",
+    "Week 4",
+    "Week 5",
+    "Week 6",
+    "Week 7",
+    "Week 8",
+    "Week 9",
+    "Week 10",
+    "Week 11",
+    "Reading Week"
+  ],
+  "timeLimitMinutes": 120,
+  "questions": [
+    {
+      "slotId": "mock_07_W10",
+      "week": "Week 10",
+      "topic": "concatenation links",
+      "marks": 10,
+      "promptLatex": "Let $R=(ab)^*(\\varepsilon\\cup a)$ and $Z=ba^*$. The diagram shows two automata $A_R$ and $A_Z$ with $L(A_R)=\\text{Language\\_of}(R)$ and $L(A_Z)=\\text{Language\\_of}(Z)$. We build a new NFA from them: we keep all states and arrows of both automata, take $p$ as the only initial state, and then make the changes described in one of the options below. Select all options for which the language of the new NFA is $\\text{Language\\_of}(RZ)$.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 190\" role=\"img\" aria-labelledby=\"mock_07_W10_title mock_07_W10_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_07_W10_title\">The automata for R and Z</title><desc id=\"mock_07_W10_desc\">Favourable states have double circles. A_R: initial state p, p to q on a, q to p on b, favourable p and q. A_Z: initial state r, r to t on b, loop at t on a, favourable t.</desc><defs><marker id=\"mock_07_W10_arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#111827\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"680\" height=\"190\" fill=\"#ffffff\"/><rect x=\"350\" y=\"10\" width=\"320\" height=\"170\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><rect x=\"10\" y=\"10\" width=\"320\" height=\"170\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><line x1=\"130.9\" y1=\"108\" x2=\"237.1\" y2=\"108\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_07_W10_arrow)\"/><line x1=\"239.1\" y1=\"122\" x2=\"132.9\" y2=\"122\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_07_W10_arrow)\"/><line x1=\"472\" y1=\"115\" x2=\"576\" y2=\"115\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_07_W10_arrow)\"/><path d=\"M 589 96 C 573 57, 627 57, 612 94\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_07_W10_arrow)\"/><line x1=\"52\" y1=\"115\" x2=\"86\" y2=\"115\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_07_W10_arrow)\"/><line x1=\"392\" y1=\"115\" x2=\"426\" y2=\"115\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_07_W10_arrow)\"/><text x=\"24\" y=\"37\" font-size=\"18\" text-anchor=\"start\" font-weight=\"bold\"><tspan font-style=\"italic\">A</tspan><tspan font-size=\"13\" font-style=\"italic\" dy=\"5\">R</tspan></text><text x=\"364\" y=\"37\" font-size=\"18\" text-anchor=\"start\" font-weight=\"bold\"><tspan font-style=\"italic\">A</tspan><tspan font-size=\"13\" font-style=\"italic\" dy=\"5\">Z</tspan></text><text x=\"185\" y=\"102\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"185\" y=\"142\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"525\" y=\"107\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"600\" y=\"60\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><circle cx=\"110\" cy=\"115\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"115\" r=\"17\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"110\" y=\"121\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"260\" cy=\"115\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"260\" cy=\"115\" r=\"17\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"260\" y=\"121\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">q</text><circle cx=\"450\" cy=\"115\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"450\" y=\"121\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">r</text><circle cx=\"600\" cy=\"115\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"600\" cy=\"115\" r=\"17\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"600\" y=\"121\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">t</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "only_q",
+          "labelLatex": "Add the $\\varepsilon$-jump $q\\xrightarrow{\\varepsilon}r$. The only favourable state is $t$.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "both",
+          "labelLatex": "Add the $\\varepsilon$-jumps $p\\xrightarrow{\\varepsilon}r$ and $q\\xrightarrow{\\varepsilon}r$. The only favourable state is $t$.",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "keep_fav",
+          "labelLatex": "Add the $\\varepsilon$-jumps $p\\xrightarrow{\\varepsilon}r$ and $q\\xrightarrow{\\varepsilon}r$. The favourable states are $p,q$ and $t$.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "direct",
+          "labelLatex": "Add the arrows $p\\xrightarrow{b}t$ and $q\\xrightarrow{b}t$. The only favourable state is $t$.",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "only_p",
+          "labelLatex": "Add the $\\varepsilon$-jump $p\\xrightarrow{\\varepsilon}r$. The only favourable state is $t$.",
+          "isCorrect": false,
+          "weight": -5
+        }
+      ],
+      "solutionLatex": "A word is in the language of $RZ$ if it is a word $u$ that follows $R$, followed by a word $w$ that follows $Z$. After reading $u$, the automaton $A_R$ may be in $p$ or in $q$, so from both of these we must be able to continue with $A_Z$. This is what the two $\\varepsilon$-jumps to $r$ do. The states $p$ and $q$ must not remain favourable, otherwise words of $R$ alone, say $\\varepsilon$, would be accepted. As $A_Z$ has to start with $r\\xrightarrow{b}t$, we may skip $r$ and go directly from $p$ and from $q$ to $t$ by reading $b$. This is not the construction from the lectures, but the language is the same. If the jump from $p$ is missing then $b$ is lost, and if the jump from $q$ is missing then $ab$ is lost.",
+      "optionFeedback": {
+        "only_q": "False. The word $b$ is in the language of $RZ$, because $\\varepsilon$ is in the language of $R$. The new NFA cannot accept $b$, as it cannot leave $p$ without reading $a$.",
+        "both": "True. This is exactly the construction from the lectures: every favourable state of $A_R$ is connected to the initial state of $A_Z$ and is not favourable any more.",
+        "keep_fav": "False. This NFA accepts $\\varepsilon$, but every word in the language of $RZ$ contains at least one $b$ coming from $Z$.",
+        "direct": "True. The only arrow from $r$ is $r\\xrightarrow{b}t$. So jumping to $r$ and then reading $b$ has the same effect as reading $b$ on one of the new arrows.",
+        "only_p": "False. The word $ab$ is in the language of $RZ$, with $a$ from $R$ and $b$ from $Z$. In the new NFA, reading $ab$ can only lead to $p$ or, by the jump, to $r$, and neither is favourable."
+      },
+      "commonTraps": [
+        "Connecting only one of the two favourable states of $A_R$ to $A_Z$.",
+        "Leaving the favourable states of $A_R$ favourable.",
+        "Rejecting an automaton only because it differs from the one given by the construction. Different automata can have the same language."
+      ]
+    },
+    {
+      "slotId": "mock_07_W01",
+      "week": "Week 1",
+      "topic": "Duplicate listings",
+      "marks": 10,
+      "promptLatex": "Let $$A=\\bigl\\{(2,3),\\ \\{3,2\\},\\ 2,\\ (3,2),\\ \\{2,3,3\\},\\ \\{2,2\\}\\bigr\\}.$$ Select all true statements about $A$.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "five",
+          "labelLatex": "$A$ has exactly $5$ elements.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "singletons",
+          "labelLatex": "$\\bigl\\{\\{2,2\\},\\{2\\},2\\bigr\\}\\subseteq A$",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "one_element",
+          "labelLatex": "$\\bigl\\{\\{2,3\\},\\{3,2\\},\\{2,3,3\\}\\bigr\\}$ is a one-element set, and it is in $P(A)$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "two_three",
+          "labelLatex": "$\\{2,3\\}\\subseteq A$",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "pairs_merged",
+          "labelLatex": "$A=\\bigl\\{2,\\{2\\},\\{2,3\\},(2,3)\\bigr\\}$",
+          "isCorrect": false,
+          "weight": -5
+        }
+      ],
+      "solutionLatex": "In sets neither the order nor repetitions matter, so $\\{3,2\\}=\\{2,3,3\\}=\\{2,3\\}$ and $\\{2,2\\}=\\{2\\}$. In ordered pairs the order does matter, so $(2,3)\\ne(3,2)$. Therefore $$A=\\bigl\\{2,\\ \\{2\\},\\ \\{2,3\\},\\ (2,3),\\ (3,2)\\bigr\\},$$ which has $5$ elements. The number $3$ on its own is not an element of $A$, so $\\{2,3\\}$ is an element of $A$ but not a subset of it. The set $\\{\\{2,2\\},\\{2\\},2\\}$ is $\\{\\{2\\},2\\}$, a subset of $A$. Finally, $\\{\\{2,3\\},\\{3,2\\},\\{2,3,3\\}\\}=\\{\\{2,3\\}\\}$ is a one-element subset of $A$, so it is in $P(A)$.",
+      "optionFeedback": {
+        "five": "True. The six listed items give five different elements, because only $\\{3,2\\}$ and $\\{2,3,3\\}$ are the same.",
+        "two_three": "False. This would need both $2\\in A$ and $3\\in A$, but $3\\notin A$. It is true that $\\{2,3\\}\\in A$.",
+        "singletons": "True. As $\\{2,2\\}=\\{2\\}$, the set on the left is $\\{\\{2\\},2\\}$, and both $\\{2\\}$ and $2$ are in $A$.",
+        "pairs_merged": "False. The ordered pair $(3,2)$ is missing. It is different from $(2,3)$, because order matters in ordered pairs.",
+        "one_element": "True. The set is $\\{\\{2,3\\}\\}$. As $\\{2,3\\}\\in A$, it is a subset of $A$."
+      },
+      "commonTraps": [
+        "Treating $(2,3)$ and $(3,2)$ as the same, as if they were sets.",
+        "Confusing $\\{2,3\\}\\in A$ with $\\{2,3\\}\\subseteq A$.",
+        "Counting the listed items without simplifying them first."
+      ]
+    },
+    {
+      "slotId": "mock_07_W02",
+      "week": "Week 2",
+      "topic": "incomparable Hasse pairs",
+      "marks": 10,
+      "promptLatex": "Consider the following Hasse diagram of a partial order $R$ on the set $\\{a,b,c,d,e,f,g\\}$. Two different elements $x$ and $y$ are called incomparable if neither $(x,y)\\in R$ nor $(y,x)\\in R$. Select all true statements.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 345\" role=\"img\" aria-labelledby=\"mock_07_W02_title mock_07_W02_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_07_W02_title\">Hasse diagram of the partial order R</title><desc id=\"mock_07_W02_desc\">Seven elements. Covering pairs, lower element first: a below c, a below d, b below d, c below e, d below e, d below f, e below g.</desc><rect x=\"0\" y=\"0\" width=\"400\" height=\"345\" fill=\"#ffffff\"/><line x1=\"150\" y1=\"310\" x2=\"80\" y2=\"215\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"150\" y1=\"310\" x2=\"230\" y2=\"215\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"310\" y1=\"310\" x2=\"230\" y2=\"215\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"80\" y1=\"215\" x2=\"150\" y2=\"120\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"230\" y1=\"215\" x2=\"150\" y2=\"120\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"230\" y1=\"215\" x2=\"310\" y2=\"120\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"150\" y1=\"120\" x2=\"150\" y2=\"35\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"310\" r=\"5.5\" fill=\"#111827\"/><text x=\"132\" y=\"320\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">a</text><circle cx=\"310\" cy=\"310\" r=\"5.5\" fill=\"#111827\"/><text x=\"328\" y=\"320\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">b</text><circle cx=\"80\" cy=\"215\" r=\"5.5\" fill=\"#111827\"/><text x=\"62\" y=\"221\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">c</text><circle cx=\"230\" cy=\"215\" r=\"5.5\" fill=\"#111827\"/><text x=\"250\" y=\"223\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">d</text><circle cx=\"150\" cy=\"120\" r=\"5.5\" fill=\"#111827\"/><text x=\"130\" y=\"126\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">e</text><circle cx=\"310\" cy=\"120\" r=\"5.5\" fill=\"#111827\"/><text x=\"328\" y=\"126\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">f</text><circle cx=\"150\" cy=\"35\" r=\"5.5\" fill=\"#111827\"/><text x=\"132\" y=\"41\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">g</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "add_cd",
+          "labelLatex": "$R\\cup\\{(c,d)\\}$ is a partial order.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "c_three",
+          "labelLatex": "There are exactly three elements that are incomparable to $c$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "antichain",
+          "labelLatex": "There are three different elements such that any two of them are incomparable.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "add_fg",
+          "labelLatex": "$R\\cup\\{(f,g)\\}$ is a partial order.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "six",
+          "labelLatex": "There are exactly six sets $\\{x,y\\}$ such that $x$ and $y$ are different and incomparable.",
+          "isCorrect": true,
+          "weight": 4
+        }
+      ],
+      "solutionLatex": "Follow the lines upwards. Above $a$ there are $c,d,e,f,g$. Above $b$ there are $d,e,f,g$. Above $c$ there are $e,g$. Above $d$ there are $e,f,g$. Above $e$ there is $g$. So $5+4+2+3+1=15$ of the $\\binom72=21$ two-element sets are comparable, and $6$ are not: $$\\{a,b\\},\\ \\{b,c\\},\\ \\{c,d\\},\\ \\{c,f\\},\\ \\{e,f\\},\\ \\{f,g\\}.$$ Three of these contain $c$. Three pairwise incomparable elements would give three of these sets on just three elements, but there are no such three. If $(f,g)$ is added, then the only new chains go from $a$, $b$ or $d$ through $f$ to $g$, and $(a,g),(b,g),(d,g)$ are already in $R$. If $(c,d)$ is added, then the chain from $c$ through $d$ to $f$ needs $(c,f)$, which is missing.",
+      "optionFeedback": {
+        "add_cd": "False. As $(d,f)\\in R$, transitivity would also need $(c,f)$, which is not in $R$.",
+        "c_three": "True. These are $b$, $d$ and $f$. The elements $a,e,g$ are comparable to $c$.",
+        "antichain": "False. The six incomparable pairs are $a,b$; $b,c$; $c,d$; $c,f$; $e,f$; $f,g$. No three elements have all their pairs in this list.",
+        "add_fg": "True. The elements below $f$ are $a$, $b$ and $d$, and all of these are already below $g$. There is nothing above $g$, so transitivity is kept.",
+        "six": "True. They are $\\{a,b\\},\\{b,c\\},\\{c,d\\},\\{c,f\\},\\{e,f\\}$ and $\\{f,g\\}$."
+      },
+      "commonTraps": [
+        "Treating elements as incomparable because there is no direct line between them. For example, $(a,g)\\in R$ by transitivity.",
+        "Treating elements at different heights as comparable. For example, $c$ and $f$ are incomparable.",
+        "Checking antisymmetry only, and not transitivity, when a new pair is added."
+      ]
+    },
+    {
+      "slotId": "mock_07_W03",
+      "week": "Week 3",
+      "topic": "finite injections",
+      "marks": 10,
+      "promptLatex": "How many one-to-one functions $f:\\{1,2,3,4\\}\\to\\{1,2,3,4,5,6,7\\}$ are there such that $f(1)+f(2)$ is even?",
+      "diagramSvg": null,
+      "inputType": "numeric",
+      "correctInteger": 360,
+      "tolerance": 0,
+      "formatHint": "Enter a whole number, using digits only.",
+      "solutionLatex": "The sum $f(1)+f(2)$ is even if $f(1)$ and $f(2)$ are both even or both odd. There are $3$ even numbers, $2,4,6$, and $4$ odd numbers, $1,3,5,7$, in the codomain. As $f$ is one-to-one, $f(1)$ and $f(2)$ are different. Both even: $3\\cdot2=6$ ways. Both odd: $4\\cdot3=12$ ways. So there are $6+12=18$ ways to choose $f(1)$ and $f(2)$. In each case $f(3)$ can be any of the remaining $5$ numbers, and then $f(4)$ any of the remaining $4$. Altogether $$(3\\cdot2+4\\cdot3)\\cdot5\\cdot4=18\\cdot20=360.$$",
+      "optionFeedback": {
+        "answer": "The answer is $360=18\\cdot20$. If you obtained $500$, you allowed $f(1)=f(2)$. If you obtained $180$, you ignored that swapping the values $f(1)$ and $f(2)$ gives a different function. The number $840=7\\cdot6\\cdot5\\cdot4$ counts all one-to-one functions."
+      },
+      "commonTraps": [
+        "Allowing $f(1)=f(2)$, which gives $9+16=25$ choices instead of $18$.",
+        "Counting unordered choices $\\binom32+\\binom42=9$ for $f(1)$ and $f(2)$.",
+        "Leaving out one of the two cases, both even or both odd."
+      ]
+    },
+    {
+      "slotId": "mock_07_W04",
+      "week": "Week 4",
+      "topic": "three-set survey",
+      "marks": 10,
+      "promptLatex": "In a survey, $100$ residents were asked which of bus, train and bicycle they use for travelling to work. The result is that $52$ of them use the bus, $41$ use the train and $33$ use a bicycle. Moreover, $17$ use both bus and train, $14$ use both bus and bicycle, and $11$ use both train and bicycle. (Those who use all three are included in each of these numbers.) There are $9$ residents who use none of the three. How many residents use exactly one of the three?",
+      "diagramSvg": null,
+      "inputType": "numeric",
+      "correctInteger": 63,
+      "tolerance": 0,
+      "formatHint": "Enter a whole number, using digits only.",
+      "solutionLatex": "Let $B$, $T$ and $C$ be the sets of those who use the bus, the train and a bicycle. Then $\\lvert B\\cup T\\cup C\\rvert=100-9=91$. By the inclusion-exclusion principle, $$91=52+41+33-17-14-11+\\lvert B\\cap T\\cap C\\rvert=84+\\lvert B\\cap T\\cap C\\rvert,$$ so $7$ residents use all three. Exactly two are used by $(17-7)+(14-7)+(11-7)=10+7+4=21$ residents. So exactly one is used by $91-21-7=63$. Check: only the bus $52-10-7-7=28$, only the train $41-10-4-7=20$, only a bicycle $33-7-4-7=15$, and $28+20+15=63$.",
+      "optionFeedback": {
+        "answer": "The answer is $63=91-21-7$. If you obtained $42$, you subtracted $17+14+11$ and $7$ from $91$ and so treated the pairwise numbers as “exactly two”. If you obtained $72$, you forgot to take away the $9$ residents who use none of the three."
+      },
+      "commonTraps": [
+        "Treating the $17$ who use both bus and train as those who use only these two.",
+        "Forgetting that $9$ residents use none of the three, so that the union has $91$ elements and not $100$.",
+        "Stopping at the number $7$ of those who use all three."
+      ]
+    },
+    {
+      "slotId": "mock_07_W05",
+      "week": "Week 5",
+      "topic": "filter likelihoods",
+      "marks": 10,
+      "promptLatex": "A Bayesian spam filter is trained on a set of $400$ spam messages and $1600$ messages that are not spam. The word “voucher” appears in $120$ of the spam messages and in $80$ of the messages that are not spam. Let $S$ be the event that an incoming message is spam, and let $V$ be the event that it contains the word “voucher”. The filter estimates $p(V\\mid S)$ and $p(V\\mid\\overline S)$ from the training set. Select all true statements below.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "joint_counts",
+          "labelLatex": "If we assume $p(S)=\\frac12$, then $p(S\\mid V)=\\frac35$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "equal_prior",
+          "labelLatex": "If we assume $p(S)=\\frac12$, then $p(S\\mid V)=\\frac67$.",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "fifth_prior",
+          "labelLatex": "If we assume $p(S)=\\frac15$, then $p(S\\mid V)=\\frac35$.",
+          "isCorrect": true,
+          "weight": 5
+        },
+        {
+          "id": "no_word",
+          "labelLatex": "If we assume $p(S)=\\frac12$, then $p(\\overline S\\mid\\overline V)=\\frac17$.",
+          "isCorrect": false,
+          "weight": -10
+        }
+      ],
+      "solutionLatex": "From the training set, $$p(V\\mid S)=\\frac{120}{400}=0.3\\qquad\\text{and}\\qquad p(V\\mid\\overline S)=\\frac{80}{1600}=0.05.$$ By Bayes' theorem, $$p(S\\mid V)=\\frac{p(V\\mid S)p(S)}{p(V\\mid S)p(S)+p(V\\mid\\overline S)p(\\overline S)}.$$ If $p(S)=p(\\overline S)=\\frac12$, then this is $\\frac{0.3}{0.3+0.05}=\\frac67$. If $p(S)=\\frac15$ and $p(\\overline S)=\\frac45$, then it is $\\frac{0.06}{0.06+0.04}=\\frac35$. For a message without the word, $p(\\overline V\\mid\\overline S)=0.95$ and $p(\\overline V\\mid S)=0.7$. So for $p(S)=\\frac12$ we have $p(\\overline S\\mid\\overline V)=\\frac{0.95}{0.95+0.7}=\\frac{19}{33}$.",
+      "optionFeedback": {
+        "joint_counts": "False. The fraction $\\frac{120}{120+80}=\\frac35$ uses the numbers of messages directly, as if the proportion of spam were the same as in the training set. With $p(S)=\\frac12$ the result is $\\frac67$.",
+        "equal_prior": "True. $\\frac{0.3\\cdot0.5}{0.3\\cdot0.5+0.05\\cdot0.5}=\\frac{0.3}{0.35}=\\frac67$.",
+        "fifth_prior": "True. $\\frac{0.3\\cdot0.2}{0.3\\cdot0.2+0.05\\cdot0.8}=\\frac{0.06}{0.1}=\\frac35$.",
+        "no_word": "False. $\\frac17$ is $p(\\overline S\\mid V)$. Without the word we get $\\frac{0.95\\cdot0.5}{0.95\\cdot0.5+0.7\\cdot0.5}=\\frac{0.95}{1.65}=\\frac{19}{33}$."
+      },
+      "commonTraps": [
+        "Comparing the numbers $120$ and $80$ directly. The two parts of the training set have different sizes.",
+        "Leaving out $p(S)$ and $p(\\overline S)$ when they are not equal.",
+        "Taking $1-p(S\\mid V)$ for $p(\\overline S\\mid\\overline V)$. The complement is $p(\\overline S\\mid V)$."
+      ]
+    },
+    {
+      "slotId": "mock_07_W06",
+      "week": "Week 6",
+      "topic": "Repeated-edge audit",
+      "marks": 10,
+      "promptLatex": "Consider the following graph $G$ with six vertices $a,b,c,d,e$ and $f$. Select all true statements about $G$.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 530 300\" role=\"img\" aria-labelledby=\"mock_07_W06_title mock_07_W06_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_07_W06_title\">Graph G with six vertices</title><desc id=\"mock_07_W06_desc\">Undirected simple graph with vertices a, b, c, d, e, f and eight edges: ab, ac, bc, cd, ce, de, df, ef. No edges cross.</desc><rect x=\"0\" y=\"0\" width=\"530\" height=\"300\" fill=\"#ffffff\"/><line x1=\"70\" y1=\"60\" x2=\"70\" y2=\"240\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"70\" y1=\"60\" x2=\"200\" y2=\"150\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"70\" y1=\"240\" x2=\"200\" y2=\"150\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"200\" y1=\"150\" x2=\"330\" y2=\"60\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"200\" y1=\"150\" x2=\"330\" y2=\"240\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"330\" y1=\"60\" x2=\"330\" y2=\"240\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"330\" y1=\"60\" x2=\"460\" y2=\"150\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"330\" y1=\"240\" x2=\"460\" y2=\"150\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"60\" r=\"5.5\" fill=\"#111827\"/><text x=\"52\" y=\"66\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">a</text><circle cx=\"70\" cy=\"240\" r=\"5.5\" fill=\"#111827\"/><text x=\"52\" y=\"246\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">b</text><circle cx=\"200\" cy=\"150\" r=\"5.5\" fill=\"#111827\"/><text x=\"200\" y=\"134\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">c</text><circle cx=\"330\" cy=\"60\" r=\"5.5\" fill=\"#111827\"/><text x=\"334\" y=\"46\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">d</text><circle cx=\"330\" cy=\"240\" r=\"5.5\" fill=\"#111827\"/><text x=\"334\" y=\"268\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">e</text><circle cx=\"460\" cy=\"150\" r=\"5.5\" fill=\"#111827\"/><text x=\"478\" y=\"156\" font-size=\"20\" text-anchor=\"middle\" font-style=\"italic\">f</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "back_and_forth",
+          "labelLatex": "$(a,b,c,d,e,c,b)$ is a simple path in $G$ of length $6$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "all_edges",
+          "labelLatex": "$(d,c,a,b,c,e,d,f,e)$ is a simple path in $G$ of length $8$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "ham_length",
+          "labelLatex": "$(a,b,c,d,f,e)$ is a Hamiltonian path in $G$, and its length is $6$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "cycle_seven",
+          "labelLatex": "There is a simple cycle of length $7$ in $G$.",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "cycle_six",
+          "labelLatex": "$(c,a,b,c,d,e,c)$ is a simple cycle in $G$.",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "A path or cycle is simple if it does not use any edge more than once. Vertices may be repeated. $G$ has the eight edges $ab,ac,bc,cd,ce,de,df,ef$. The path $(d,c,a,b,c,e,d,f,e)$ uses each of them exactly once, so it is simple and of length $8$. The sequence $(c,a,b,c,d,e,c)$ uses $ac,ab,bc,cd,de,ce$, which are all different, so it is a simple cycle. If we go from $d$ to $e$ through $f$ instead, we obtain the simple cycle $(c,a,b,c,d,f,e,c)$ of length $7$. In $(a,b,c,d,e,c,b)$ the edge connecting $b$ and $c$ is used in the second and also in the last step. Finally, $(a,b,c,d,f,e)$ passes every vertex exactly once, but it consists of $5$ edges only.",
+      "optionFeedback": {
+        "back_and_forth": "False. It is a path of length $6$, but it is not simple: the edge connecting $b$ and $c$ is used twice, once in each direction.",
+        "all_edges": "True. It uses the edges $cd,ac,ab,bc,ce,de,df,ef$, each exactly once. Passing through $c$, $d$ and $e$ twice is allowed.",
+        "ham_length": "False. It is a Hamiltonian path, but its length is $5$: length is the number of edges and not of vertices.",
+        "cycle_seven": "True. For example, $(c,a,b,c,d,f,e,c)$. It uses every edge except the one connecting $d$ and $e$.",
+        "cycle_six": "True. It begins and ends in $c$ and uses the six different edges $ac,ab,bc,cd,de,ce$."
+      },
+      "commonTraps": [
+        "Rejecting a path as not simple because it repeats a vertex. Only repeated edges matter.",
+        "Not noticing a repeated edge when it is used in the opposite direction.",
+        "Counting vertices instead of edges when finding the length."
+      ]
+    },
+    {
+      "slotId": "mock_07_W07",
+      "week": "Week 7",
+      "topic": "syntax tree grouping",
+      "marks": 10,
+      "promptLatex": "Consider the following syntax trees $T_1$ and $T_2$ of two arithmetical expressions. Select all true statements below.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 330\" role=\"img\" aria-labelledby=\"mock_07_W07_title mock_07_W07_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_07_W07_title\">Syntax trees T1 and T2</title><desc id=\"mock_07_W07_desc\">Children are listed from left to right. T1: root multiplication with children plus and minus. That plus has children x and y. That minus has children z and a multiplication with children u and v. T2: root plus with children x and minus. That minus has two multiplications as children, the first with children y and z, the second with children u and v.</desc><rect x=\"0\" y=\"0\" width=\"760\" height=\"330\" fill=\"#ffffff\"/><rect x=\"385\" y=\"10\" width=\"365\" height=\"310\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><rect x=\"10\" y=\"10\" width=\"365\" height=\"310\" rx=\"10\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.2\"/><line x1=\"187.3\" y1=\"61.3\" x2=\"122.7\" y2=\"118.7\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"212\" y1=\"62\" x2=\"268\" y2=\"118\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"101.7\" y1=\"144.8\" x2=\"73.3\" y2=\"195.2\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"118.3\" y1=\"144.8\" x2=\"146.7\" y2=\"195.2\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"271\" y1=\"144.4\" x2=\"239\" y2=\"195.6\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"287.6\" y1=\"145.2\" x2=\"312.4\" y2=\"194.8\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"312.4\" y1=\"225.2\" x2=\"287.6\" y2=\"274.8\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"326\" y1=\"225.9\" x2=\"344\" y2=\"274.1\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"518.8\" y1=\"62.8\" x2=\"471.2\" y2=\"117.2\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"541.2\" y1=\"62.8\" x2=\"588.8\" y2=\"117.2\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"588.8\" y1=\"142.8\" x2=\"541.2\" y2=\"197.2\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"611.6\" y1=\"142.4\" x2=\"663.4\" y2=\"197.6\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"522.4\" y1=\"225.2\" x2=\"497.6\" y2=\"274.8\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"537.6\" y1=\"225.2\" x2=\"562.4\" y2=\"274.8\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"667.4\" y1=\"225.2\" x2=\"642.6\" y2=\"274.8\" stroke=\"#111827\" stroke-width=\"2\"/><line x1=\"682.6\" y1=\"225.2\" x2=\"707.4\" y2=\"274.8\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"24\" y=\"37\" font-size=\"18\" text-anchor=\"start\" font-weight=\"bold\"><tspan font-style=\"italic\">T</tspan><tspan font-size=\"13\" dy=\"5\">1</tspan></text><text x=\"399\" y=\"37\" font-size=\"18\" text-anchor=\"start\" font-weight=\"bold\"><tspan font-style=\"italic\">T</tspan><tspan font-size=\"13\" dy=\"5\">2</tspan></text><text x=\"200\" y=\"57\" font-size=\"22\" text-anchor=\"middle\">×</text><text x=\"110\" y=\"137\" font-size=\"22\" text-anchor=\"middle\">+</text><text x=\"280\" y=\"137\" font-size=\"22\" text-anchor=\"middle\">−</text><text x=\"65\" y=\"217\" font-size=\"22\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"155\" y=\"217\" font-size=\"22\" text-anchor=\"middle\" font-style=\"italic\">y</text><text x=\"230\" y=\"217\" font-size=\"22\" text-anchor=\"middle\" font-style=\"italic\">z</text><text x=\"320\" y=\"217\" font-size=\"22\" text-anchor=\"middle\">×</text><text x=\"280\" y=\"297\" font-size=\"22\" text-anchor=\"middle\" font-style=\"italic\">u</text><text x=\"350\" y=\"297\" font-size=\"22\" text-anchor=\"middle\" font-style=\"italic\">v</text><text x=\"530\" y=\"57\" font-size=\"22\" text-anchor=\"middle\">+</text><text x=\"460\" y=\"137\" font-size=\"22\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"600\" y=\"137\" font-size=\"22\" text-anchor=\"middle\">−</text><text x=\"530\" y=\"217\" font-size=\"22\" text-anchor=\"middle\">×</text><text x=\"675\" y=\"217\" font-size=\"22\" text-anchor=\"middle\">×</text><text x=\"490\" y=\"297\" font-size=\"22\" text-anchor=\"middle\" font-style=\"italic\">y</text><text x=\"570\" y=\"297\" font-size=\"22\" text-anchor=\"middle\" font-style=\"italic\">z</text><text x=\"635\" y=\"297\" font-size=\"22\" text-anchor=\"middle\" font-style=\"italic\">u</text><text x=\"715\" y=\"297\" font-size=\"22\" text-anchor=\"middle\" font-style=\"italic\">v</text></svg>",
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "post_one",
+          "labelLatex": "The postorder traversal of $T_1$ is $x,y,+,z,u,v,\\times,-,\\times$.",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "wrong_group",
+          "labelLatex": "$T_1$ is the syntax tree of $(x+y)\\times\\bigl((z-u)\\times v\\bigr)$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "pre_two",
+          "labelLatex": "The preorder traversal of $T_2$ is $+,x,\\times,y,-,z,\\times,u,v$.",
+          "isCorrect": false,
+          "weight": -10
+        },
+        {
+          "id": "same_inorder",
+          "labelLatex": "The inorder traversals of $T_1$ and $T_2$ are the same.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "expr_two",
+          "labelLatex": "$T_2$ is the syntax tree of $x+\\bigl((y\\times z)-(u\\times v)\\bigr)$.",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "Read the trees from the leaves upwards. In $T_1$ the root $\\times$ connects $x+y$ and $z-(u\\times v)$, so $T_1$ is the syntax tree of $(x+y)\\times\\bigl(z-(u\\times v)\\bigr)$. In $T_2$ the root $+$ connects $x$ and $(y\\times z)-(u\\times v)$, so $T_2$ is the syntax tree of $x+\\bigl((y\\times z)-(u\\times v)\\bigr)$. The traversals are $$\\begin{array}{c|c|c}&T_1&T_2\\\\\\hline\\text{preorder}&\\times,+,x,y,-,z,\\times,u,v&+,x,-,\\times,y,z,\\times,u,v\\\\\\text{inorder}&x,+,y,\\times,z,-,u,\\times,v&x,+,y,\\times,z,-,u,\\times,v\\\\\\text{postorder}&x,y,+,z,u,v,\\times,-,\\times&x,y,z,\\times,u,v,\\times,-,+\\end{array}$$ The inorder traversals agree. They give the expressions without their brackets, so they do not show the grouping.",
+      "optionFeedback": {
+        "same_inorder": "True. Both are $x,+,y,\\times,z,-,u,\\times,v$. The trees differ only in how the expression is grouped, that is, in the brackets.",
+        "wrong_group": "False. In $T_1$ the subtree of $-$ has the children $z$ and $\\times$, so this part is $z-(u\\times v)$.",
+        "post_one": "True. First comes the left subtree $x,y,+$, then the right subtree $z,u,v,\\times,-$, and then the root $\\times$.",
+        "pre_two": "False. After $+,x$ comes the root $-$ of the right subtree. The preorder traversal is $+,x,-,\\times,y,z,\\times,u,v$.",
+        "expr_two": "True. The root $+$ has the children $x$ and $-$, and the two subtrees below $-$ stand for $y\\times z$ and $u\\times v$."
+      },
+      "commonTraps": [
+        "Concluding from equal inorder traversals that the two trees are the same.",
+        "Listing the vertices of a preorder traversal from left to right instead of listing each root before its subtrees.",
+        "Placing the brackets around the wrong operation when reading an expression off a tree."
+      ]
+    },
+    {
+      "slotId": "mock_07_W08",
+      "week": "Week 8",
+      "topic": "prefix versus substring",
+      "marks": 10,
+      "promptLatex": "Let $P$ be the set of all words over the alphabet $\\{x,y\\}$ that have $yx$ as a prefix, and let $Q$ be the set of all words over $\\{x,y\\}$ that contain $yx$ as a substring. Select all true statements below.",
+      "diagramSvg": null,
+      "inputType": "checkbox",
+      "options": [
+        {
+          "id": "starts_y",
+          "labelLatex": "If $w\\in Q$ and $w$ starts with $y$, then $w\\in P$.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "extend",
+          "labelLatex": "If $w\\in P$, then $wv\\in P$ for every word $v$ over $\\{x,y\\}$.",
+          "isCorrect": true,
+          "weight": 3
+        },
+        {
+          "id": "seven",
+          "labelLatex": "There are exactly $7$ words of length $4$ in $Q-P$.",
+          "isCorrect": true,
+          "weight": 4
+        },
+        {
+          "id": "split",
+          "labelLatex": "If $uv\\in Q$, then $u\\in Q$ or $v\\in Q$.",
+          "isCorrect": false,
+          "weight": -5
+        },
+        {
+          "id": "complement",
+          "labelLatex": "The words over $\\{x,y\\}$ that are not in $Q$ are exactly the words of the form $x^my^n$ with $m,n\\in\\mathbf{N}$.",
+          "isCorrect": true,
+          "weight": 3
+        }
+      ],
+      "solutionLatex": "A word in $P$ is of the form $yxv$. Adding more characters at the end does not change its beginning, so the result is still in $P$. A word that is not in $Q$ never has an $x$ directly after a $y$, so all its $x$’s come before all its $y$’s, and it is of the form $x^my^n$. For length $4$ these are $xxxx,xxxy,xxyy,xyyy,yyyy$, that is, $5$ words. So $2^4-5=11$ words of length $4$ are in $Q$. The words of length $4$ in $P$ are $yx$ followed by any two characters, that is, $4$ words, and all of them are in $Q$. So $Q-P$ has $11-4=7$ words of length $4$. The word $yyx$ shows that a word in $Q$ starting with $y$ need not be in $P$, and $yx=y\\cdot x$ shows that $yx$ may appear only when two words are joined.",
+      "optionFeedback": {
+        "starts_y": "False. For example, $yyx$ is in $Q$ and starts with $y$, but its prefix of length $2$ is $yy$.",
+        "extend": "True. If $w=yxu$ for some word $u$, then $wv=yxuv$ still has $yx$ as a prefix.",
+        "seven": "True. There are $16$ words of length $4$, and $5$ of them are not in $Q$. So $11$ are in $Q$. Exactly $4$ of these are in $P$, and $11-4=7$.",
+        "split": "False. Take $u=y$ and $v=x$. Then $uv=yx\\in Q$, but neither $y$ nor $x$ is in $Q$.",
+        "complement": "True. If $yx$ never occurs, then after the first $y$ only $y$’s can follow. And no word $x^my^n$ contains $yx$."
+      },
+      "commonTraps": [
+        "Forgetting that $yx$ can appear where $u$ and $v$ are joined.",
+        "Assuming that a word starting with $y$ and containing $yx$ starts with $yx$.",
+        "Forgetting that $m=0$ or $n=0$ is possible in $x^my^n$, so that $yyyy$ and $xxxx$ are also not in $Q$."
+      ]
+    },
+    {
+      "slotId": "mock_07_W09",
+      "week": "Week 9",
+      "topic": "jump-free subset destinations",
+      "marks": 10,
+      "promptLatex": "Consider the following NFA $A$. It has no $\\varepsilon$-jumps, its initial state is $s$ and its only favourable state is $q$. We transform $A$ into an equivalent DFA, using the subset construction. The first column of the table lists all states of the DFA that can be reached from its initial state $\\{s\\}$. Fill in the missing entries of its transition table. Type each set of states without brackets and commas, for example, type $pq$ for $\\{p,q\\}$.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 370\" role=\"img\" aria-labelledby=\"mock_07_W09_title mock_07_W09_desc\" font-family=\"Times New Roman, Times, serif\" fill=\"#111827\"><title id=\"mock_07_W09_title\">State transition diagram of the NFA A</title><desc id=\"mock_07_W09_desc\">NFA with four states and no epsilon-jumps. Initial state s, only favourable state q. Arrows: loop at s on a and b, s to r on a, r to q on b, q to r on a, q to p on a, p to r on b, p to s on b.</desc><defs><marker id=\"mock_07_W09_arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#111827\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"460\" height=\"370\" fill=\"#ffffff\"/><path d=\"M 99 101 C 83 62, 137 62, 122 99\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_07_W09_arrow)\"/><line x1=\"132\" y1=\"120\" x2=\"326\" y2=\"120\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_07_W09_arrow)\"/><line x1=\"357\" y1=\"140.9\" x2=\"357\" y2=\"287.1\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_07_W09_arrow)\"/><line x1=\"343\" y1=\"289.1\" x2=\"343\" y2=\"142.9\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_07_W09_arrow)\"/><line x1=\"328\" y1=\"310\" x2=\"134\" y2=\"310\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_07_W09_arrow)\"/><line x1=\"127.2\" y1=\"296.3\" x2=\"331.2\" y2=\"134.9\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_07_W09_arrow)\"/><line x1=\"110\" y1=\"288\" x2=\"110\" y2=\"144\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_07_W09_arrow)\"/><line x1=\"52\" y1=\"120\" x2=\"86\" y2=\"120\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#mock_07_W09_arrow)\"/><text x=\"110\" y=\"65\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a, b</text><text x=\"230\" y=\"112\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"369\" y=\"221\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"331\" y=\"221\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"230\" y=\"300\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"221.3\" y=\"210\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"96\" y=\"221\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">b</text><circle cx=\"110\" cy=\"120\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"110\" y=\"126\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">s</text><circle cx=\"350\" cy=\"120\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"350\" y=\"126\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">r</text><circle cx=\"110\" cy=\"310\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"110\" y=\"316\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">p</text><circle cx=\"350\" cy=\"310\" r=\"22\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"350\" cy=\"310\" r=\"17\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"350\" y=\"316\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\">q</text></svg>",
+      "inputType": "short_answer_table",
+      "header": [
+        "State of the DFA",
+        "$a$",
+        "$b$"
+      ],
+      "rows": [
+        [
+          {
+            "fixedLatex": "$\\{s\\}$"
+          },
+          {
+            "blankId": "s_a"
+          },
+          {
+            "fixedLatex": "$\\{s\\}$"
+          }
+        ],
+        [
+          {
+            "fixedLatex": "$\\{s,r\\}$"
+          },
+          {
+            "blankId": "sr_a"
+          },
+          {
+            "blankId": "sr_b"
+          }
+        ],
+        [
+          {
+            "fixedLatex": "$\\{s,q\\}$"
+          },
+          {
+            "blankId": "sq_a"
+          },
+          {
+            "fixedLatex": "$\\{s\\}$"
+          }
+        ],
+        [
+          {
+            "fixedLatex": "$\\{s,p,r\\}$"
+          },
+          {
+            "blankId": "spr_a"
+          },
+          {
+            "blankId": "spr_b"
+          }
+        ],
+        [
+          {
+            "fixedLatex": "$\\{s,q,r\\}$"
+          },
+          {
+            "blankId": "sqr_a"
+          },
+          {
+            "blankId": "sqr_b"
+          }
+        ]
+      ],
+      "blanks": [
+        {
+          "id": "s_a",
+          "acceptedAnswers": [
+            "sr",
+            "s,r",
+            "{s,r}",
+            "rs",
+            "r,s",
+            "{r,s}"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "sr_a",
+          "acceptedAnswers": [
+            "sr",
+            "s,r",
+            "{s,r}",
+            "rs",
+            "r,s",
+            "{r,s}"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "sr_b",
+          "acceptedAnswers": [
+            "sq",
+            "s,q",
+            "{s,q}",
+            "qs",
+            "q,s",
+            "{q,s}"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "sq_a",
+          "acceptedAnswers": [
+            "spr",
+            "s,p,r",
+            "{s,p,r}",
+            "srp",
+            "s,r,p",
+            "{s,r,p}",
+            "psr",
+            "p,s,r",
+            "{p,s,r}",
+            "prs",
+            "p,r,s",
+            "{p,r,s}",
+            "rsp",
+            "r,s,p",
+            "{r,s,p}",
+            "rps",
+            "r,p,s",
+            "{r,p,s}"
+          ],
+          "marks": 2
+        },
+        {
+          "id": "spr_a",
+          "acceptedAnswers": [
+            "sr",
+            "s,r",
+            "{s,r}",
+            "rs",
+            "r,s",
+            "{r,s}"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "spr_b",
+          "acceptedAnswers": [
+            "sqr",
+            "s,q,r",
+            "{s,q,r}",
+            "srq",
+            "s,r,q",
+            "{s,r,q}",
+            "qsr",
+            "q,s,r",
+            "{q,s,r}",
+            "qrs",
+            "q,r,s",
+            "{q,r,s}",
+            "rsq",
+            "r,s,q",
+            "{r,s,q}",
+            "rqs",
+            "r,q,s",
+            "{r,q,s}"
+          ],
+          "marks": 2
+        },
+        {
+          "id": "sqr_a",
+          "acceptedAnswers": [
+            "spr",
+            "s,p,r",
+            "{s,p,r}",
+            "srp",
+            "s,r,p",
+            "{s,r,p}",
+            "psr",
+            "p,s,r",
+            "{p,s,r}",
+            "prs",
+            "p,r,s",
+            "{p,r,s}",
+            "rsp",
+            "r,s,p",
+            "{r,s,p}",
+            "rps",
+            "r,p,s",
+            "{r,p,s}"
+          ],
+          "marks": 1
+        },
+        {
+          "id": "sqr_b",
+          "acceptedAnswers": [
+            "sq",
+            "s,q",
+            "{s,q}",
+            "qs",
+            "q,s",
+            "{q,s}"
+          ],
+          "marks": 1
+        }
+      ],
+      "normalization": {
+        "caseSensitive": false,
+        "whitespace": "remove"
+      },
+      "solutionLatex": "First collect the destinations of the single states: $$\\begin{array}{c|cc}&a&b\\\\\\hline s&\\{s,r\\}&\\{s\\}\\\\p&\\emptyset&\\{s,r\\}\\\\q&\\{p,r\\}&\\emptyset\\\\r&\\emptyset&\\{q\\}\\end{array}$$ As there are no $\\varepsilon$-jumps, the destination of a set is just the union of the destinations of its elements: $$\\begin{array}{c|cc}&a&b\\\\\\hline\\{s\\}&\\{s,r\\}&\\{s\\}\\\\\\{s,r\\}&\\{s,r\\}&\\{s,q\\}\\\\\\{s,q\\}&\\{s,p,r\\}&\\{s\\}\\\\\\{s,p,r\\}&\\{s,r\\}&\\{s,q,r\\}\\\\\\{s,q,r\\}&\\{s,p,r\\}&\\{s,q\\}\\end{array}$$ The favourable states of the DFA are $\\{s,q\\}$ and $\\{s,q,r\\}$, because these contain $q$.",
+      "optionFeedback": {
+        "s_a": "$\\{s,r\\}$, because the $a$-arrows from $s$ go to $s$ and to $r$.",
+        "sr_a": "$\\{s,r\\}$. There is no $a$-arrow from $r$, so only the destinations from $s$ count.",
+        "sr_b": "$\\{s,q\\}$, with $s$ from $s$, and $q$ from $r$.",
+        "sq_a": "$\\{s,p,r\\}$, with $s$ and $r$ from $s$, and $p$ and $r$ from $q$.",
+        "spr_a": "$\\{s,r\\}$. There are no $a$-arrows from $p$ and from $r$.",
+        "spr_b": "$\\{s,q,r\\}$, with $s$ from $s$, both $s$ and $r$ from $p$, and $q$ from $r$.",
+        "sqr_a": "$\\{s,p,r\\}$, with $s$ and $r$ from $s$, and $p$ and $r$ from $q$. There is no $a$-arrow from $r$.",
+        "sqr_b": "$\\{s,q\\}$, with $s$ from $s$, and $q$ from $r$. There is no $b$-arrow from $q$."
+      },
+      "commonTraps": [
+        "Forgetting the loops at $s$. As $s$ is in every state of the DFA, it is also in every destination.",
+        "Writing $\\emptyset$ for a whole set because one of its elements has no arrow for that character.",
+        "Using only one of several arrows with the same label, for example only one of the two $b$-arrows from $p$."
+      ]
+    }
+  ]
+}

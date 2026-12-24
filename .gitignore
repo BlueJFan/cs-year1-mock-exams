@@ -1,0 +1,11 @@
+# Private by default: only publish the static website and generated mock exams
+*
+!*/
+!.gitignore
+!.nojekyll
+!index.html
+!site/**
+!exams/**
+!exams_*/**
+.DS_Store
+Thumbs.db
