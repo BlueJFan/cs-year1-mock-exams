@@ -1,9 +1,9 @@
 {
   "examId": "cs_mock_03",
   "title": "Computer Systems – Mock Exam 03",
-  "subtitle": "4CCS1CS1 • Answer all 25 questions. Choose one option per question. A correct answer earns 1 mark. Wrong and blank answers earn 0.",
+  "subtitle": "4CCS1CS1 • Answer all 25 questions. Choose one option per question. 100 marks in total, weighted by question difficulty. Wrong and blank answers earn 0.",
   "timeLimitMinutes": 120,
-  "totalMarks": 25,
+  "totalMarks": 100,
   "questionCount": 25,
   "weeksCovered": [
     "Week 1",
@@ -57,7 +57,7 @@
       "topic": "MARIE indirect return",
       "estimatedMinutes": 4.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 6,
       "promptLatex": "A MARIE controller starts at hex `4DA` with AC zero. Each line after `.org` occupies one word. `JnS X` saves the next PC in X and sets AC and PC to X + 1. `JumpI X` copies the address held in X to PC, leaving AC unchanged. Which instruction address is fetched immediately after `JumpI`, and what decimal value is output?\n```\n.org 4DA\n       JnS Trim\n       Add Lift\n       Output\n       Halt\nTrim,  HEX 0000\n       Load Gross\n       Subt Tare\n       JumpI Trim\nGross, DEC 136\nTare,  DEC 57\nLift,  DEC 14\n```",
       "options": [
         {
@@ -97,7 +97,7 @@
       "topic": "Burst throughput",
       "estimatedMinutes": 2,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 2,
       "promptLatex": "A telemetry uplink carries payload at 342.4 Mbit/s during a burst. With decimal prefixes and eight bits per byte, how many payload bytes arrive in one millisecond at this rate?",
       "options": [
         {
@@ -137,7 +137,7 @@
       "topic": "IEEE 754 special values",
       "estimatedMinutes": 2.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 3,
       "promptLatex": "A diagnostic port prints a complete IEEE 754 binary32 word as `FFDC41EF`, most significant hex digit first. How should a decoder classify it? The fields have widths 1, 8 and 23 bits in order.",
       "options": [
         {
@@ -177,7 +177,7 @@
       "topic": "Signed little-endian word",
       "estimatedMinutes": 4,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 6,
       "promptLatex": "A motion recorder stores a 32-bit two’s-complement displacement in little-endian order. Both rows below use hexadecimal. What signed decimal displacement is read at `BC8`?\n$$\\begin{array}{c|cccc}\\text{Address}&\\mathrm{BC8}&\\mathrm{BC9}&\\mathrm{BCA}&\\mathrm{BCB}\\\\\\hline\\text{Byte}&\\mathrm{C7}&\\mathrm{6D}&\\mathrm{B1}&\\mathrm{FF}\\end{array}$$",
       "options": [
         {
@@ -217,7 +217,7 @@
       "topic": "Average CPI",
       "estimatedMinutes": 3.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A processor running at a constant 2.85 GHz retires 22.8 million instructions during 15.6 ms of uninterrupted CPU time. What was the average number of clock cycles per retired instruction, to two decimal places?",
       "options": [
         {
@@ -257,7 +257,7 @@
       "topic": "Data bus cycles",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A test fixture reads five independent 72-bit words. Its bus transfers up to 20 data bits per cycle. Each word starts on a fresh cycle and unused lines in its last transfer are idle. Ignoring setup and wait states, how many data cycles are needed?",
       "options": [
         {
@@ -297,7 +297,7 @@
       "topic": "Pipeline bubbles",
       "estimatedMinutes": 3.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 5,
       "promptLatex": "A serial unit takes seven clock cycles per task. A replacement uses seven one-cycle stages at the same clock rate. It starts empty, accepts one task per cycle when unstalled and incurs nine bubble cycles in total. For 43 tasks, what is the speedup through completion of the last task, to two decimal places?",
       "options": [
         {
@@ -337,7 +337,7 @@
       "topic": "Missing unsigned addend",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A 10-bit unsigned adder with carry-in zero receives `1010101011` and an unknown 10-bit word. It produces `0011111101` with carry-out 1. Which word was on the second input?",
       "options": [
         {
@@ -377,7 +377,7 @@
       "topic": "Page table storage",
       "estimatedMinutes": 3.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A process has a 31-bit virtual byte address space and 8 KiB pages. Its single-level table reserves one six-byte entry for every virtual page, including absent pages. Entries are packed without padding. How many bytes does the table occupy?",
       "options": [
         {
@@ -417,7 +417,7 @@
       "topic": "Two-way tag lookup",
       "estimatedMinutes": 4,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 6,
       "promptLatex": "A two-way cache has 16 sets and eight bytes per line. Each 16-bit byte address consists of a tag, set index and byte offset, most significant field first. The diagram shows set 7. For two independent probes of `6DBA` and `71B9` (hex), which outcomes occur in order? Both probes use the state shown.",
       "options": [
         {
@@ -458,7 +458,7 @@
       "topic": "Separate memory paths",
       "estimatedMinutes": 2,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 2,
       "promptLatex": "A loom controller must fetch a pattern instruction and read a tension sample in the same clock cycle. Each memory port can serve only one request per cycle. Which redesign provides independent paths for these requests?",
       "options": [
         {
@@ -498,7 +498,7 @@
       "topic": "Interrupt context",
       "estimatedMinutes": 2.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 3,
       "promptLatex": "At a timer interrupt between instructions, PC holds the resume address. The next instruction needs the current AC and zero flag. The handler will overwrite PC, AC and the flag. No state is saved automatically and all other registers are dead. Which minimum set must interrupt entry preserve?",
       "options": [
         {
@@ -538,7 +538,7 @@
       "topic": "Binary32 spacing",
       "estimatedMinutes": 3.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A program holds the exact value 92.75 in IEEE 754 binary32. What is the difference between this value and the next larger representable number? A normal significand has 23 stored fraction bits and an implied leading one.",
       "options": [
         {
@@ -578,7 +578,7 @@
       "topic": "Two’s-complement subtraction",
       "estimatedMinutes": 4,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 5,
       "promptLatex": "A nine-bit two’s-complement unit subtracts `001101101` from `101001001` by adding the negated subtrahend. It retains the low nine bits even on overflow. Which stored word and signed overflow status result?",
       "options": [
         {
@@ -618,7 +618,7 @@
       "topic": "Binary fraction weights",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 3,
       "promptLatex": "A fractional divider uses the unsigned binary coefficient $0.0100101001_2$. What is its exact decimal value?",
       "options": [
         {
@@ -658,7 +658,7 @@
       "topic": "Cache set conflicts",
       "estimatedMinutes": 3.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A cache has 128 sets. For main-memory block number $b$, the set is the remainder on dividing $b$ by 128 and the tag is the integer quotient. What is the smallest block number greater than 1867 that has the same set index as 1867 but a different tag?",
       "options": [
         {
@@ -698,7 +698,7 @@
       "topic": "Sustained FLOPS",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A simulation completes 7.2 million iterations in 42 ms. Each iteration executes eight scalar floating-point multiplications, six scalar floating-point additions and two integer index updates. Count each floating-point operation once. What sustained rate does this give in decimal GFLOPS?",
       "options": [
         {
@@ -738,7 +738,7 @@
       "topic": "Locality of reference",
       "estimatedMinutes": 2.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 2,
       "promptLatex": "Consider only reads of an array of histogram bins. Trace P reads the same pivot bin repeatedly in quick succession. Trace S reads each bin exactly once in ascending address order, with several adjacent bins per cache line. Which type of locality most directly explains the reuse in P and S respectively?",
       "options": [
         {
@@ -778,7 +778,7 @@
       "topic": "Recovering AC before Subt",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 3,
       "promptLatex": "A MARIE `Subt` has finished the transfers below. MAR is `E5C`, MBR is `06DE` and AC is `1B75`, all in hexadecimal. No overflow occurred. What was AC immediately before the first transfer?\n```\nMBR ← M[MAR]\nAC  ← AC - MBR\n```",
       "options": [
         {
@@ -818,7 +818,7 @@
       "topic": "Signed and unsigned sums",
       "estimatedMinutes": 3.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A nine-bit adder adds `011100111` and `101100011` with no carry-in. Consider the same inputs as unsigned integers and as two’s-complement integers. For which interpretations is the exact sum outside the representable range?",
       "options": [
         {
@@ -858,7 +858,7 @@
       "topic": "Shared physical frame",
       "estimatedMinutes": 4,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "Two processes use 16 KiB pages. The table shows selected rows of their page tables in decimal. V is the valid bit and F is the frame field. Invalid rows retain stale frame numbers. Which virtual page of R maps to the same physical byte as offset 673 in P’s page 17 when accessed at that same offset?\n$$\\begin{array}{c|cc|c|cc}\\text{P page}&V&F&\\text{R page}&V&F\\\\\\hline 16&1&94&21&0&86\\\\17&1&86&22&1&94\\\\18&0&72&23&1&68\\\\19&1&68&24&1&86\\end{array}$$",
       "options": [
         {
@@ -898,7 +898,7 @@
       "topic": "MARIE Store encoding",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 3,
       "promptLatex": "A MARIE assembler places `Store Crest` at hex `7AF`. The symbol table gives `Crest` the address `8F2`, where the initial word is `036B`. The four-bit Store opcode is hex 2 followed by a 12-bit direct address. Which hexadecimal word goes at `7AF`?",
       "options": [
         {
@@ -938,7 +938,7 @@
       "topic": "Stack operand order",
       "estimatedMinutes": 3.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A stack starts empty. A letter pushes its value. `SUB` pops the right operand first, then the left, and pushes left minus right. `MUL` replaces the top two values with their product. Which sequence evaluates $U-V\\times(W-Z)$ for arbitrary inputs?",
       "options": [
         {
@@ -978,7 +978,7 @@
       "topic": "Ties to even",
       "estimatedMinutes": 4.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 7,
       "promptLatex": "A nine-bit floating-point format stores a sign bit, a four-bit exponent biased by 7 and four fraction bits with an implicit leading one. Sign 1 means negative. Round to nearest, breaking ties by choosing the result with an even last retained bit (zero). Which fields encode $-0.4296875$?",
       "options": [
         {
@@ -1018,7 +1018,7 @@
       "topic": "Recognising signed encodings",
       "estimatedMinutes": 3.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "Two calibrated readings, $-142$ and $-207$ in decimal, were recorded as the nine-bit words `101110001` and `100110000` respectively. The same integer encoding was used twice. Which encoding fits both records?",
       "options": [
         {

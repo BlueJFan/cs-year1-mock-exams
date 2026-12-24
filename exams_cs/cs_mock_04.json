@@ -1,9 +1,9 @@
 {
   "examId": "cs_mock_04",
   "title": "Computer Systems – Mock Exam 04",
-  "subtitle": "4CCS1CS1 • Answer all 25 questions. Choose one option per question. A correct answer earns 1 mark. Wrong and blank answers earn 0.",
+  "subtitle": "4CCS1CS1 • Answer all 25 questions. Choose one option per question. 100 marks in total, weighted by question difficulty. Wrong and blank answers earn 0.",
   "timeLimitMinutes": 120,
-  "totalMarks": 25,
+  "totalMarks": 100,
   "questionCount": 25,
   "weeksCovered": [
     "Week 1",
@@ -57,7 +57,7 @@
       "topic": "Memory interface registers",
       "estimatedMinutes": 2,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 2,
       "promptLatex": "During a direct operand read on MARIE, one register supplies the address to main memory and another buffers the returning word before arithmetic begins. Which pair performs those jobs, in that order?",
       "options": [
         {
@@ -97,7 +97,7 @@
       "topic": "Borrow across the binary point",
       "estimatedMinutes": 4,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 5,
       "promptLatex": "Subtract $01101.101101_2$ from $10110.000000_2$ as unsigned fixed-point numbers. Keep five integer bits and six fractional bits. What is the exact difference?",
       "options": [
         {
@@ -137,7 +137,7 @@
       "topic": "Byte order in two records",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 3,
       "promptLatex": "Two devices each wrote one 16-bit word into a shared byte buffer. The first wrote `76A9` starting at `F42` and the second wrote `4BD3` starting at `F44`. The dump shows hex addresses and bytes. Which byte orders did the first and second devices use, respectively?\n$$\\begin{array}{c|cccc}\\text{Address}&\\mathrm{F42}&\\mathrm{F43}&\\mathrm{F44}&\\mathrm{F45}\\\\\\hline\\text{Byte}&\\mathrm{76}&\\mathrm{A9}&\\mathrm{D3}&\\mathrm{4B}\\end{array}$$",
       "options": [
         {
@@ -177,7 +177,7 @@
       "topic": "Conditional memory penalty",
       "estimatedMinutes": 3.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "On a CISC processor, 34% of retired instructions make one data access each. Of those accesses, 15% cause a stall of 26 extra cycles. All other instructions incur no data stalls. With no overlap, how many extra cycles per retired instruction are due to these stalls?",
       "options": [
         {
@@ -217,7 +217,7 @@
       "topic": "Sign extension",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 3,
       "promptLatex": "A signed 11-bit two’s-complement sample `10110100111` is widened to 16 bits without changing its value. Which destination word is correct? Spaces separate groups of four bits.",
       "options": [
         {
@@ -257,7 +257,7 @@
       "topic": "LRU replacement",
       "estimatedMinutes": 3.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A four-way cache uses least recently used (LRU) replacement. The diagram gives the initial recency order of set 11, with hexadecimal tags. Reads to this set request `D8`, then `5C`, then `E6`. Each hit makes its line most recent. Which tag is evicted on the final read?",
       "options": [
         {
@@ -298,7 +298,7 @@
       "topic": "Relocating a Jump",
       "estimatedMinutes": 3.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A MARIE module originally assembled at hex `5AB` has the symbol `Beacon` at `5E7`. It is reassembled at `9E9` without changing the layout. In pass two, what 12-bit hexadecimal operand does the assembler put into `Jump Beacon`? This is an absolute direct jump.",
       "options": [
         {
@@ -338,7 +338,7 @@
       "topic": "Percentage relative error",
       "estimatedMinutes": 4,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 5,
       "promptLatex": "A pressure sensor has a true reading of 7.836 kPa. It rounds to the nearest multiple of $1/32$ kPa with ample integer range. What is the absolute relative error as a percentage of the true reading? Round only the final percentage to four decimal places.",
       "options": [
         {
@@ -378,7 +378,7 @@
       "topic": "Word spanning two pages",
       "estimatedMinutes": 4.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 6,
       "promptLatex": "A machine allows unaligned reads. A four-byte word begins at virtual byte address 14334. Pages contain 1024 bytes. Page and frame numbers start at zero and all entries below are valid. What are the physical byte addresses of the first and last bytes, respectively? All numbers are decimal.\n$$\\begin{array}{c|cccc}\\text{Virtual page}&12&13&14&15\\\\\\hline\\text{Frame}&31&27&9&35\\end{array}$$",
       "options": [
         {
@@ -418,7 +418,7 @@
       "topic": "Masked unsigned value",
       "estimatedMinutes": 3.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A damaged ten-bit unsigned counter reads `101?01?01?`, most significant bit first. Each question mark is independently zero or one. A separate check limits the decimal value to 724 through 730 inclusive. Which value was stored?",
       "options": [
         {
@@ -458,7 +458,7 @@
       "topic": "Normalised fraction prefix",
       "estimatedMinutes": 4,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 5,
       "promptLatex": "The positive mixed number $43.671875$ is stored exactly in IEEE 754 binary32. Which string gives the first nine stored fraction bits, starting immediately after the exponent field?",
       "options": [
         {
@@ -498,7 +498,7 @@
       "topic": "Division by a new radix",
       "estimatedMinutes": 3.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A device prints an unsigned decimal count of 1476 in base seven. Using successive divisions by seven, which numeral should appear?",
       "options": [
         {
@@ -538,7 +538,7 @@
       "topic": "Instruction and operand registers",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 3,
       "promptLatex": "A MARIE processor starts with PC = `91C` and AC = `02AB`. Memory holds `3B65` at `91C` and `1DEF` at `B65`. All values are hexadecimal and opcode 3 means direct Add. What are IR and MBR, in that order, after the last transfer shown and before arithmetic?\n```\nMAR ← PC\nIR  ← M[MAR]\nPC  ← PC + 1\nMAR ← IR[11-0]\nMBR ← M[MAR]\n```",
       "options": [
         {
@@ -578,7 +578,7 @@
       "topic": "Direct address range",
       "estimatedMinutes": 3.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 5,
       "promptLatex": "A 29-bit instruction has three independent fields. The opcode must distinguish 369 operations and the mode field must distinguish six modes. Each uses the smallest possible fixed width. All remaining bits hold one unsigned direct word address. What is the highest decimal word address if numbering begins at zero?",
       "options": [
         {
@@ -618,7 +618,7 @@
       "topic": "Signed-magnitude overflow",
       "estimatedMinutes": 3.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "Two ten-bit signed-magnitude values, `1101011011` and `1100011110`, are added. Which choice gives the exact decimal sum and says whether the same format can represent it?",
       "options": [
         {
@@ -658,7 +658,7 @@
       "topic": "Dirty line write-back",
       "estimatedMinutes": 2.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 3,
       "promptLatex": "A write-back cache sends modified data to memory only on eviction. Tile J is resident and clean. In order, the CPU writes J twice, reads J, evicts an unrelated clean tile K and finally evicts J. There are no flushes. When is J’s updated data first sent to main memory?",
       "options": [
         {
@@ -698,7 +698,7 @@
       "topic": "Page fault frequency",
       "estimatedMinutes": 4,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 6,
       "promptLatex": "A single-level page table is in memory and there is no TLB. A resident access takes two serial 117 ns reads. A faulting access takes 1.950234 ms in total, including translation and completion of the access. The measured mean is 507 ns. What is the expected number of faults per million accesses, to two decimal places?",
       "options": [
         {
@@ -738,7 +738,7 @@
       "topic": "Instruction cycle order",
       "estimatedMinutes": 1.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 2,
       "promptLatex": "A simple stored-program valve controller completes one instruction at a time. Event R reads the next instruction from program memory. Event S interprets its opcode to select a control action. Event T performs the selected action on the valve output. What order completes one instruction?",
       "options": [
         {
@@ -778,7 +778,7 @@
       "topic": "Cache line count",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 3,
       "promptLatex": "A cache holds 216 KiB of data excluding metadata. A redesign doubles the block size from 48 bytes to 96 bytes while keeping data capacity fixed. Each line holds one block. How many lines does the redesigned cache have?",
       "options": [
         {
@@ -818,7 +818,7 @@
       "topic": "Binary and decimal capacity",
       "estimatedMinutes": 2.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 3,
       "promptLatex": "A plotter has an empty 83 KiB buffer and receives one 84.7 kB plot file. Use binary KiB and decimal kB. There is no header or other overhead. What is the buffer margin in bytes?",
       "options": [
         {
@@ -858,7 +858,7 @@
       "topic": "Geometric mean of ratios",
       "estimatedMinutes": 4,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 5,
       "promptLatex": "Two processors run the same three benchmarks. Scores are reference time divided by measured time, so higher is better. X scores 1.83, 0.79 and 1.52. Y scores 1.24, 1.36 and 1.35. Give each benchmark equal weight. Which processor wins by geometric mean, and what is its mean to three decimal places?",
       "options": [
         {
@@ -898,7 +898,7 @@
       "topic": "MARIE changing-step loop",
       "estimatedMinutes": 5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 7,
       "promptLatex": "This MARIE program starts at hex `7E9` with AC zero. `Output` emits the decimal value in AC without changing it. `Skipcond 800` skips exactly the next instruction if AC is strictly positive. How many values are emitted before `Halt`?\n```\n.org 7E9\nAgain, Load Left\n       Output\n       Subt Step\n       Store Left\n       Skipcond 800\n       Jump Done\n       Load Step\n       Add Rise\n       Store Step\n       Jump Again\nDone,  Halt\nLeft,  DEC 114\nStep,  DEC 9\nRise,  DEC 4\n```",
       "options": [
         {
@@ -938,7 +938,7 @@
       "topic": "Partially wired address bus",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A board exposes address lines A0 through A18. A selected memory chip uses only A4 through A16 inclusive for internal word selection, and within that range A9 and A12 are disconnected. Each connected line drives a different address input. With the chip enabled, how many distinct word locations can the CPU reach?",
       "options": [
         {
@@ -978,7 +978,7 @@
       "topic": "Segment bound and translation",
       "estimatedMinutes": 3.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A byte-addressed segment has physical base `3CD70` and a bound register containing the largest permitted offset, `08E4`. All numbers are hexadecimal. An access requests offset `07B9`. Which result follows from the bound check and translation?",
       "options": [
         {
@@ -1018,7 +1018,7 @@
       "topic": "Clock period from MHz",
       "estimatedMinutes": 2.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 2,
       "promptLatex": "A display panel advances by one pixel per cycle of a 312.5 MHz pixel clock. How many nanoseconds elapse between consecutive pixel advances?",
       "options": [
         {

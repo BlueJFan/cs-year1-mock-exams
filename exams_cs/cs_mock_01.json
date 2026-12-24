@@ -1,9 +1,9 @@
 {
   "examId": "cs_mock_01",
   "title": "Computer Systems – Mock Exam 01",
-  "subtitle": "4CCS1CS1 • Answer all 25 questions. Choose one option per question. A correct answer earns 1 mark. Wrong and blank answers earn 0.",
+  "subtitle": "4CCS1CS1 • Answer all 25 questions. Choose one option per question. 100 marks in total, weighted by question difficulty. Wrong and blank answers earn 0.",
   "timeLimitMinutes": 120,
-  "totalMarks": 25,
+  "totalMarks": 100,
   "questionCount": 25,
   "weeksCovered": [
     "Week 1",
@@ -57,7 +57,7 @@
       "topic": "Read-after-write dependency",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 3,
       "promptLatex": "Four instructions enter a pipeline in order. Each writes only the register on the left. I1 computes `R6 ← R2 + R7`, I2 computes `R4 ← R2 − R5`, I3 computes `R9 ← R6 + R8` and I4 computes `R2 ← R5 + R7`. Which pair has a read-after-write dependency, with the earlier instruction supplying a value to the later one?",
       "options": [
         {
@@ -97,7 +97,7 @@
       "topic": "Last-page fragmentation",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 3,
       "promptLatex": "A process occupies 27,973 consecutive bytes starting at a page boundary. The operating system allocates whole 2,048-byte pages exclusively to this process. How many bytes in its final page are unused?",
       "options": [
         {
@@ -137,7 +137,7 @@
       "topic": "FIFO replacement",
       "estimatedMinutes": 3.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A fully associative cache holds four blocks. In order of insertion, oldest first, they are 38, 17, 62 and 41. A read of block 38 hits. The next read is the first ever access to block 53. With FIFO replacement, what is the new order from oldest to newest?",
       "options": [
         {
@@ -177,7 +177,7 @@
       "topic": "Unsigned subtraction with wrap",
       "estimatedMinutes": 3.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A 10-bit unsigned down-counter contains $0011010110_2$. A single update subtracts $1011101101_2$. The counter wraps modulo $2^{10}$ and reports the borrow separately. Which ten bits remain in the counter?",
       "options": [
         {
@@ -217,7 +217,7 @@
       "topic": "Hexadecimal place values",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 3,
       "promptLatex": "A diagnostic display shows a three-digit hexadecimal code `6?7`. Its decimal value is 1751. Which hexadecimal digit has failed to light?",
       "options": [
         {
@@ -257,7 +257,7 @@
       "topic": "Microseconds to seconds",
       "estimatedMinutes": 1.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 2,
       "promptLatex": "A scanner waits 836 microseconds for its sensor to settle. Its driver takes a delay in seconds. Which value should it receive?",
       "options": [
         {
@@ -297,7 +297,7 @@
       "topic": "Little-endian read",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A recorder stores bytes in increasing address order as shown. Both rows are hexadecimal. What unsigned 16-bit value does a little-endian read starting at `0x5AA` return?\n$$\\begin{array}{c|cccccc}\\text{Address}&\\mathrm{5A8}&\\mathrm{5A9}&\\mathrm{5AA}&\\mathrm{5AB}&\\mathrm{5AC}&\\mathrm{5AD}\\\\\\hline\\text{Byte}&39&\\mathrm{C4}&\\mathrm{E2}&\\mathrm{7B}&\\mathrm{D6}&08\\end{array}$$",
       "options": [
         {
@@ -337,7 +337,7 @@
       "topic": "MARIE return address",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A MARIE processor starts a fetch with `PC = 2BF`. That word is `JnS 6D2` (opcode 0). The return cell at `6D2` initially holds `0000`. What 16-bit word is in that cell immediately after the call executes? All register and memory values are hexadecimal.",
       "options": [
         {
@@ -377,7 +377,7 @@
       "topic": "Banked word memory",
       "estimatedMinutes": 2.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 3,
       "promptLatex": "A controller selects one bank and one row per read. The drawing shows the first and last row of every bank. All intervening rows are populated. How many distinct word addresses does this memory provide?",
       "options": [
         {
@@ -418,7 +418,7 @@
       "topic": "Binary32 sign and exponent",
       "estimatedMinutes": 4,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 5,
       "promptLatex": "A filter coefficient is exactly $-13/2048$. In IEEE 754 binary32 with exponent bias 127, which pair gives its sign bit followed by its eight stored exponent bits?",
       "options": [
         {
@@ -458,7 +458,7 @@
       "topic": "Forward label resolution",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A MARIE source starts with `.org 3BD` (hexadecimal). There are six consecutive instructions, the first being `Load Sample`. Next come `Bias, DEC 43` and `Sample, DEC 86`, in that order. Each instruction or constant occupies one word. Which hexadecimal address goes in the 12-bit operand field of the first instruction?",
       "options": [
         {
@@ -498,7 +498,7 @@
       "topic": "Instruction mix from CPI",
       "estimatedMinutes": 4,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 5,
       "promptLatex": "A processor executes three classes of instruction. Simple operations take 1 cycle and account for 46% of executions. Transfers take 4 cycles and multiplies take 7 cycles. The exact mean is 3.31 cycles per instruction, with no other costs. What percentage of all executed instructions are multiplies?",
       "options": [
         {
@@ -538,7 +538,7 @@
       "topic": "Unused opcode patterns",
       "estimatedMinutes": 3.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A 19-bit instruction consists of an opcode and two independent register fields. Each field must select any of 27 registers using the minimum fixed width. Unused register codes stay reserved. If 327 distinct opcodes have been assigned, how many opcode patterns are still free?",
       "options": [
         {
@@ -578,7 +578,7 @@
       "topic": "Von Neumann bottleneck",
       "estimatedMinutes": 2,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 2,
       "promptLatex": "An audio processor can calculate a sample address while preparing the next instruction address. Both reads are ready, but only one can cross the connection to its unified memory per cycle. Which resource is causing the von Neumann bottleneck here?",
       "options": [
         {
@@ -618,7 +618,7 @@
       "topic": "Cache address reconstruction",
       "estimatedMinutes": 4,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 6,
       "promptLatex": "A direct-mapped cache has 32 lines of 8 bytes each. It uses 16-bit byte addresses with the tag in the most significant bits. Lines and byte offsets start at zero. Which hexadecimal memory address selects the indicated byte of the valid line shown?",
       "options": [
         {
@@ -659,7 +659,7 @@
       "topic": "Signed overflow and carries",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A nine-bit two’s-complement adder processes `010101010` and `011011001`. Its probe records a carry of 1 into the sign bit and 0 out of it. Which pair gives the signed overflow flag (1 means overflow) and the sign bit of the stored sum, in that order?",
       "options": [
         {
@@ -699,7 +699,7 @@
       "topic": "MARIE decode registers",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 3,
       "promptLatex": "In MARIE, `PC = 48D`, `M[48D] = 1AE6` and `M[AE6] = 35C9`, all in hex. Opcode 1 means `Load`. The processor performs the following transfers and stops before reading the operand. What are `(MAR, IR)` in hex?\n```\nMAR ← PC\nIR  ← M[MAR]\nPC  ← PC + 1\nMAR ← IR[11-0]\n```",
       "options": [
         {
@@ -739,7 +739,7 @@
       "topic": "CPU time comparison",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "Two cores each execute 18 million instructions on a job. Core P averages 1.65 cycles per instruction at 2.70 GHz. Core Q averages 1.44 at 2.16 GHz. Ignoring I/O, which core finishes first and by how much?",
       "options": [
         {
@@ -779,7 +779,7 @@
       "topic": "Fixed-point truncation error",
       "estimatedMinutes": 3.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A meter records 19.437 V exactly before conversion. It stores the reading in unsigned fixed point with five integer bits and four fractional bits, truncating towards zero. What is the absolute error in volts?",
       "options": [
         {
@@ -819,7 +819,7 @@
       "topic": "Virtual address translation",
       "estimatedMinutes": 4,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 6,
       "promptLatex": "A process reads virtual byte address 2894. Pages and frames contain 512 bytes and are numbered from zero. A valid bit of 1 means resident. Using this page table extract, what physical byte address is read? All entries and addresses are decimal.\n$$\\begin{array}{ccc}\\text{Page}&\\text{Valid}&\\text{Frame}\\\\\\hline 3&1&9\\\\4&0&-\\\\5&1&12\\\\6&1&7\\\\7&1&4\\end{array}$$",
       "options": [
         {
@@ -859,7 +859,7 @@
       "topic": "Sequential cache hit ratio",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A cache lookup takes 9 ns on every read. On a miss, memory takes a further 160 ns after the lookup finishes. There are no other delays. If mean read time is exactly 22.6 ns, what is the hit rate?",
       "options": [
         {
@@ -899,7 +899,7 @@
       "topic": "Subnormal and normal values",
       "estimatedMinutes": 3,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "Two positive IEEE 754 binary32 values S and N have identical fraction fields, with bits `011` followed by twenty zeros. Their stored exponent fields are respectively 0 and 1 in decimal. Which classification and exact ratio $N/S$ are correct?",
       "options": [
         {
@@ -939,7 +939,7 @@
       "topic": "Signed-magnitude fraction",
       "estimatedMinutes": 3.5,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 4,
       "promptLatex": "A signed-magnitude calibration field is displayed as `1 10110.10101`. The separated bit is the sign, with 1 indicating negative. The point shown lies within the magnitude. What decimal value is encoded?",
       "options": [
         {
@@ -979,7 +979,7 @@
       "topic": "Full unsigned product",
       "estimatedMinutes": 4,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 5,
       "promptLatex": "A multiplier takes unsigned words `101111` and `100011`. Which 12-bit binary word is the full product, including any leading zeros?",
       "options": [
         {
@@ -1019,7 +1019,7 @@
       "topic": "MARIE zero test",
       "estimatedMinutes": 4,
       "inputType": "single_choice",
-      "marks": 1,
+      "marks": 6,
       "promptLatex": "Execution begins at the first instruction with AC zero. In MARIE, `Skipcond 400` skips exactly the next instruction if AC is zero. `Output` emits the current AC as a decimal integer. What does this programme output?\n```\n        .org 5E1\n        Load Gross\n        Subt Tare\n        Subt Goal\n        Skipcond 400\n        Jump Reject\n        Load Tare\n        Subt Trim\n        Jump Send\nReject, Load Gross\nSend,   Output\n        Halt\nGross,  DEC 73\nTare,   DEC 46\nGoal,   DEC 27\nTrim,   DEC 17\n```",
       "options": [
         {
